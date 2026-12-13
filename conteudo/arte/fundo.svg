@@ -1,0 +1,7 @@
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="900" fill="#f4efe7"/>
+<g fill="#ffffff"><ellipse cx="1100" cy="110" rx="120" ry="30"/><ellipse cx="1300" cy="200" rx="90" ry="22"/><ellipse cx="180" cy="720" rx="130" ry="30"/></g>
+<g fill="none" stroke="#2563c9" stroke-opacity=".12" stroke-width="2" stroke-dasharray="6 8"><path d="M980 420 C1080 360 1180 380 1260 440"/><path d="M1260 440 C1320 400 1380 400 1440 420"/></g>
+<g fill="#7a5a44" fill-opacity=".10"><path d="M940 420 h80 l-30 40 l-20 -10z"/><path d="M1230 440 h70 l-26 34 l-18 -8z"/></g>
+<g fill="#e0723c" fill-opacity=".08"><circle cx="420" cy="140" r="40"/></g>
+</svg>

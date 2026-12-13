@@ -1,0 +1,16 @@
+{
+  "name": "Falcon.cloud · Code Fauna",
+  "short_name": "Falcon.cloud",
+  "start_url": "/falcon-cloud/",
+  "scope": "/falcon-cloud/",
+  "display": "standalone",
+  "background_color": "#f4efe7",
+  "theme_color": "#f4efe7",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
