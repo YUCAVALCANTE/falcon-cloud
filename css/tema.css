@@ -1,0 +1,57 @@
+/* Falcon.cloud · o Arquipélago Cirrus, ilhas flutuantes e arquitetura futurista
+   Céu creme #f4efe7, azul #2563c9, laranja de alerta #e0723c, tinta #1c2340 (GDD: ilhas flutuantes e diagramas de dependências). */
+:root {
+  --fundo: #f4efe7;
+  --painel: #ffffff;
+  --painel-2: #ebe3d6;
+  --destaque: #1f57b5;
+  --destaque-txt: #1b4ea3;
+  --sobre-destaque: #ffffff;
+  --segunda: #c95f2a;
+  --segunda-txt: #96401a;
+  --tinta: #1c2340;
+  --suave: #4c5068;
+  --linha: rgba(28, 35, 64, .14);
+  --alerta: #96401a;
+  --titulo: "Red Hat Display", system-ui, sans-serif;
+  --fonte: "Red Hat Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Red Hat Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+h1 { font-weight: 900; letter-spacing: -.035em; }
+.widget { background: rgba(255, 255, 255, .95); box-shadow: 0 18px 40px rgba(28, 35, 64, .16); }
+
+/* Falcon plana, bate as asas, olha para as ilhas; as ilhas flutuam e uma acende o alerta */
+.falcao { animation: plana 4s ease-in-out infinite; }
+@keyframes plana { 0%, 100% { transform: translate(222px, 150px) rotate(0); } 50% { transform: translate(222px, 140px) rotate(-2deg); } }
+.asa { transform-box: fill-box; }
+.ae { transform-origin: right center; animation: bate-e 1.6s ease-in-out infinite; }
+.ad { transform-origin: left center; animation: bate-d 1.6s ease-in-out infinite; }
+@keyframes bate-e { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(12deg); } }
+@keyframes bate-d { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+.olho { transform-box: fill-box; transform-origin: center; animation: pisca 5s infinite; }
+@keyframes pisca { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.cabeca { transform-box: view-box; transform-origin: 0 -20px; animation: olha 6s ease-in-out infinite; }
+@keyframes olha { 0%, 40%, 100% { transform: rotate(0); } 50%, 65% { transform: rotate(10deg); } }
+.ilha { animation: flutua 5s ease-in-out infinite; }
+.i2 { animation-delay: -1.6s; } .i3 { animation-delay: -3.2s; }
+@keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.alerta { animation: luz 1.4s ease-in-out infinite; }
+@keyframes luz { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.nuvens { animation: nuvem 20s ease-in-out infinite; }
+@keyframes nuvem { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-24px); } }
+.trilha { animation: corre 1.4s linear infinite; }
+@keyframes corre { to { stroke-dashoffset: -22; } }
+.orbita { transform-box: fill-box; transform-origin: center; animation: gira 80s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* missão de exemplo: a zona A cai, o app 2 já estava na zona B e o selo confirma */
+.demo .queda { animation: cai 5s ease-in-out infinite; }
+@keyframes cai { 0%, 20% { opacity: 0; } 35%, 100% { opacity: 1; } }
+.demo .migra { animation: pulsa 5s ease-in-out infinite; }
+@keyframes pulsa { 0%, 35% { opacity: .5; } 50%, 100% { opacity: 1; } }
+.demo .selo { transform-box: fill-box; transform-origin: center; animation: carimbo 5s ease-in-out infinite; }
+@keyframes carimbo { 0%, 55% { transform: translate(130px, 176px) scale(0); } 65% { transform: translate(130px, 176px) scale(1.15); } 70%, 100% { transform: translate(130px, 176px) scale(1); } }
+
+.mundo details { border-radius: 14px; box-shadow: 0 4px 0 rgba(28, 35, 64, .08); }
+.atos .num { border-radius: 50%; }

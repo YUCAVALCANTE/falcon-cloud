@@ -1,0 +1,625 @@
+{
+ "slug": "falcon-cloud",
+ "nome": "Falcon.cloud",
+ "base": "Falcon",
+ "sufixo": ".cloud",
+ "slogan": "Think beyond one machine.",
+ "num": 22,
+ "linha": "Core Learning Games",
+ "versao_css": 1,
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f4efe7"
+ },
+ "fontes": {
+  "google": "family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de cloud computing grátis · Falcon.cloud",
+   "en": "Free cloud computing course · Falcon.cloud"
+  },
+  "desc": {
+   "pt": "Curso grátis de computação em nuvem e sistemas distribuídos, jogando: 12 mundos de IaaS, containers, serverless, armazenamento, redes, autoscaling, consistência, SLO, backup, observabilidade, FinOps e segurança. Em breve, em português e inglês.",
+   "en": "Free cloud computing and distributed systems course, played as a game: 12 worlds of IaaS, containers, serverless, storage, networking, autoscaling, consistency, SLOs, backup, observability, FinOps and security. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "cloud computing",
+   "sistemas distribuídos",
+   "containers e serverless",
+   "alta disponibilidade",
+   "backup e recuperação",
+   "observabilidade",
+   "FinOps",
+   "segurança em nuvem"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Cloud computing e sistemas distribuídos",
+   "en": "Cloud computing and distributed systems"
+  },
+  "lead": {
+   "pt": "O Arquipélago Cirrus espalha serviços por ilhas que flutuam, caem e ficam longe umas das outras. Com o falcão Falcon, você constrói sistemas que continuam úteis mesmo quando uma ilha inteira some do mapa, sem estourar o orçamento.",
+   "en": "The Cirrus Archipelago spreads services across islands that float, fail and sit far from one another. With Falcon the falcon, you build systems that stay useful even when a whole island drops off the map, without blowing the budget."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Mapa de Cirrus · simulado",
+   "en": "Cirrus map · simulated"
+  },
+  "linhas": [
+   {
+    "t": "ilha A",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "2 instâncias · balanceador saudável",
+    "en": "2 instances · load balancer healthy"
+   },
+   {
+    "t": "ilha A",
+    "rotulo": "QUEDA",
+    "nivel": "alerta",
+    "pt": "zona inteira indisponível",
+    "en": "whole zone unavailable"
+   },
+   {
+    "t": "ilha A",
+    "rotulo": "ERRO",
+    "nivel": "alerta",
+    "pt": "serviço fora · as duas estavam na mesma zona",
+    "en": "service down · both were in the same zone"
+   },
+   {
+    "t": "v2",
+    "rotulo": "PLANO",
+    "nivel": "info",
+    "pt": "instâncias em A e B · banco replicado",
+    "en": "instances in A and B · database replicated"
+   },
+   {
+    "t": "v2",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "A cai, B atende · RTO 40 s",
+    "en": "A goes down, B serves · RTO 40 s"
+   },
+   {
+    "t": "v2",
+    "rotulo": "CUSTO",
+    "nivel": "info",
+    "pt": "+38% por mês (valores fictícios)",
+    "en": "+38% per month (fictional prices)"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Raven.sh ensina a operar e automatizar; Tern.net, a transportar dados pela rede. Falcon.cloud olha de cima: arquitetura distribuída, falhas que vão acontecer e quanto custa cada nove de disponibilidade.",
+   "en": "Raven.sh teaches you to operate and automate; Tern.net, to move data across networks. Falcon.cloud looks from above: distributed architecture, failures that will happen and what each nine of availability costs."
+  },
+  "publico": {
+   "pt": "Quem tem noções de redes e sistemas. Tudo é simulado: ninguém precisa de conta em provedor de nuvem.",
+   "en": "People with some networking and systems basics. Everything is simulated: no cloud provider account needed."
+  },
+  "lugar": {
+   "pt": "Trilha de Infra e Segurança, depois do Mantis.sec, fechando a trilha.",
+   "en": "Infra & Security track, after Mantis.sec, closing the track."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, de uma máquina ao arquipélago inteiro",
+   "en": "Four acts, from one machine to the whole archipelago"
+  },
+  "texto": {
+   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um incidente em que você defende a sua arquitetura.",
+   "en": "Difficulty grows with the complexity of the problem, never with speed. Each act ends with an incident where you defend your architecture."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Reconhecer",
+    "en": "Recognise"
+   },
+   "desc": {
+    "pt": "Entender modelos de serviço, escolher onde rodar, onde guardar e como ligar as ilhas.",
+    "en": "Understand service models, choose where to run, where to store and how to connect the islands."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Construir",
+    "en": "Build"
+   },
+   "desc": {
+    "pt": "Aguentar picos, distribuir dados entre ilhas e definir o que é “estar no ar”.",
+    "en": "Handle peaks, distribute data across islands and define what “being up” means."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Diagnosticar",
+    "en": "Diagnose"
+   },
+   "desc": {
+    "pt": "Restaurar depois do desastre, investigar incidentes e comparar o custo de cada escolha.",
+    "en": "Restore after disaster, investigate incidents and compare the cost of each choice."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Defender",
+    "en": "Defend"
+   },
+   "desc": {
+    "pt": "Tirar permissões demais, guardar segredos e defender uma arquitetura distribuída.",
+    "en": "Remove excess permissions, protect secrets and defend a distributed architecture."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Cloud",
+   "ato": 1,
+   "icone": "nuvem",
+   "comp": {
+    "pt": "IaaS, PaaS, SaaS e responsabilidade compartilhada",
+    "en": "IaaS, PaaS, SaaS and shared responsibility"
+   },
+   "missao": {
+    "pt": "Selecionar o modelo de serviço.",
+    "en": "Select the service model."
+   },
+   "sabe": {
+    "pt": "Comparar modelos de serviço e dizer o que fica com você e com o provedor.",
+    "en": "Compare service models and say what's on you and what's on the provider."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Compute",
+   "ato": 1,
+   "icone": "chip",
+   "comp": {
+    "pt": "VMs, containers e serverless",
+    "en": "VMs, containers and serverless"
+   },
+   "missao": {
+    "pt": "Alocar capacidade para cargas diferentes.",
+    "en": "Allocate capacity for different workloads."
+   },
+   "sabe": {
+    "pt": "Escolher entre máquina virtual, container e serverless pelo tipo de carga.",
+    "en": "Choose between VMs, containers and serverless by workload type."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Storage",
+   "ato": 1,
+   "icone": "banco",
+   "comp": {
+    "pt": "Objetos, blocos, arquivos e durabilidade",
+    "en": "Objects, blocks, files and durability"
+   },
+   "missao": {
+    "pt": "Escolher o armazenamento pelo padrão de acesso.",
+    "en": "Choose storage by access pattern."
+   },
+   "sabe": {
+    "pt": "Escolher o tipo de armazenamento e entender durabilidade.",
+    "en": "Choose the storage type and understand durability."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Network",
+   "ato": 1,
+   "icone": "grafo",
+   "comp": {
+    "pt": "Regiões, zonas, redes e identidade",
+    "en": "Regions, zones, networks and identity"
+   },
+   "missao": {
+    "pt": "Desenhar uma topologia segura entre as ilhas.",
+    "en": "Design a secure topology between the islands."
+   },
+   "sabe": {
+    "pt": "Montar redes entre regiões e zonas com identidade e isolamento.",
+    "en": "Build networks across regions and zones with identity and isolation."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Scale",
+   "ato": 2,
+   "icone": "tendencia",
+   "comp": {
+    "pt": "Balanceamento, autoscaling e filas",
+    "en": "Load balancing, autoscaling and queues"
+   },
+   "missao": {
+    "pt": "Atender o pico de demanda do festival das ilhas.",
+    "en": "Handle the demand peak of the island festival."
+   },
+   "sabe": {
+    "pt": "Escalar com balanceadores, autoscaling e filas sem desperdiçar.",
+    "en": "Scale with load balancers, autoscaling and queues without waste."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Distributed",
+   "ato": 2,
+   "icone": "bifurca",
+   "comp": {
+    "pt": "Replicação, partição e consistência",
+    "en": "Replication, partitioning and consistency"
+   },
+   "missao": {
+    "pt": "Simular falhas de comunicação entre ilhas.",
+    "en": "Simulate communication failures between islands."
+   },
+   "sabe": {
+    "pt": "Explicar replicação e consistência e o que acontece quando a rede parte.",
+    "en": "Explain replication and consistency and what happens when the network splits."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Reliability",
+   "ato": 2,
+   "icone": "pulso",
+   "comp": {
+    "pt": "SLO, redundância e degradação",
+    "en": "SLOs, redundancy and graceful degradation"
+   },
+   "missao": {
+    "pt": "Priorizar a recuperação do serviço.",
+    "en": "Prioritise service recovery."
+   },
+   "sabe": {
+    "pt": "Definir SLOs e manter o essencial funcionando quando algo cai.",
+    "en": "Define SLOs and keep the essentials running when something fails."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Recovery",
+   "ato": 3,
+   "icone": "relogio",
+   "comp": {
+    "pt": "Backup, RTO, RPO e testes de restauração",
+    "en": "Backup, RTO, RPO and restore tests"
+   },
+   "missao": {
+    "pt": "Restaurar dados sob restrições de tempo.",
+    "en": "Restore data under time constraints."
+   },
+   "sabe": {
+    "pt": "Planejar backup por RTO e RPO e provar que a restauração funciona.",
+    "en": "Plan backups by RTO and RPO and prove that restores work."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Observe",
+   "ato": 3,
+   "icone": "olho",
+   "comp": {
+    "pt": "Logs, métricas, traces e alertas",
+    "en": "Logs, metrics, traces and alerts"
+   },
+   "missao": {
+    "pt": "Diagnosticar um incidente entre ilhas.",
+    "en": "Diagnose an incident across islands."
+   },
+   "sabe": {
+    "pt": "Juntar logs, métricas e traces para achar a causa de um incidente.",
+    "en": "Combine logs, metrics and traces to find an incident's cause."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "FinOps",
+   "ato": 3,
+   "icone": "dinheiro",
+   "comp": {
+    "pt": "Custos, utilização e orçamento",
+    "en": "Costs, utilisation and budget"
+   },
+   "missao": {
+    "pt": "Comparar arquiteturas equivalentes pelo custo.",
+    "en": "Compare equivalent architectures by cost."
+   },
+   "sabe": {
+    "pt": "Estimar e comparar custos e cortar desperdício sem perder confiabilidade.",
+    "en": "Estimate and compare costs and cut waste without losing reliability."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Security",
+   "ato": 4,
+   "icone": "cadeado",
+   "comp": {
+    "pt": "Privilégio mínimo e segredos",
+    "en": "Least privilege and secrets"
+   },
+   "missao": {
+    "pt": "Corrigir permissões excessivas.",
+    "en": "Fix excessive permissions."
+   },
+   "sabe": {
+    "pt": "Aplicar privilégio mínimo e guardar segredos fora do código.",
+    "en": "Apply least privilege and keep secrets out of the code."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Architect",
+   "ato": 4,
+   "icone": "planta",
+   "comp": {
+    "pt": "Trade-offs e documentação",
+    "en": "Trade-offs and documentation"
+   },
+   "missao": {
+    "pt": "Defender uma arquitetura distribuída.",
+    "en": "Defend a distributed architecture."
+   },
+   "sabe": {
+    "pt": "Documentar e defender uma arquitetura com seus custos e riscos.",
+    "en": "Document and defend an architecture with its costs and risks."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Observar",
+    "en": "Observe"
+   },
+   "desc": {
+    "pt": "Receber o contexto e achar o problema.",
+    "en": "Get the context and spot the problem."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "Registrar a hipótese ou o resultado esperado.",
+    "en": "Write down the hypothesis or expected result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Construir",
+    "en": "Build"
+   },
+   "desc": {
+    "pt": "Montar a arquitetura no simulador.",
+    "en": "Build the architecture in the simulator."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Testar",
+    "en": "Test"
+   },
+   "desc": {
+    "pt": "Derrubar partes e comparar com os critérios.",
+    "en": "Knock parts down and compare with the criteria."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Refletir",
+    "en": "Reflect"
+   },
+   "desc": {
+    "pt": "Explicar o erro, a alternativa e o limite.",
+    "en": "Explain the mistake, the alternative and the limit."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "desc": {
+    "pt": "Resolver um caso novo com menos ajuda.",
+    "en": "Solve a new case with less help."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "A ilha indisponível",
+   "en": "The unavailable island"
+  },
+  "cena": {
+   "pt": "Uma aplicação tem duas instâncias, as duas na mesma zona. Um dia, a zona inteira fica indisponível.",
+   "en": "An application has two instances, both in the same zone. One day, the whole zone goes down."
+  },
+  "acao": {
+   "pt": "Você distribui as instâncias entre zonas, simula falhas e confere se banco, rede e balanceador também aguentam a queda.",
+   "en": "You spread the instances across zones, simulate failures and check whether the database, network and load balancer also survive the outage."
+  },
+  "criterio": {
+   "pt": "Duas instâncias na mesma zona não toleram a perda dessa zona. Distribuir só ajuda se os outros componentes também suportarem a falha.",
+   "en": "Two instances in the same zone can't survive losing that zone. Spreading out only helps if the other components can also survive the failure."
+  },
+  "transferencia": {
+   "pt": "Agora há um teto de orçamento. Compare disponibilidade, tempo de recuperação e custo de cada opção.",
+   "en": "Now there's a budget cap. Compare availability, recovery time and cost for each option."
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você em Cirrus",
+  "en": "Who is with you in Cirrus"
+ },
+ "personagens": [
+  {
+   "nome": "Falcon",
+   "arte": "p-falcon",
+   "cor": "#2563c9",
+   "papel": {
+    "pt": "Guia · arquiteto do arquipélago",
+    "en": "Guide · archipelago architect"
+   },
+   "desc": {
+    "pt": "Voa alto e vê todas as ilhas de uma vez. Aponta onde está o ponto único de falha, mas deixa você desenhar a saída.",
+    "en": "Flies high and sees every island at once. He points out the single point of failure, but lets you design the way out."
+   }
+  },
+  {
+   "nome": "Lina",
+   "arte": "p-aprendiz",
+   "cor": "#e0723c",
+   "papel": {
+    "pt": "Aprendiz · engenheira nova",
+    "en": "Apprentice · new engineer"
+   },
+   "desc": {
+    "pt": "Acha que dobrar as máquinas resolve tudo. As soluções caras dela são o ponto de partida das missões.",
+    "en": "Thinks doubling the machines fixes everything. Her expensive solutions are where missions start."
+   }
+  },
+  {
+   "nome": "Capitão Brás",
+   "arte": "p-mentor",
+   "cor": "#3f8f6a",
+   "papel": {
+    "pt": "Mentor de campo · chefe de operações",
+    "en": "Field mentor · head of operations"
+   },
+   "desc": {
+    "pt": "Já viu ilha cair em dia de festa. Questiona cada resultado: e o banco? Quanto isso custa por mês? Alguém testou a restauração?",
+    "en": "Has seen an island fall on festival day. He questions every result: what about the database? What does this cost per month? Has anyone tested the restore?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "A nuvem da escola de Cirrus",
+   "en": "The Cirrus school cloud"
+  },
+  "texto": {
+   "pt": "Projetar a arquitetura de um serviço educacional com SLO, diagrama, orçamento hipotético, teste de recuperação e justificativas.",
+   "en": "Design the architecture of an education service with an SLO, diagram, hypothetical budget, recovery test and justifications."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Compreensão",
+    "en": "Understanding"
+   },
+   "peso": 20,
+   "ev": {
+    "pt": "Explica conceitos e pré-condições.",
+    "en": "Explains concepts and preconditions."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Aplicação",
+    "en": "Application"
+   },
+   "peso": 30,
+   "ev": {
+    "pt": "Resolve a tarefa e valida o resultado.",
+    "en": "Solves the task and validates the result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferência",
+    "en": "Transfer"
+   },
+   "peso": 30,
+   "ev": {
+    "pt": "Adapta o método a um problema que não viu.",
+    "en": "Adapts the method to a problem it has not seen."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Justificativa",
+    "en": "Justification"
+   },
+   "peso": 20,
+   "ev": {
+    "pt": "Comunica limites, escolhas e riscos.",
+    "en": "Communicates limits, choices and risks."
+   }
+  }
+ ],
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês.",
+   "en": "The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English."
+  },
+  "mundos": [
+   "Cloud",
+   "Compute",
+   "Storage",
+   "Network"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Nuvem de mentira, lições de verdade",
+  "en": "Pretend cloud, real lessons"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Sem conta, sem fatura",
+    "en": "No account, no bill"
+   },
+   "d": {
+    "pt": "Nenhum recurso pago é criado e nenhuma credencial real é usada. Os preços são fictícios e ajustáveis.",
+    "en": "No paid resources are created and no real credentials are used. Prices are fictional and adjustable."
+   }
+  },
+  {
+   "t": {
+    "pt": "Falha faz parte",
+    "en": "Failure is part of it"
+   },
+   "d": {
+    "pt": "Cada mundo derruba alguma coisa de propósito, para você ver o que aguenta.",
+    "en": "Every world knocks something down on purpose, so you can see what holds up."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem pressa artificial",
+    "en": "No artificial rush"
+   },
+   "d": {
+    "pt": "Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.",
+    "en": "No mandatory timer, no ranking, no lost progress for being away for days."
+   }
+  },
+  {
+   "t": {
+    "pt": "Acessível",
+    "en": "Accessible"
+   },
+   "d": {
+    "pt": "Teclado e foco visível, diagramas com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.",
+    "en": "Keyboard and visible focus, diagrams with a text alternative, reduced motion and feedback that never relies on colour or sound alone."
+   }
+  }
+ ]
+}
