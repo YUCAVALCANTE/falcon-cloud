@@ -53,5 +53,18 @@ h1 { font-weight: 900; letter-spacing: -.035em; }
 .demo .selo { transform-box: fill-box; transform-origin: center; animation: carimbo 5s ease-in-out infinite; }
 @keyframes carimbo { 0%, 55% { transform: translate(130px, 176px) scale(0); } 65% { transform: translate(130px, 176px) scale(1.15); } 70%, 100% { transform: translate(130px, 176px) scale(1); } }
 
-.mundo details { border-radius: 14px; box-shadow: 0 4px 0 rgba(28, 35, 64, .08); }
-.atos .num { border-radius: 50%; }
+/* ---------- Cenário (v2) ---------- */
+:root { --mapa-fundo: #dce8f3; --trilha-base: rgba(31, 87, 181, .18); --trilha-luz: #1f57b5; --trilha-larg: 4; --trilha-dash: .01 .014;
+  --pulso: #c95f2a; --no-fundo: #ffffff; --no-borda: #1f57b5; --no-icone: #1c2340; --no-raio: 50%; --rodape: #ebe3d6; --vidro: 88%; --raio-mapa: 30px; }
+.fa-ilha { animation: fa-ilha 7s ease-in-out infinite; }
+@keyframes fa-ilha { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.fa-ilha-q { animation: fa-ilha 3s ease-in-out infinite; }
+.fa-nuvens { animation: fa-nuvens 40s linear infinite alternate; }
+@keyframes fa-nuvens { from { transform: translateX(-30px); } to { transform: translateX(60px); } }
+.fa-rota { animation: fa-rota 2.4s linear infinite; }
+@keyframes fa-rota { to { stroke-dashoffset: -44; } }
+.fa-led { animation: cf-acende 1.4s ease-in-out infinite; }
+.no { box-shadow: 0 8px 18px rgba(28, 35, 64, .14); }
+.no[aria-pressed="true"] { background: #1f57b5; color: #fff; box-shadow: 0 0 0 8px rgba(31, 87, 181, .2); }
+.placa { border-radius: 30px; background: #fff; box-shadow: 0 24px 60px rgba(28, 35, 64, .14); }
+.hero-txt { border-radius: 30px; }
