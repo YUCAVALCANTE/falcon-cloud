@@ -486,8 +486,8 @@
    "arte": "p-aprendiz",
    "cor": "#e0723c",
    "papel": {
-    "pt": "Aprendiz · engenheira nova",
-    "en": "Apprentice · new engineer"
+    "pt": "Aprendiz · andorinha, engenheira nova",
+    "en": "Apprentice · swallow, new engineer"
    },
    "desc": {
     "pt": "Acha que dobrar as máquinas resolve tudo. As soluções caras dela são o ponto de partida das missões.",
@@ -499,8 +499,8 @@
    "arte": "p-mentor",
    "cor": "#3f8f6a",
    "papel": {
-    "pt": "Mentor de campo · chefe de operações",
-    "en": "Field mentor · head of operations"
+    "pt": "Mentor de campo · albatroz, chefe de operações",
+    "en": "Field mentor · albatross, head of operations"
    },
    "desc": {
     "pt": "Já viu ilha cair em dia de festa. Questiona cada resultado: e o banco? Quanto isso custa por mês? Alguém testou a restauração?",
