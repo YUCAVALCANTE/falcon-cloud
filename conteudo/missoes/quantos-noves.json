@@ -1,0 +1,532 @@
+{
+ "id": "quantos-noves",
+ "mundo": "07",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "Quantos noves",
+  "en": "How many nines"
+ },
+ "seo": {
+  "slug": "calcular-disponibilidade-em-serie-e-paralelo",
+  "titulo": {
+   "pt": "Como calcular disponibilidade (99,9%) em série e em paralelo: aula grátis",
+   "en": "How to calculate availability (99.9%) in series and in parallel: free lesson"
+  },
+  "descricao": {
+   "pt": "Calcule a disponibilidade de um sistema com peças em série e cópias em paralelo, converta noves em minutos fora do ar por mês e escolha onde a redundância vale o custo.",
+   "en": "Calculate a system's availability with parts in series and copies in parallel, convert nines into minutes down per month and choose where redundancy is worth the cost."
+  }
+ },
+ "abertura": {
+  "pt": "O conselho de Cirrus quer prometer aos visitantes que as reservas funcionam “99,95% do tempo”. Lina somou as promessas de cada peça e chegou num número lindo. Falcon refaz a conta e o número encolhe.",
+  "en": "Cirrus's council wants to promise visitors that bookings work “99.95% of the time”. Lina added up each part's promise and got a lovely number. Falcon redoes the sum and the number shrinks."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Quando um pedido precisa passar por várias peças **em série** (balanceador, aplicação, banco), todas precisam estar de pé: as disponibilidades se **multiplicam**, e o total fica **menor** que a pior peça. Duas peças de 99% em série dão 98,01%.",
+    "en": "When a request must pass through several parts **in series** (load balancer, application, database), all of them must be up: the availabilities **multiply**, and the total ends up **lower** than the weakest part. Two 99% parts in series give 98.01%."
+   },
+   {
+    "pt": "Cópias **em paralelo** fazem o contrário: o serviço só cai se **todas** caírem juntas. Duas cópias de 99% dão 99,99%. Cada “nove” a mais divide o tempo fora do ar por dez, e costuma custar bem mais. Por isso a redundância vai onde a peça é mais fraca.",
+    "en": "Copies **in parallel** do the opposite: the service only goes down if **all** of them fail together. Two 99% copies give 99.99%. Each extra “nine” divides downtime by ten, and usually costs a lot more. That's why redundancy goes where the part is weakest."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Disponibilidade",
+     "en": "Availability"
+    },
+    "def": {
+     "pt": "A fração do tempo em que o serviço responde, como 99,9%.",
+     "en": "The fraction of time the service responds, such as 99.9%."
+    },
+    "dia": {
+     "pt": "Quantos dias do ano a padaria abre.",
+     "en": "How many days a year the bakery opens."
+    },
+    "reserva": {
+     "pt": "As horas em que a ilha atende.",
+     "en": "The hours the island serves."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Em série",
+     "en": "In series"
+    },
+    "def": {
+     "pt": "Peças que precisam funcionar todas ao mesmo tempo; a disponibilidade total é o produto.",
+     "en": "Parts that must all work at once; total availability is the product."
+    },
+    "dia": {
+     "pt": "Luzes de Natal antigas: uma queima, apaga tudo.",
+     "en": "Old Christmas lights: one blows, they all go out."
+    },
+    "reserva": {
+     "pt": "Farol, torre e cúpula no mesmo caminho.",
+     "en": "Lighthouse, tower and dome on the same path."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Em paralelo",
+     "en": "In parallel"
+    },
+    "def": {
+     "pt": "Cópias que se substituem; o serviço só cai se todas caírem.",
+     "en": "Copies that stand in for each other; the service only fails if all fail."
+    },
+    "dia": {
+     "pt": "Duas lâmpadas no mesmo cômodo.",
+     "en": "Two lamps in the same room."
+    },
+    "reserva": {
+     "pt": "Torres repetidas em ilhas diferentes.",
+     "en": "Towers repeated on different islands."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Noves",
+     "en": "Nines"
+    },
+    "def": {
+     "pt": "Jeito de falar de disponibilidade: 99,9% são “três noves” (cerca de 43 minutos fora do ar por mês).",
+     "en": "A way of talking about availability: 99.9% is “three nines” (about 43 minutes down a month)."
+    },
+    "dia": {
+     "pt": "Cada nove a mais, dez vezes menos tempo fora.",
+     "en": "Each extra nine, ten times less downtime."
+    },
+    "reserva": {
+     "pt": "A medida das promessas do conselho.",
+     "en": "The measure of the council's promises."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um site depende de um servidor de 99% e de um banco de 99%.",
+    "en": "A website depends on a 99% server and a 99% database."
+   },
+   "passos": [
+    {
+     "pt": "Em série: 0,99 × 0,99 = 0,9801, ou 98,01%. Pior que cada um sozinho.",
+     "en": "In series: 0.99 × 0.99 = 0.9801, or 98.01%. Worse than either alone."
+    },
+    {
+     "pt": "Dois servidores em paralelo: 1 − (0,01 × 0,01) = 0,9999 só nessa camada.",
+     "en": "Two servers in parallel: 1 − (0.01 × 0.01) = 0.9999 for that layer alone."
+    },
+    {
+     "pt": "Com servidores duplicados e banco sozinho: 0,9999 × 0,99 ≈ 98,99%. O banco virou o gargalo.",
+     "en": "With servers doubled and the database alone: 0.9999 × 0.99 ≈ 98.99%. The database became the bottleneck."
+    }
+   ],
+   "conclusao": {
+    "pt": "Série multiplica e piora; paralelo protege. A corrente quebra no elo mais fraco.",
+    "en": "Series multiplies and worsens; parallel protects. The chain breaks at the weakest link."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Três peças em série, cada uma com 99,9%. A disponibilidade total é…",
+    "en": "Three parts in series, each 99.9%. Total availability is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "menor que 99,9%",
+      "en": "lower than 99.9%"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cerca de 99,7%.",
+      "en": "Right: about 99.7%."
+     }
+    },
+    {
+     "texto": {
+      "pt": "99,9%",
+      "en": "99.9%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria verdade se as falhas nunca somassem; elas somam.",
+      "en": "That would be true if failures never added up; they do."
+     }
+    },
+    {
+     "texto": {
+      "pt": "maior que 99,9%",
+      "en": "higher than 99.9%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Maior só com cópias em paralelo.",
+      "en": "Higher only with copies in parallel."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "O caminho de uma reserva: **balanceador (99,99%)** → **aplicação (99,5%)** → **banco (99,9%)**. Hoje há uma cópia de cada.",
+     "en": "A booking's path: **load balancer (99.99%)** → **application (99.5%)** → **database (99.9%)**. Today there's one copy of each."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A disponibilidade total hoje é mais perto de…",
+     "en": "Today's total availability is closer to…"
+    },
+    "opcoes": [
+     {
+      "pt": "99,99%, a do balanceador",
+      "en": "99.99%, the load balancer's"
+     },
+     {
+      "pt": "99,4%, abaixo da pior peça",
+      "en": "99.4%, below the weakest part"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Em série, as disponibilidades se multiplicam: 0,9999 × 0,995 × 0,999 ≈ 0,9939. Quase 4 horas e meia fora do ar por mês.",
+     "en": "In series, availabilities multiply: 0.9999 × 0.995 × 0.999 ≈ 0.9939. Almost four and a half hours down a month."
+    }
+   },
+   "bancada": {
+    "tipo": "disponibilidade",
+    "titulo": {
+     "pt": "Caminho de uma reserva",
+     "en": "A booking's path"
+    },
+    "itens": [
+     {
+      "id": "lb",
+      "nome": {
+       "pt": "Balanceador",
+       "en": "Load balancer"
+      },
+      "a": 0.9999,
+      "preco": 40,
+      "n": 1,
+      "max": 3
+     },
+     {
+      "id": "app",
+      "nome": {
+       "pt": "Aplicação",
+       "en": "Application"
+      },
+      "a": 0.995,
+      "preco": 120,
+      "n": 1,
+      "max": 3
+     },
+     {
+      "id": "banco",
+      "nome": {
+       "pt": "Banco de dados",
+       "en": "Database"
+      },
+      "a": 0.999,
+      "preco": 260,
+      "n": 1,
+      "max": 3
+     }
+    ],
+    "instrucao": {
+     "pt": "Some cópias em paralelo onde valer a pena. Meta: pelo menos 99,95%, gastando no máximo 800 créditos.",
+     "en": "Add parallel copies where it pays off. Goal: at least 99.95%, spending at most 800 credits."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "disp",
+       "op": ">=",
+       "valor": 99.95
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 800
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Qual peça é a mais fraca? Comece por ela.",
+     "en": "Which part is the weakest? Start there."
+    },
+    {
+     "pt": "Duplicar só a aplicação chega a 99,89%: agora o banco virou o elo fraco.",
+     "en": "Doubling just the application reaches 99.89%: now the database is the weak link."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 aplicações e 2 bancos, 1 balanceador: 99,987% por 800 créditos.",
+     "en": "Worked example: 2 applications and 2 databases, 1 load balancer: 99.987% for 800 credits."
+    }
+   ],
+   "regra": {
+    "pt": "Redundância vai no elo mais fraco primeiro; depois, no próximo mais fraco.",
+    "en": "Redundancy goes on the weakest link first; then on the next weakest."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Para treinar a conta: o correio das ilhas depende de dois serviços em série, **cada um com 99%**.",
+     "en": "To practise the sum: the islands' mail depends on two services in series, **each at 99%**."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Qual é a disponibilidade do correio, em %?",
+     "en": "What's the mail's availability, in %?"
+    },
+    "valor": 98.01,
+    "tol": 0.02,
+    "casas": 2,
+    "sufixo": "%",
+    "erros": [
+     {
+      "valor": 99,
+      "tol": 0.01,
+      "fb": {
+       "pt": "99% seria se um dos dois nunca falhasse. Em série, multiplique.",
+       "en": "99% would be if one of them never failed. In series, multiply."
+      }
+     },
+     {
+      "valor": 99.99,
+      "tol": 0.01,
+      "fb": {
+       "pt": "99,99% é o resultado em paralelo. Aqui os dois precisam funcionar juntos.",
+       "en": "99.99% is the parallel result. Here both must work together."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Em série, multiplique as disponibilidades.",
+     "en": "In series, multiply the availabilities."
+    },
+    {
+     "pt": "0,99 × 0,99.",
+     "en": "0.99 × 0.99."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,99 × 0,99 = 0,9801 = 98,01%.",
+     "en": "Worked example: 0.99 × 0.99 = 0.9801 = 98.01%."
+    }
+   ],
+   "regra": {
+    "pt": "Em série: multiplique. O total fica abaixo da pior peça.",
+    "en": "In series: multiply. The total ends up below the weakest part."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Lina propõe prometer **100%** de disponibilidade: “assim ninguém reclama”.",
+     "en": "Lina suggests promising **100%** availability: “that way nobody complains”."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que o Capitão Brás responde?",
+     "en": "What does Captain Brás answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "100% não existe: cada nove a mais custa muito mais. A meta sai do que os visitantes precisam",
+       "en": "100% doesn't exist: each extra nine costs far more. The target comes from what visitors need"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a meta certa é a que os usuários notam e que se paga.",
+       "en": "Right: the right target is the one users notice and that pays for itself."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Boa ideia, com bastante redundância dá",
+       "en": "Good idea, with enough redundancy it works"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sempre sobra alguma falha conjunta, erro humano ou da rede do próprio visitante.",
+       "en": "There's always some joint failure, human error or the visitor's own network left."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Prometer 100% e não contar as quedas pequenas",
+       "en": "Promise 100% and not count the small outages"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esconder as quedas destrói a confiança da promessa.",
+       "en": "Hiding outages destroys trust in the promise."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que acontece com o custo a cada nove a mais?",
+     "en": "What happens to the cost with each extra nine?"
+    },
+    {
+     "pt": "A internet do visitante tem 100%?",
+     "en": "Does the visitor's internet have 100%?"
+    },
+    {
+     "pt": "Exemplo resolvido: escolher 99,9% ou 99,95% conforme o uso; 100% é impossível e infinitamente caro.",
+     "en": "Worked example: choose 99.9% or 99.95% depending on use; 100% is impossible and infinitely expensive."
+    }
+   ],
+   "regra": {
+    "pt": "A meta de disponibilidade sai da necessidade dos usuários e do custo, nunca é 100%.",
+    "en": "The availability target comes from users' needs and cost; it's never 100%."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "falcon",
+  "pergunta": [
+   {
+    "pt": "Uma pessoa que trabalha de casa tem internet de fibra com **99%** de disponibilidade. Ela contrata um plano de celular, também **99%**, só para usar quando a fibra cair. As falhas das duas não têm relação.",
+    "en": "Someone working from home has fibre internet with **99%** availability. They take out a mobile plan, also **99%**, just for when the fibre goes down. The two fail independently."
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual é a chance de ela ter internet, em %?",
+    "en": "What's the chance they have internet, in %?"
+   },
+   "valor": 99.99,
+   "tol": 0.005,
+   "casas": 2,
+   "sufixo": "%",
+   "erros": [
+    {
+     "valor": 98.01,
+     "tol": 0.02,
+     "fb": {
+      "pt": "98,01% seria em série. Aqui uma substitui a outra: é paralelo.",
+      "en": "98.01% would be in series. Here one replaces the other: it's parallel."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Ela fica sem internet só se as duas caírem juntas.",
+    "en": "They're only offline if both fail together."
+   },
+   {
+    "pt": "Chance de as duas caírem: 0,01 × 0,01.",
+    "en": "Chance both fail: 0.01 × 0.01."
+   },
+   {
+    "pt": "Exemplo resolvido: 1 − 0,0001 = 0,9999 = 99,99%.",
+    "en": "Worked example: 1 − 0.0001 = 0.9999 = 99.99%."
+   }
+  ],
+  "regra": {
+   "pt": "Em paralelo, com falhas independentes: 1 − (chance de todas caírem).",
+   "en": "In parallel, with independent failures: 1 − (chance all fail)."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Duas cópias independentes de 99% em paralelo dão…",
+    "en": "Two independent 99% copies in parallel give…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "99,99%",
+       "en": "99.99%"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "98,01%",
+       "en": "98.01%"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é o resultado em série.",
+       "en": "That's the series result."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": {
+    "pt": "Onde pôr a primeira cópia extra?",
+    "en": "Where should the first extra copy go?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Na peça mais fraca",
+       "en": "On the weakest part"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é o elo que mais derruba o total.",
+       "en": "Right: it's the link that drags the total down most."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na peça mais cara",
+       "en": "On the most expensive part"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Preço não diz onde está o risco.",
+       "en": "Price doesn't tell you where the risk is."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Série multiplica: o total fica abaixo da pior peça. Paralelo: 1 − (chance de todas caírem). Redundância primeiro no elo mais fraco. 99,9% ≈ 43 minutos fora por mês; cada nove divide por dez e custa mais. Nunca 100%.",
+  "en": "Series multiplies: the total ends up below the weakest part. Parallel: 1 − (chance all fail). Redundancy first on the weakest link. 99.9% ≈ 43 minutes down a month; each nine divides by ten and costs more. Never 100%."
+ }
+}

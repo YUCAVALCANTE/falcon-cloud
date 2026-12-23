@@ -1,0 +1,519 @@
+{
+ "id": "escolher-o-modelo",
+ "mundo": "01",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "Escolher o modelo de serviço",
+  "en": "Choosing the service model"
+ },
+ "seo": {
+  "slug": "como-escolher-iaas-paas-ou-saas",
+  "titulo": {
+   "pt": "Como escolher entre IaaS, PaaS e SaaS: aula grátis com casos",
+   "en": "How to choose between IaaS, PaaS and SaaS: free lesson with cases"
+  },
+  "descricao": {
+   "pt": "Pratique a escolha do modelo de serviço de nuvem para cada caso: controle, trabalho da equipe, tempo até publicar e limites. Aula grátis de computação em nuvem.",
+   "en": "Practise choosing the cloud service model for each case: control, team workload, time to launch and limits. Free cloud computing lesson."
+  }
+ },
+ "abertura": {
+  "pt": "Três ilhas pediram ajuda ao mesmo tempo. Lina quer pôr tudo em máquinas virtuais, “que dá para fazer qualquer coisa”. Falcon lembra que cada controle a mais é uma tarefa a mais para alguém fazer de madrugada.",
+  "en": "Three islands asked for help at once. Lina wants to put everything on virtual machines, “since you can do anything with them”. Falcon reminds her that every extra bit of control is one more task for someone to do at night."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Escolher o modelo é trocar **controle** por **trabalho**. IaaS dá liberdade total e exige uma equipe que cuide de sistema, atualizações e segurança. SaaS quase não dá trabalho, mas você aceita o programa como ele é.",
+    "en": "Choosing the model means trading **control** for **work**. IaaS gives total freedom and needs a team to look after the system, updates and security. SaaS is almost no work, but you accept the program as it is."
+   },
+   {
+    "pt": "Uma boa pergunta é: **existe pronto?** Se sim, SaaS. Se o código é seu mas o ambiente é comum, PaaS. Se você precisa de algo que a plataforma não oferece (um sistema específico, um programa antigo), IaaS.",
+    "en": "A good question is: **does it exist ready-made?** If so, SaaS. If the code is yours but the environment is ordinary, PaaS. If you need something the platform doesn't offer (a specific system, an old program), IaaS."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Controle",
+     "en": "Control"
+    },
+    "def": {
+     "pt": "O quanto você pode escolher e mudar: sistema, versões, configurações finas.",
+     "en": "How much you can choose and change: system, versions, fine-grained settings."
+    },
+    "dia": {
+     "pt": "Cozinhar em casa: você escolhe cada ingrediente.",
+     "en": "Cooking at home: you choose every ingredient."
+    },
+    "reserva": {
+     "pt": "Erguer a própria torre numa ilha vazia.",
+     "en": "Building your own tower on an empty island."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Carga operacional",
+     "en": "Operational load"
+    },
+    "def": {
+     "pt": "O trabalho contínuo de manter o serviço: atualizar, vigiar, corrigir, fazer cópias.",
+     "en": "The ongoing work of keeping the service running: updating, watching, fixing, backing up."
+    },
+    "dia": {
+     "pt": "Lavar a louça depois de cozinhar.",
+     "en": "Washing up after cooking."
+    },
+    "reserva": {
+     "pt": "Quem acorda quando a torre apita às 3h.",
+     "en": "Who wakes up when the tower beeps at 3 am."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Aprisionamento",
+     "en": "Lock-in"
+    },
+    "def": {
+     "pt": "A dificuldade de trocar de provedor depois, porque você usou recursos que só ele tem.",
+     "en": "How hard it is to switch provider later, because you used features only it has."
+    },
+    "dia": {
+     "pt": "Um carregador que só serve numa marca de celular.",
+     "en": "A charger that only fits one phone brand."
+    },
+    "reserva": {
+     "pt": "Uma ponte que só encaixa nas ilhas de um construtor.",
+     "en": "A bridge that only fits one builder's islands."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um clube de leitura quer: um formulário de inscrição, um site com o próprio código e um programa antigo de sorteio que só roda num sistema específico.",
+    "en": "A book club wants: a sign-up form, a website with its own code and an old raffle program that only runs on one specific system."
+   },
+   "passos": [
+    {
+     "pt": "Formulário de inscrição existe pronto: **SaaS**.",
+     "en": "Sign-up forms exist ready-made: **SaaS**."
+    },
+    {
+     "pt": "O site tem código próprio, mas roda num ambiente comum: **PaaS**.",
+     "en": "The website has its own code but runs in an ordinary environment: **PaaS**."
+    },
+    {
+     "pt": "O programa antigo precisa de um sistema que a plataforma não oferece: **IaaS**.",
+     "en": "The old program needs a system the platform doesn't offer: **IaaS**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Comece pelo modelo mais pronto que resolve o problema e só desça quando precisar de controle.",
+    "en": "Start with the most ready-made model that solves the problem and only go lower when you need control."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O que você ganha e o que você paga ao escolher IaaS em vez de PaaS?",
+    "en": "What do you gain and what do you pay by choosing IaaS over PaaS?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ganha controle; paga com mais trabalho de manutenção",
+      "en": "You gain control; you pay with more maintenance work"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: liberdade vem com tarefas.",
+      "en": "Right: freedom comes with chores."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ganha menos trabalho; paga com menos controle",
+      "en": "You gain less work; you pay with less control"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o contrário: IaaS dá mais controle e mais trabalho.",
+      "en": "It's the other way round: IaaS gives more control and more work."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Três pedidos chegaram. Escolha o modelo mais pronto que resolve cada um.",
+     "en": "Three requests came in. Pick the most ready-made model that solves each."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Pedidos das ilhas",
+     "en": "Island requests"
+    },
+    "categorias": [
+     {
+      "id": "iaas",
+      "texto": {
+       "pt": "IaaS",
+       "en": "IaaS"
+      }
+     },
+     {
+      "id": "paas",
+      "texto": {
+       "pt": "PaaS",
+       "en": "PaaS"
+      }
+     },
+     {
+      "id": "saas",
+      "texto": {
+       "pt": "SaaS",
+       "en": "SaaS"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "A Ilha das Feiras quer uma agenda compartilhada para os feirantes",
+       "en": "Fair Island wants a shared calendar for its stallholders"
+      },
+      "certa": "saas",
+      "fb": {
+       "pt": "Agenda compartilhada existe pronta: não há código para escrever.",
+       "en": "Shared calendars exist ready-made: there's no code to write."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A Ilha do Farol escreveu um site de reservas e quer publicar sem cuidar de servidores",
+       "en": "Lighthouse Island wrote a booking site and wants to publish it without looking after servers"
+      },
+      "certa": "paas",
+      "fb": {
+       "pt": "Código próprio, ambiente comum, sem vontade de cuidar de sistema: PaaS.",
+       "en": "Own code, ordinary environment, no wish to manage systems: PaaS."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A Ilha das Marés tem um programa antigo de medição que exige uma versão específica do sistema operacional",
+       "en": "Tide Island has an old measurement program that needs a specific operating system version"
+      },
+      "certa": "iaas",
+      "fb": {
+       "pt": "Só uma máquina virtual deixa escolher o sistema operacional exato.",
+       "en": "Only a virtual machine lets you choose the exact operating system."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A equipe quer videochamadas para as reuniões entre ilhas",
+       "en": "The team wants video calls for meetings between islands"
+      },
+      "certa": "saas",
+      "fb": {
+       "pt": "Videochamada é um programa pronto: SaaS.",
+       "en": "Video calling is a ready-made program: SaaS."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro pergunte: existe pronto?",
+     "en": "First ask: does it exist ready-made?"
+    },
+    {
+     "pt": "Se o código é da ilha, sobra PaaS ou IaaS. Precisa de um sistema específico?",
+     "en": "If the code is the island's own, it's PaaS or IaaS. Does it need a specific system?"
+    },
+    {
+     "pt": "Exemplo resolvido: agenda e videochamada → SaaS; site próprio → PaaS; programa que exige um sistema específico → IaaS.",
+     "en": "Worked example: calendar and video calls → SaaS; own website → PaaS; program needing a specific system → IaaS."
+    }
+   ],
+   "regra": {
+    "pt": "Existe pronto → SaaS. Código seu em ambiente comum → PaaS. Precisa escolher o sistema → IaaS.",
+    "en": "Ready-made exists → SaaS. Your code in an ordinary environment → PaaS. Need to choose the system → IaaS."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Eu ainda acho que IaaS é melhor para o site do Farol: “se um dia precisarmos, já temos controle de tudo”. A equipe do Farol tem **duas pessoas**, e nenhuma cuida de servidores.",
+     "en": "I still think IaaS is better for the Lighthouse site: “if we ever need it, we'll already control everything”. The Lighthouse team has **two people**, and neither looks after servers."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com IaaS, o que vai acontecer com as atualizações de segurança do sistema?",
+     "en": "With IaaS, what will happen to the system's security updates?"
+    },
+    "opcoes": [
+     {
+      "pt": "O provedor faz sozinho",
+      "en": "The provider does them on its own"
+     },
+     {
+      "pt": "Vão depender de alguém da equipe lembrar e ter tempo",
+      "en": "They'll depend on someone in the team remembering and having time"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "No IaaS o sistema é da equipe. Com duas pessoas e nenhuma de infraestrutura, as atualizações tendem a atrasar, e sistema desatualizado é porta aberta.",
+     "en": "With IaaS the system belongs to the team. With two people and no infrastructure role, updates tend to slip, and an outdated system is an open door."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a melhor resposta para a Lina?",
+     "en": "What's the best answer for Lina?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ela tem razão: controle nunca é demais",
+       "en": "She's right: you can never have too much control"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Controle que ninguém usa vira só trabalho e risco.",
+       "en": "Control nobody uses just becomes work and risk."
+      }
+     },
+     {
+      "texto": {
+       "pt": "PaaS agora; se um dia o site precisar de algo que a plataforma não dá, migrar só essa parte",
+       "en": "PaaS now; if the site ever needs something the platform can't give, migrate just that part"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: escolha para o que existe hoje, sem pagar adiantado por um controle hipotético.",
+       "en": "Right: choose for what exists today, without paying upfront for hypothetical control."
+      }
+     },
+     {
+      "texto": {
+       "pt": "SaaS, porque é o mais barato",
+       "en": "SaaS, because it's the cheapest"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O site tem código próprio; não existe um SaaS que seja este site.",
+       "en": "The site has its own code; there's no SaaS that is this site."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem vai cuidar do sistema operacional no IaaS?",
+     "en": "Who will look after the operating system with IaaS?"
+    },
+    {
+     "pt": "O controle extra tem custo hoje; o benefício é só “se um dia”.",
+     "en": "The extra control costs something today; the benefit is only “some day”."
+    },
+    {
+     "pt": "Exemplo resolvido: equipe pequena, código próprio, sem necessidade especial → PaaS. Reavaliar quando surgir uma necessidade concreta.",
+     "en": "Worked example: small team, own code, no special need → PaaS. Reassess when a concrete need appears."
+    }
+   ],
+   "regra": {
+    "pt": "Não pague hoje por um controle que só talvez vá usar: cada camada sua é uma tarefa contínua.",
+    "en": "Don't pay today for control you might use some day: every layer you own is an ongoing task."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "O Farol escolheu um PaaS que oferece um banco de dados exclusivo, com recursos que nenhum outro provedor tem. Ficou ótimo e rápido de fazer.",
+     "en": "Lighthouse chose a PaaS offering an exclusive database, with features no other provider has. It turned out great and quick to build."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Capitão Brás quer saber: qual é o risco que precisa ficar anotado?",
+     "en": "Captain Brás wants to know: which risk needs writing down?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Aprisionamento: trocar de provedor depois vai exigir reescrever a parte que usa o banco exclusivo",
+       "en": "Lock-in: switching provider later will mean rewriting the part that uses the exclusive database"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Não é proibido usar, mas é uma decisão consciente, com o custo de saída anotado.",
+       "en": "Right. Using it isn't forbidden, but it's a conscious decision, with the exit cost written down."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum: se ficou bom, está decidido",
+       "en": "None: if it turned out well, it's settled"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Toda escolha tem um custo; o bom registro diz qual é.",
+       "en": "Every choice has a cost; a good record says which."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O banco vai ficar mais lento com o tempo",
+       "en": "The database will get slower over time"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nada indica isso. O risco aqui é depender de um recurso de um só provedor.",
+       "en": "Nothing suggests that. The risk here is depending on one provider's feature."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que acontece se o preço desse provedor subir muito no ano que vem?",
+     "en": "What happens if this provider's price goes up a lot next year?"
+    },
+    {
+     "pt": "Recurso que só um provedor tem prende você a ele.",
+     "en": "A feature only one provider has ties you to it."
+    },
+    {
+     "pt": "Exemplo resolvido: anotar “usamos o banco exclusivo X; sair dele exige reescrever o módulo de reservas”. Decisão consciente.",
+     "en": "Worked example: write down “we use exclusive database X; leaving it means rewriting the booking module”. A conscious decision."
+    }
+   ],
+   "regra": {
+    "pt": "Recurso exclusivo acelera hoje e prende amanhã: anote o custo de saída.",
+    "en": "An exclusive feature speeds you up today and ties you down tomorrow: write down the exit cost."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "falcon",
+  "pergunta": [
+   {
+    "pt": "Uma ONG de duas pessoas quer: receber doações online, mandar um boletim por e-mail e rodar um pequeno sistema próprio que calcula a rota das entregas de cestas.",
+    "en": "A two-person charity wants to: take donations online, send an email newsletter and run a small system of its own that works out the route for food-parcel deliveries."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual combinação faz mais sentido?",
+    "en": "Which combination makes most sense?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Tudo em máquinas virtuais, para ter controle",
+      "en": "Everything on virtual machines, for control"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Duas pessoas não vão conseguir manter três sistemas próprios atualizados.",
+      "en": "Two people won't keep three systems of their own up to date."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Doações e boletim em SaaS; o sistema de rotas, que é código próprio, em PaaS",
+      "en": "Donations and newsletter on SaaS; the routing system, which is its own code, on PaaS"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o pronto onde existe pronto, e plataforma para o código próprio.",
+      "en": "Right: ready-made where it exists, and a platform for its own code."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tudo em SaaS, inclusive o sistema de rotas",
+      "en": "Everything on SaaS, including the routing system"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O sistema de rotas é código da ONG; não existe um SaaS que seja ele.",
+      "en": "The routing system is the charity's own code; there's no SaaS that is it."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Para cada item: existe pronto?",
+    "en": "For each item: does it exist ready-made?"
+   },
+   {
+    "pt": "Doação online e boletim existem prontos. O sistema de rotas é deles.",
+    "en": "Online donations and newsletters exist ready-made. The routing system is theirs."
+   },
+   {
+    "pt": "Exemplo resolvido: SaaS para doações e boletim; PaaS para o sistema de rotas.",
+    "en": "Worked example: SaaS for donations and newsletter; PaaS for the routing system."
+   }
+  ],
+  "regra": {
+   "pt": "Misturar modelos é normal: cada peça no modelo mais pronto que a resolve.",
+   "en": "Mixing models is normal: each piece in the most ready-made model that solves it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "lina",
+   "pergunta": {
+    "pt": "Um programa antigo exige um sistema operacional específico. Qual modelo?",
+    "en": "An old program needs a specific operating system. Which model?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "IaaS",
+       "en": "IaaS"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: só a máquina virtual deixa escolher o sistema.",
+       "en": "Right: only a virtual machine lets you choose the system."
+      }
+     },
+     {
+      "texto": {
+       "pt": "SaaS",
+       "en": "SaaS"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "No SaaS você nem escolhe o programa, quanto mais o sistema.",
+       "en": "With SaaS you don't even choose the program, let alone the system."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Escolher o modelo é trocar controle por trabalho. Comece pelo mais pronto que resolve (SaaS → PaaS → IaaS) e só desça quando houver uma necessidade concreta. Recursos exclusivos de um provedor aceleram, mas prendem: anote o custo de saída.",
+  "en": "Choosing the model means trading control for work. Start with the most ready-made option that solves it (SaaS → PaaS → IaaS) and only go lower when there's a concrete need. A provider's exclusive features speed you up but tie you down: write down the exit cost."
+ }
+}

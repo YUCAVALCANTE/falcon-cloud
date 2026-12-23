@@ -1,0 +1,520 @@
+{
+ "id": "segredos-no-lugar-certo",
+ "mundo": "11",
+ "quem": "lina",
+ "titulo": {
+  "pt": "Segredos no lugar certo",
+  "en": "Secrets in the right place"
+ },
+ "seo": {
+  "slug": "gerenciar-segredos-criptografia-nuvem",
+  "titulo": {
+   "pt": "Gerenciar segredos e criptografia na nuvem: aula grátis",
+   "en": "Managing secrets and encryption in the cloud: free lesson"
+  },
+  "descricao": {
+   "pt": "Saiba onde guardar senhas e chaves (cofre de segredos), o que fazer quando uma vaza num repositório e por que criptografar dados em trânsito e em repouso.",
+   "en": "Learn where to keep passwords and keys (a secrets vault), what to do when one leaks into a repository and why to encrypt data in transit and at rest."
+  }
+ },
+ "abertura": {
+  "pt": "Lina publicou o código do novo mapa num repositório público para mostrar aos amigos. Junto foi a senha do banco de dados, escrita numa linha do código. Seis minutos depois, um robô já estava tentando entrar.",
+  "en": "Lina published the new map's code in a public repository to show her friends. The database password went with it, written on one line of the code. Six minutes later, a bot was already trying to get in."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Segredos** são senhas, chaves e tokens que dão acesso a algo. Eles nunca vão no código, em planilhas ou no chat. O lugar deles é um **cofre de segredos**: guarda criptografado, registra quem leu e entrega ao programa só na hora de rodar.",
+    "en": "**Secrets** are passwords, keys and tokens that grant access to something. They never go in code, spreadsheets or chat. Their place is a **secrets vault**: it stores them encrypted, records who read them and hands them to the program only at run time."
+   },
+   {
+    "pt": "Se um segredo vaza, apagar a linha não basta: o histórico do repositório e os robôs que vasculham a internet já o têm. É preciso **revogar e trocar** (rotacionar) na hora. E os próprios dados se protegem com **criptografia**: em trânsito (entre máquinas, com TLS) e em repouso (no disco).",
+    "en": "If a secret leaks, deleting the line isn't enough: the repository history and the bots combing the internet already have it. You must **revoke and replace** (rotate) it right away. And the data itself is protected with **encryption**: in transit (between machines, with TLS) and at rest (on disk)."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Segredo",
+     "en": "Secret"
+    },
+    "def": {
+     "pt": "Qualquer informação que dá acesso: senha, chave, token.",
+     "en": "Any information that grants access: password, key, token."
+    },
+    "dia": {
+     "pt": "A senha do cofre da loja.",
+     "en": "The shop safe's combination."
+    },
+    "reserva": {
+     "pt": "A senha do banco de Cirrus.",
+     "en": "Cirrus's database password."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Cofre de segredos",
+     "en": "Secrets vault"
+    },
+    "def": {
+     "pt": "Serviço que guarda segredos criptografados, controla e registra quem os lê.",
+     "en": "A service that stores secrets encrypted and controls and logs who reads them."
+    },
+    "dia": {
+     "pt": "Um cofre com livro de assinaturas.",
+     "en": "A safe with a signing-in book."
+    },
+    "reserva": {
+     "pt": "A torre-cofre de Cirrus.",
+     "en": "Cirrus's vault tower."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Rotação",
+     "en": "Rotation"
+    },
+    "def": {
+     "pt": "Trocar um segredo por um novo e invalidar o antigo.",
+     "en": "Replacing a secret with a new one and invalidating the old."
+    },
+    "dia": {
+     "pt": "Trocar a fechadura depois de perder a chave.",
+     "en": "Changing the lock after losing the key."
+    },
+    "reserva": {
+     "pt": "Senha nova, senha velha morta.",
+     "en": "New password, old password dead."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Criptografia em trânsito e em repouso",
+     "en": "Encryption in transit and at rest"
+    },
+    "def": {
+     "pt": "Embaralhar os dados enquanto viajam pela rede e enquanto ficam guardados no disco.",
+     "en": "Scrambling data while it travels over the network and while it's stored on disk."
+    },
+    "dia": {
+     "pt": "Carta lacrada no correio e no arquivo.",
+     "en": "A sealed letter in the post and in the filing cabinet."
+    },
+    "reserva": {
+     "pt": "Recados cifrados entre ilhas.",
+     "en": "Coded notes between islands."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma empresa descobre a chave do serviço de e-mail num print publicado nas redes sociais.",
+    "en": "A company finds its email service key in a screenshot posted on social media."
+   },
+   "passos": [
+    {
+     "pt": "Apagar o post não resolve: alguém pode ter salvado.",
+     "en": "Deleting the post doesn't fix it: someone may have saved it."
+    },
+    {
+     "pt": "A equipe revoga a chave na hora e gera uma nova, guardada no cofre.",
+     "en": "The team revokes the key right away and generates a new one, stored in the vault."
+    },
+    {
+     "pt": "Depois, confere nos registros se a chave antiga foi usada por alguém.",
+     "en": "Then it checks the logs to see if anyone used the old key."
+    }
+   ],
+   "conclusao": {
+    "pt": "Segredo vazado é segredo morto: revogue, troque, investigue.",
+    "en": "A leaked secret is a dead secret: revoke, replace, investigate."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma senha foi publicada num repositório. Apagar o arquivo resolve?",
+    "en": "A password was published in a repository. Does deleting the file fix it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: é preciso trocar a senha na hora",
+      "en": "No: the password must be changed right away"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o histórico e os robôs já a têm.",
+      "en": "Right: the history and the bots already have it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, se apagar rápido",
+      "en": "Yes, if deleted quickly"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Robôs encontram segredos em minutos.",
+      "en": "Bots find secrets within minutes."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Onde a senha do banco pode morar? Separe os lugares.",
+     "en": "Where can the database password live? Sort the places."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Onde guardar a senha do banco",
+     "en": "Where to keep the database password"
+    },
+    "categorias": [
+     {
+      "id": "bom",
+      "texto": {
+       "pt": "Lugar seguro",
+       "en": "Safe place"
+      }
+     },
+     {
+      "id": "ruim",
+      "texto": {
+       "pt": "Lugar perigoso",
+       "en": "Dangerous place"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Escrita numa linha do código, no repositório",
+       "en": "Written on a line of code, in the repository"
+      },
+      "certa": "ruim",
+      "fb": {
+       "pt": "Todo mundo que vê o código vê a senha, e o histórico guarda para sempre.",
+       "en": "Everyone who sees the code sees the password, and the history keeps it forever."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Num cofre de segredos, lida pelo programa na hora de rodar",
+       "en": "In a secrets vault, read by the program at run time"
+      },
+      "certa": "bom",
+      "fb": {
+       "pt": "Criptografada, com acesso controlado e registrado.",
+       "en": "Encrypted, with controlled and logged access."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Numa planilha compartilhada “Senhas da equipe”",
+       "en": "In a shared spreadsheet “Team passwords”"
+      },
+      "certa": "ruim",
+      "fb": {
+       "pt": "Qualquer pessoa com o link vê; ninguém sabe quem viu.",
+       "en": "Anyone with the link sees it; nobody knows who saw."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Numa mensagem fixada no chat da equipe",
+       "en": "In a pinned message in the team chat"
+      },
+      "certa": "ruim",
+      "fb": {
+       "pt": "Chats são copiados, exportados e acessados de vários aparelhos.",
+       "en": "Chats are copied, exported and accessed from many devices."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Numa variável de ambiente preenchida pelo cofre quando o servidor sobe",
+       "en": "In an environment variable filled by the vault when the server starts"
+      },
+      "certa": "bom",
+      "fb": {
+       "pt": "O segredo vem do cofre e não fica escrito em nenhum arquivo.",
+       "en": "The secret comes from the vault and isn't written in any file."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: quem consegue ver? Fica registrado quem viu?",
+     "en": "Ask: who can see it? Is it logged who saw?"
+    },
+    {
+     "pt": "O cofre é o único lugar feito para isso.",
+     "en": "The vault is the only place made for this."
+    },
+    {
+     "pt": "Exemplo resolvido: cofre e variável preenchida pelo cofre → seguro; código, planilha e chat → perigoso.",
+     "en": "Worked example: vault and variable filled by the vault → safe; code, spreadsheet and chat → dangerous."
+    }
+   ],
+   "regra": {
+    "pt": "Segredo mora no cofre; o programa recebe na hora de rodar.",
+    "en": "Secrets live in the vault; the program receives them at run time."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "A senha do banco está pública há seis minutos e um robô está tentando entrar.",
+     "en": "The database password has been public for six minutes and a bot is trying to get in."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que fazer primeiro?",
+     "en": "What should be done first?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Trocar a senha do banco agora, pôr a nova no cofre e depois conferir nos registros se alguém entrou",
+       "en": "Change the database password now, put the new one in the vault and then check the logs to see if anyone got in"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a senha vazada morre na hora; o resto vem depois.",
+       "en": "Right: the leaked password dies immediately; everything else comes after."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar o repositório",
+       "en": "Delete the repository"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O robô já copiou a senha. Ela continua funcionando.",
+       "en": "The bot has already copied the password. It still works."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tornar o repositório privado",
+       "en": "Make the repository private"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ajuda a não espalhar mais, mas a senha já vazou e continua válida.",
+       "en": "It helps stop further spread, but the password has already leaked and is still valid."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A senha vazada ainda funciona?",
+     "en": "Does the leaked password still work?"
+    },
+    {
+     "pt": "O que a torna inútil para o robô?",
+     "en": "What makes it useless to the bot?"
+    },
+    {
+     "pt": "Exemplo resolvido: rotacionar a senha, guardar a nova no cofre, investigar os registros de acesso.",
+     "en": "Worked example: rotate the password, store the new one in the vault, investigate the access logs."
+    }
+   ],
+   "regra": {
+    "pt": "Segredo vazado: revogar e trocar na hora; investigar depois.",
+    "en": "Leaked secret: revoke and replace right away; investigate afterwards."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Os dados dos visitantes viajam entre as ilhas e ficam guardados no disco do banco. Lina pergunta se precisa criptografar os dois.",
+     "en": "Visitors' data travels between islands and is stored on the database's disk. Lina asks if both need encrypting."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que o Capitão Brás responde?",
+     "en": "What does Captain Brás answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim: em trânsito (TLS entre as peças) protege quem escuta a rede; em repouso protege disco e cópias que caiam em mãos erradas",
+       "en": "Yes: in transit (TLS between parts) protects against network eavesdroppers; at rest protects disks and copies that fall into the wrong hands"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: são riscos diferentes, e cada criptografia cobre um.",
+       "en": "Right: they're different risks, and each kind of encryption covers one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só em trânsito: o disco fica no provedor",
+       "en": "Only in transit: the disk stays with the provider"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Backups, cópias e discos descartados também podem vazar.",
+       "en": "Backups, copies and discarded disks can leak too."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum: a rede é privada",
+       "en": "Neither: the network is private"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Rede privada reduz o risco, não o elimina; criptografia é a segunda camada.",
+       "en": "A private network reduces the risk but doesn't remove it; encryption is the second layer."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem poderia ler os dados enquanto viajam? E enquanto estão guardados?",
+     "en": "Who could read the data while it travels? And while it's stored?"
+    },
+    {
+     "pt": "Dois lugares, dois riscos.",
+     "en": "Two places, two risks."
+    },
+    {
+     "pt": "Exemplo resolvido: TLS em toda conexão + disco e backups criptografados.",
+     "en": "Worked example: TLS on every connection + encrypted disks and backups."
+    }
+   ],
+   "regra": {
+    "pt": "Criptografe em trânsito e em repouso: são riscos diferentes.",
+    "en": "Encrypt in transit and at rest: they're different risks."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Numa loja, a senha do sistema do caixa fica num papel colado na tela. Um ex-funcionário ainda lembra dela.",
+    "en": "In a shop, the till system's password is on a note stuck to the screen. A former employee still remembers it."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que a loja deveria fazer, com as ideias desta missão?",
+    "en": "What should the shop do, using this mission's ideas?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Trocar a senha já, dar uma conta própria a cada funcionário e guardar as senhas num gerenciador, não em papel",
+      "en": "Change the password now, give each employee their own account and keep passwords in a manager, not on paper"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: rotação, identidade por pessoa e um cofre.",
+      "en": "Right: rotation, one identity per person and a vault."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Esconder o papel embaixo do teclado",
+      "en": "Hide the note under the keyboard"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A senha continua a mesma e o ex-funcionário ainda a sabe.",
+      "en": "The password stays the same and the former employee still knows it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: ele não trabalha mais lá",
+      "en": "Nothing: they don't work there anymore"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Saber a senha ainda dá acesso.",
+      "en": "Knowing the password still gives access."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "A senha que o ex-funcionário sabe ainda funciona?",
+    "en": "Does the password the former employee knows still work?"
+   },
+   {
+    "pt": "Por que todos usam a mesma senha?",
+    "en": "Why does everyone use the same password?"
+   },
+   {
+    "pt": "Exemplo resolvido: rotacionar, contas individuais e gerenciador de senhas.",
+    "en": "Worked example: rotate, individual accounts and a password manager."
+   }
+  ],
+  "regra": {
+   "pt": "Segredo compartilhado e nunca trocado é segredo vazado.",
+   "en": "A shared secret that's never changed is a leaked secret."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "lina",
+   "pergunta": {
+    "pt": "Onde a senha do banco deve morar?",
+    "en": "Where should the database password live?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Num cofre de segredos",
+       "en": "In a secrets vault"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No código, num arquivo de configuração",
+       "en": "In the code, in a config file"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem vê o código vê a senha.",
+       "en": "Whoever sees the code sees the password."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Segredos moram no cofre, nunca no código, planilha ou chat. Vazou: revogue e troque na hora, depois investigue. Criptografe em trânsito (TLS) e em repouso (disco e backups).",
+  "en": "Secrets live in the vault, never in code, spreadsheets or chat. Leaked: revoke and replace right away, then investigate. Encrypt in transit (TLS) and at rest (disks and backups)."
+ }
+}

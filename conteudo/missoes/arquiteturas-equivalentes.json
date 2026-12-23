@@ -1,0 +1,533 @@
+{
+ "id": "arquiteturas-equivalentes",
+ "mundo": "10",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "Arquiteturas equivalentes",
+  "en": "Equivalent architectures"
+ },
+ "seo": {
+  "slug": "comparar-custo-arquiteturas-nuvem",
+  "titulo": {
+   "pt": "Comparar o custo de arquiteturas na nuvem: transferência de dados, etiquetas e orçamento (aula grátis)",
+   "en": "Comparing cloud architecture costs: data transfer, tags and budgets (free lesson)"
+  },
+  "descricao": {
+   "pt": "Compare duas arquiteturas que fazem a mesma coisa, ache o custo escondido da transferência de dados entre regiões e organize a conta com etiquetas e alertas de orçamento.",
+   "en": "Compare two architectures that do the same thing, find the hidden cost of data transfer between regions and organise the bill with tags and budget alerts."
+  }
+ },
+ "abertura": {
+  "pt": "Duas equipes de Cirrus construíram o mesmo serviço de fotos de jeitos diferentes. As duas dizem que a sua é a mais barata. Falcon pede as contas inteiras, não só a linha das máquinas.",
+  "en": "Two Cirrus teams built the same photo service in different ways. Both say theirs is cheaper. Falcon asks for the whole bills, not just the machines line."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Para comparar arquiteturas **equivalentes** (que entregam o mesmo resultado), some **tudo** o que cada uma cobra: computação, armazenamento, pedidos e, muitas vezes esquecida, a **transferência de dados**. Mandar dados para fora da nuvem ou entre regiões custa por gigabyte, e pode ser a maior linha da conta.",
+    "en": "To compare **equivalent** architectures (delivering the same result), add up **everything** each one charges: compute, storage, requests and, often forgotten, **data transfer**. Sending data out of the cloud or between regions costs per gigabyte, and can be the biggest line on the bill."
+   },
+   {
+    "pt": "E para a conta não virar mistério, cada recurso ganha **etiquetas** (equipe, serviço, ambiente) e cada equipe tem um **alerta de orçamento** que avisa antes de estourar. Custo sem dono não diminui.",
+    "en": "And to stop the bill becoming a mystery, every resource gets **tags** (team, service, environment) and each team has a **budget alert** that warns before overspending. A cost without an owner doesn't shrink."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Transferência de dados",
+     "en": "Data transfer"
+    },
+    "def": {
+     "pt": "O custo de mover dados para fora da nuvem ou entre regiões, cobrado por gigabyte.",
+     "en": "The cost of moving data out of the cloud or between regions, charged per gigabyte."
+    },
+    "dia": {
+     "pt": "O frete, que às vezes custa mais que o produto.",
+     "en": "Shipping, which sometimes costs more than the product."
+    },
+    "reserva": {
+     "pt": "O pedágio das pontes entre arquipélagos.",
+     "en": "The toll on bridges between archipelagos."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Etiqueta (tag)",
+     "en": "Tag"
+    },
+    "def": {
+     "pt": "Um rótulo em cada recurso dizendo de quem é e para que serve.",
+     "en": "A label on each resource saying whose it is and what it's for."
+    },
+    "dia": {
+     "pt": "O nome escrito na marmita da geladeira do escritório.",
+     "en": "The name on a lunchbox in the office fridge."
+    },
+    "reserva": {
+     "pt": "A fita colorida em cada torre.",
+     "en": "The coloured ribbon on each tower."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Alerta de orçamento",
+     "en": "Budget alert"
+    },
+    "def": {
+     "pt": "Um aviso automático quando o gasto chega perto do limite combinado.",
+     "en": "An automatic warning when spending nears the agreed limit."
+    },
+    "dia": {
+     "pt": "O aviso do banco quando o cartão chega a 80% do limite.",
+     "en": "The bank's warning when the card reaches 80% of its limit."
+    },
+    "reserva": {
+     "pt": "O sino que toca quando a equipe gasta demais.",
+     "en": "The bell that rings when a team overspends."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Duas formas de servir um site: A com servidores próprios (300 por mês); B com funções (80 por mês). Mas B busca as imagens em outra região: 5 TB por mês a 0,02 por GB.",
+    "en": "Two ways to serve a website: A with its own servers (300 a month); B with functions (80 a month). But B fetches images from another region: 5 TB a month at 0.02 per GB."
+   },
+   "passos": [
+    {
+     "pt": "Transferência de B: 5.000 GB × 0,02 = 100 por mês.",
+     "en": "B's transfer: 5,000 GB × 0.02 = 100 a month."
+    },
+    {
+     "pt": "Total de B: 80 + 100 = 180, ainda abaixo de A.",
+     "en": "B's total: 80 + 100 = 180, still below A."
+    },
+    {
+     "pt": "Se a transferência fosse de 15 TB, B pagaria 380 e passaria de A.",
+     "en": "If the transfer were 15 TB, B would pay 380 and overtake A."
+    }
+   ],
+   "conclusao": {
+    "pt": "Compare a conta inteira, com transferência, e veja como ela cresce com o uso.",
+    "en": "Compare the whole bill, transfer included, and see how it grows with usage."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual custo costuma ser esquecido ao comparar arquiteturas?",
+    "en": "Which cost is often forgotten when comparing architectures?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Transferência de dados entre regiões ou para a internet",
+      "en": "Data transfer between regions or to the internet"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cobrada por gigabyte e fácil de não ver.",
+      "en": "Right: charged per gigabyte and easy to miss."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O preço das máquinas",
+      "en": "The price of the machines"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse todo mundo olha primeiro.",
+      "en": "Everyone looks at that first."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Equipe Torre: **4 máquinas** ligadas o mês todo, a **0,1 crédito por hora** cada, num mês de **730 horas**. Equipe Vento: funções, **30 milhões** de pedidos por mês a **2 créditos por milhão**.",
+     "en": "Team Tower: **4 machines** on all month, at **0.1 credit an hour** each, in a **730-hour** month. Team Wind: functions, **30 million** requests a month at **2 credits per million**."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Serviço de fotos · computação por mês",
+     "en": "Photo service · compute per month"
+    },
+    "colunas": [
+     {
+      "pt": "equipe",
+      "en": "team"
+     },
+     {
+      "pt": "como roda",
+      "en": "how it runs"
+     },
+     {
+      "pt": "quantidade",
+      "en": "quantity"
+     },
+     {
+      "pt": "preço",
+      "en": "price"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Torre",
+       "en": "Tower"
+      },
+      {
+       "pt": "4 máquinas ligadas",
+       "en": "4 machines on"
+      },
+      {
+       "pt": "730 h cada",
+       "en": "730 h each"
+      },
+      {
+       "pt": "0,1 por hora",
+       "en": "0.1 per hour"
+      }
+     ],
+     [
+      {
+       "pt": "Vento",
+       "en": "Wind"
+      },
+      {
+       "pt": "funções",
+       "en": "functions"
+      },
+      {
+       "pt": "30 milhões de pedidos",
+       "en": "30 million requests"
+      },
+      {
+       "pt": "2 por milhão",
+       "en": "2 per million"
+      }
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos créditos por mês a equipe Vento economiza em computação?",
+     "en": "How many credits a month does Team Wind save on compute?"
+    },
+    "valor": 232,
+    "tol": 0.5,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 292,
+      "tol": 0.5,
+      "fb": {
+       "pt": "292 é a conta da Torre. Falta subtrair a do Vento.",
+       "en": "292 is Tower's bill. You still need to subtract Wind's."
+      }
+     },
+     {
+      "valor": 60,
+      "tol": 0.5,
+      "fb": {
+       "pt": "60 é a conta do Vento. A pergunta é a diferença.",
+       "en": "60 is Wind's bill. The question is the difference."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Torre: 4 × 730 × 0,1.",
+     "en": "Tower: 4 × 730 × 0.1."
+    },
+    {
+     "pt": "Vento: 30 × 2.",
+     "en": "Wind: 30 × 2."
+    },
+    {
+     "pt": "Exemplo resolvido: 292 − 60 = 232 créditos por mês.",
+     "en": "Worked example: 292 − 60 = 232 credits a month."
+    }
+   ],
+   "regra": {
+    "pt": "Compare custos do mesmo período e da mesma entrega.",
+    "en": "Compare costs for the same period and the same delivery."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Mas a equipe Vento guarda as fotos na região de Nimbo e serve os visitantes de Cirrus: são **12.000 GB** atravessando o oceano por mês, a **0,02 crédito por GB**. A Torre guarda tudo em Cirrus.",
+     "en": "But Team Wind stores the photos in the Nimbo region and serves Cirrus's visitors: that's **12,000 GB** crossing the ocean a month, at **0.02 credit per GB**. Tower keeps everything in Cirrus."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com a transferência, quem fica mais barato?",
+     "en": "With the transfer, who comes out cheaper?"
+    },
+    "opcoes": [
+     {
+      "pt": "Continua o Vento",
+      "en": "Still Wind"
+     },
+     {
+      "pt": "Passa a ser a Torre",
+      "en": "Tower takes over"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A transferência custa 12.000 × 0,02 = 240 por mês. O Vento vai para 300, acima dos 292 da Torre.",
+     "en": "The transfer costs 12,000 × 0.02 = 240 a month. Wind goes up to 300, above Tower's 292."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a equipe Vento deveria fazer?",
+     "en": "What should Team Wind do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Guardar as fotos na mesma região dos visitantes: some a transferência e o Vento volta a ser o mais barato",
+       "en": "Store the photos in the same region as the visitors: the transfer disappears and Wind is cheapest again"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: muitas vezes a arquitetura certa é a mesma com os dados no lugar certo.",
+       "en": "Right: often the right architecture is the same one with the data in the right place."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desistir das funções e copiar a Torre",
+       "en": "Give up on functions and copy Tower"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O problema não são as funções; é onde os dados moram.",
+       "en": "The problem isn't the functions; it's where the data lives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ignorar: transferência é detalhe",
+       "en": "Ignore it: transfer is a detail"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aqui ela é a maior linha da conta.",
+       "en": "Here it's the biggest line on the bill."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Calcule a transferência: 12.000 × 0,02.",
+     "en": "Work out the transfer: 12,000 × 0.02."
+    },
+    {
+     "pt": "De onde vem esse custo? Dá para evitá-lo?",
+     "en": "Where does that cost come from? Can it be avoided?"
+    },
+    {
+     "pt": "Exemplo resolvido: 240 de transferência; com as fotos em Cirrus, o Vento volta a custar 60.",
+     "en": "Worked example: 240 in transfer; with the photos in Cirrus, Wind goes back to costing 60."
+    }
+   ],
+   "regra": {
+    "pt": "Dados longe de quem usa custam caro: some a transferência antes de comparar.",
+    "en": "Data far from its users is expensive: add the transfer before comparing."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Na conta de Cirrus há 47 máquinas que ninguém sabe de quem são. Juntas custam 600 créditos por mês.",
+     "en": "Cirrus's bill has 47 machines nobody knows the owner of. Together they cost 600 credits a month."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual prática evita isso daqui em diante?",
+     "en": "Which practice prevents this from now on?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Etiqueta obrigatória (equipe, serviço, ambiente) em todo recurso, e alerta de orçamento por equipe",
+       "en": "Mandatory tags (team, service, environment) on every resource, and a budget alert per team"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada custo ganha dono, e o dono é avisado antes de estourar.",
+       "en": "Right: every cost gets an owner, and the owner is warned before overspending."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar todas as 47 hoje à noite",
+       "en": "Delete all 47 tonight"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Alguma pode ser essencial. Primeiro descobrir os donos; depois desligar o que sobra.",
+       "en": "Some may be essential. First find the owners; then switch off what's spare."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Revisar a conta uma vez por ano",
+       "en": "Review the bill once a year"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um ano de máquinas esquecidas é muito crédito.",
+       "en": "A year of forgotten machines is a lot of credits."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Por que ninguém sabe de quem são?",
+     "en": "Why does nobody know whose they are?"
+    },
+    {
+     "pt": "Quem é avisado quando uma equipe gasta demais?",
+     "en": "Who gets warned when a team overspends?"
+    },
+    {
+     "pt": "Exemplo resolvido: etiquetas obrigatórias + alerta de orçamento em 80% do limite de cada equipe.",
+     "en": "Worked example: mandatory tags + a budget alert at 80% of each team's limit."
+    }
+   ],
+   "regra": {
+    "pt": "Custo sem dono não diminui: etiquetas e alertas de orçamento por equipe.",
+    "en": "A cost without an owner doesn't shrink: tags and budget alerts per team."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "falcon",
+  "pergunta": [
+   {
+    "pt": "Uma família compara comprar um carro com usar aplicativo de transporte. O carro custa 40.000 e o aplicativo, 600 por mês. Alguém diz: “o aplicativo é muito mais barato”.",
+    "en": "A family compares buying a car with using a ride app. The car costs 40,000 and the app 600 a month. Someone says: “the app is much cheaper”."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que falta na comparação, como numa conta de nuvem?",
+    "en": "What's missing from the comparison, as with a cloud bill?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O custo total no mesmo período: seguro, combustível, manutenção e desvalorização do carro, contra os meses de aplicativo",
+      "en": "The total cost over the same period: the car's insurance, fuel, maintenance and depreciation, against the app months"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: comparar 40.000 de uma vez com 600 por mês mistura períodos e esquece linhas.",
+      "en": "Right: comparing 40,000 at once with 600 a month mixes periods and forgets lines."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: 600 é menor que 40.000",
+      "en": "Nothing: 600 is less than 40,000"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um é por mês, o outro de uma vez. Não dá para comparar assim.",
+      "en": "One is monthly, the other one-off. You can't compare them like that."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só a cor do carro",
+      "en": "Just the car's colour"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cor não muda o custo.",
+      "en": "Colour doesn't change the cost."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Os dois números são do mesmo período?",
+    "en": "Are both numbers for the same period?"
+   },
+   {
+    "pt": "Que custos o carro tem além do preço?",
+    "en": "What costs does the car have besides its price?"
+   },
+   {
+    "pt": "Exemplo resolvido: somar tudo em 5 anos dos dois lados e comparar.",
+    "en": "Worked example: add everything over 5 years on both sides and compare."
+   }
+  ],
+  "regra": {
+   "pt": "Custo total, mesmo período, todas as linhas: vale para nuvem e para carro.",
+   "en": "Total cost, same period, every line: true for the cloud and for cars."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Dados numa região, visitantes em outra. O que aparece na conta?",
+    "en": "Data in one region, visitors in another. What shows up on the bill?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Transferência de dados por gigabyte",
+       "en": "Data transfer per gigabyte"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: dentro da nuvem é de graça",
+       "en": "Nothing: inside the cloud it's free"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Entre regiões costuma ser cobrado.",
+       "en": "Between regions it's usually charged."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Compare arquiteturas equivalentes pela conta inteira, no mesmo período: computação, armazenamento, pedidos e transferência de dados. Dados perto de quem usa. Etiquetas em todo recurso e alerta de orçamento por equipe: custo sem dono não diminui.",
+  "en": "Compare equivalent architectures by the whole bill, over the same period: compute, storage, requests and data transfer. Keep data close to its users. Tags on every resource and a budget alert per team: a cost without an owner doesn't shrink."
+ }
+}

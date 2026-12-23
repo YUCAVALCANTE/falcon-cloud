@@ -1,0 +1,475 @@
+{
+ "id": "o-pico-da-feira",
+ "mundo": "05",
+ "quem": "lina",
+ "titulo": {
+  "pt": "O pico da feira",
+  "en": "The fair's peak"
+ },
+ "seo": {
+  "slug": "autoscaling-escalonamento-automatico",
+  "titulo": {
+   "pt": "Autoscaling (escalonamento automático) na nuvem: aula grátis com simulação",
+   "en": "Autoscaling in the cloud: free lesson with simulation"
+  },
+  "descricao": {
+   "pt": "Compare capacidade fixa e escalonamento automático num pico real: limite máximo, folga de utilização e o atraso de reação que faz pedidos se perderem.",
+   "en": "Compare fixed capacity and autoscaling on a real peak: the maximum limit, utilisation headroom and the reaction lag that loses requests."
+  }
+ },
+ "abertura": {
+  "pt": "Toda noite, às 20h, a Grande Feira de Cirrus abre as vendas de ingressos, e o tráfego multiplica por dez em minutos. Manter capacidade para o pico o dia todo custa caro. Lina ouviu falar em “autoscaling” e acha que é mágica.",
+  "en": "Every night at 8 pm, the Cirrus Great Fair opens ticket sales, and traffic multiplies by ten in minutes. Keeping capacity for the peak all day is expensive. Lina has heard of “autoscaling” and thinks it's magic."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Com **escalonamento automático** (autoscaling), o sistema mede a carga e liga ou desliga instâncias sozinho, entre um **mínimo** e um **máximo** que você define. Assim você paga o pico só no pico.",
+    "en": "With **autoscaling**, the system measures the load and starts or stops instances on its own, between a **minimum** and a **maximum** you define. That way you pay for the peak only at the peak."
+   },
+   {
+    "pt": "Mas ele **reage**, não adivinha: uma instância nova leva um tempo para subir. Por isso se escala mirando um **alvo de utilização** abaixo de 100% (deixando **folga**) e com um máximo que caiba no pico. Se o pico tem hora marcada, dá para escalar **antes**, por agenda.",
+    "en": "But it **reacts**, it doesn't guess: a new instance takes time to start. That's why you scale towards a **utilisation target** below 100% (leaving **headroom**) and with a maximum that fits the peak. If the peak has a set time, you can scale **ahead**, on a schedule."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Escalonamento automático",
+     "en": "Autoscaling"
+    },
+    "def": {
+     "pt": "Ligar e desligar instâncias sozinho conforme a carga, entre um mínimo e um máximo.",
+     "en": "Starting and stopping instances automatically with the load, between a minimum and a maximum."
+    },
+    "dia": {
+     "pt": "Abrir mais caixas no supermercado quando a fila cresce.",
+     "en": "Opening more tills in the supermarket as the queue grows."
+    },
+    "reserva": {
+     "pt": "Acender torres conforme chegam visitantes.",
+     "en": "Lighting towers as visitors arrive."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Alvo de utilização",
+     "en": "Utilisation target"
+    },
+    "def": {
+     "pt": "A ocupação média que o autoscaling tenta manter, como 60%; o resto é folga para picos.",
+     "en": "The average occupancy autoscaling tries to keep, such as 60%; the rest is headroom for peaks."
+    },
+    "dia": {
+     "pt": "Encher o ônibus até 60% para caber quem chega no próximo ponto.",
+     "en": "Filling the bus to 60% so the next stop's passengers fit."
+    },
+    "reserva": {
+     "pt": "Cada torre trabalhando com espaço sobrando.",
+     "en": "Each tower working with room to spare."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Atraso de reação",
+     "en": "Reaction lag"
+    },
+    "def": {
+     "pt": "O tempo entre a carga subir e a nova instância começar a atender.",
+     "en": "The time between load rising and the new instance starting to serve."
+    },
+    "dia": {
+     "pt": "O tempo de chamar o caixa extra que estava no estoque.",
+     "en": "The time it takes to call the extra cashier from the stockroom."
+    },
+    "reserva": {
+     "pt": "O tempo de acender uma torre nova.",
+     "en": "The time to light a new tower."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma loja tem pico de 600 pedidos por segundo às 12h; cada instância atende 100; o autoscaling mira 100% de uso e leva uma hora para reagir.",
+    "en": "A shop peaks at 600 requests per second at noon; each instance serves 100; autoscaling targets 100% use and takes an hour to react."
+   },
+   "passos": [
+    {
+     "pt": "Às 11h a carga era 300: ele deixa 3 instâncias para a hora seguinte.",
+     "en": "At 11 am load was 300: it leaves 3 instances for the next hour."
+    },
+    {
+     "pt": "Às 12h chegam 600: metade fica sem resposta enquanto ele reage.",
+     "en": "At noon 600 arrive: half go unanswered while it reacts."
+    },
+    {
+     "pt": "Mirando 50%, às 11h ele já teria 6 instâncias: o pico passa.",
+     "en": "Targeting 50%, at 11 am it would already have 6 instances: the peak gets through."
+    }
+   ],
+   "conclusao": {
+    "pt": "Folga cobre o tempo de reação. Folga demais é ociosidade paga.",
+    "en": "Headroom covers the reaction time. Too much headroom is paid idleness."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Por que o autoscaling costuma mirar menos de 100% de uso?",
+    "en": "Why does autoscaling usually target less than 100% use?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Para ter folga enquanto as instâncias novas sobem",
+      "en": "To have headroom while new instances start"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ele reage com atraso.",
+      "en": "Right: it reacts with a lag."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque instâncias quebram acima de 60%",
+      "en": "Because instances break above 60%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não quebram; o problema é o tempo de reagir a um pico.",
+      "en": "They don't break; the problem is the time it takes to react to a peak."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Primeiro, sem autoscaling. Cada instância atende **100 pedidos por segundo** e custa 0,4 crédito por hora. Olhe o pico das 20h.",
+     "en": "First, without autoscaling. Each instance serves **100 requests per second** and costs 0.4 credit an hour. Look at the 8 pm peak."
+    }
+   ],
+   "bancada": {
+    "tipo": "escala",
+    "titulo": {
+     "pt": "Grande Feira · um dia",
+     "en": "Great Fair · one day"
+    },
+    "curva": "feira",
+    "cap": 100,
+    "preco": 0.4,
+    "modos": [
+     "fixo"
+    ],
+    "inicial": {
+     "modo": "fixo",
+     "n": 5
+    },
+    "instrucao": {
+     "pt": "Ajuste as instâncias fixas. Meta: nenhum pedido perdido.",
+     "en": "Adjust the fixed instances. Goal: no lost requests."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "perdidas",
+       "op": "<=",
+       "valor": 0
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 90
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Qual é a hora mais alta do gráfico?",
+     "en": "What's the highest hour on the chart?"
+    },
+    {
+     "pt": "O pico é 900 pedidos por segundo.",
+     "en": "The peak is 900 requests per second."
+    },
+    {
+     "pt": "Exemplo resolvido: 900 ÷ 100 = 9 instâncias, 86,4 créditos no dia, com quase 80% de ociosidade.",
+     "en": "Worked example: 900 ÷ 100 = 9 instances, 86.4 credits for the day, with almost 80% idleness."
+    }
+   ],
+   "regra": {
+    "pt": "Capacidade fixa paga o pico o dia inteiro.",
+    "en": "Fixed capacity pays for the peak all day."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Agora com autoscaling. Ele olha a carga da hora anterior e ajusta. Lina já configurou: mínimo 1, máximo 6, alvo de 70%.",
+     "en": "Now with autoscaling. It looks at the previous hour's load and adjusts. Lina has already configured it: minimum 1, maximum 6, 70% target."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com o máximo em 6 instâncias, o pico de 900 vai passar?",
+     "en": "With the maximum at 6 instances, will the 900 peak get through?"
+    },
+    "opcoes": [
+     {
+      "pt": "Vai: o autoscaling se vira",
+      "en": "Yes: autoscaling will cope"
+     },
+     {
+      "pt": "Não: 6 × 100 = 600 é menos que 900",
+      "en": "No: 6 × 100 = 600 is less than 900"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O máximo é um teto: o autoscaling não passa dele, nem com fila de visitantes na porta.",
+     "en": "The maximum is a ceiling: autoscaling won't go past it, even with visitors queuing at the door."
+    }
+   },
+   "bancada": {
+    "tipo": "escala",
+    "titulo": {
+     "pt": "Grande Feira · com autoscaling",
+     "en": "Great Fair · with autoscaling"
+    },
+    "curva": "feira",
+    "cap": 100,
+    "preco": 0.4,
+    "modos": [
+     "fixo",
+     "auto"
+    ],
+    "inicial": {
+     "modo": "auto",
+     "min": 1,
+     "max": 6,
+     "alvo": 0.7
+    },
+    "atraso": 1,
+    "instrucao": {
+     "pt": "Ajuste mínimo, máximo e alvo. Meta: nenhum pedido perdido, gastando no máximo 45 créditos (metade do fixo).",
+     "en": "Adjust the minimum, maximum and target. Goal: no lost requests, spending at most 45 credits (half the fixed cost)."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "perdidas",
+       "op": "<=",
+       "valor": 0
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 45
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro, o teto: o máximo precisa caber o pico.",
+     "en": "First, the ceiling: the maximum must fit the peak."
+    },
+    {
+     "pt": "Mesmo com máximo 10, o autoscaling chega atrasado. Baixe o alvo para ter folga.",
+     "en": "Even with a maximum of 10, autoscaling arrives late. Lower the target for headroom."
+    },
+    {
+     "pt": "Exemplo resolvido: mínimo 1, máximo 10, alvo 50%: nada perdido, cerca de 35 créditos.",
+     "en": "Worked example: minimum 1, maximum 10, 50% target: nothing lost, about 35 credits."
+    }
+   ],
+   "regra": {
+    "pt": "Autoscaling precisa de teto que caiba o pico e de folga que cubra o atraso de reação.",
+    "en": "Autoscaling needs a ceiling that fits the peak and headroom that covers the reaction lag."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Funcionou, mas o Capitão Brás repara: o pico da Feira acontece **todo dia às 20h**, sem falta.",
+     "en": "It worked, but Captain Brás notices: the Fair's peak happens **every day at 8 pm**, without fail."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que dá para melhorar sabendo disso?",
+     "en": "What can be improved knowing that?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Escalar por agenda: subir as instâncias às 19h30, antes do pico, e manter o autoscaling para o imprevisto",
+       "en": "Scale on a schedule: bring instances up at 7:30 pm, before the peak, and keep autoscaling for the unexpected"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: pico com hora marcada não precisa esperar a reação. Dá para usar menos folga no resto do dia.",
+       "en": "Right: a peak with a set time doesn't need to wait for a reaction. You can use less headroom the rest of the day."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar para 9 instâncias fixas, para garantir",
+       "en": "Switch to 9 fixed instances, to be safe"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Garante, mas volta a pagar o dobro.",
+       "en": "Safe, but you're back to paying double."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: autoscaling já resolve tudo",
+       "en": "Nothing: autoscaling already handles everything"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele resolveu com bastante folga paga. Conhecer o padrão permite gastar menos.",
+       "en": "It did, with plenty of paid headroom. Knowing the pattern lets you spend less."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O autoscaling precisa esperar a carga subir para reagir. E se você já sabe quando ela vai subir?",
+     "en": "Autoscaling must wait for load to rise before reacting. What if you already know when it will?"
+    },
+    {
+     "pt": "Agenda + autoscaling juntos.",
+     "en": "Schedule + autoscaling together."
+    },
+    {
+     "pt": "Exemplo resolvido: regra agendada “às 19h30, mínimo 9”; às 22h, volta ao mínimo 1.",
+     "en": "Worked example: scheduled rule “at 7:30 pm, minimum 9”; at 10 pm, back to minimum 1."
+    }
+   ],
+   "regra": {
+    "pt": "Pico previsível: escale antes, por agenda. Pico imprevisível: autoscaling com folga.",
+    "en": "Predictable peak: scale ahead, on a schedule. Unpredictable peak: autoscaling with headroom."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Uma padaria tem 2 atendentes de manhã cedo e um movimento enorme das 6h às 8h. Às 6h15, o dono liga para chamar um terceiro atendente, que chega às 7h.",
+    "en": "A bakery has 2 staff early in the morning and a huge rush from 6 to 8 am. At 6:15 the owner phones a third member of staff, who arrives at 7 am."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é o problema e a solução, com as ideias desta missão?",
+    "en": "What's the problem and the fix, using this mission's ideas?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Atraso de reação; como o pico tem hora marcada, escalar o terceiro atendente para as 5h50",
+      "en": "Reaction lag; since the peak has a set time, schedule the third staff member for 5:50 am"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: pico previsível pede escala por agenda.",
+      "en": "Right: a predictable peak calls for scheduled scaling."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Falta de atendentes; contratar 6 para o dia inteiro",
+      "en": "Not enough staff; hire 6 for the whole day"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Resolve o pico pagando ociosidade no resto do dia.",
+      "en": "It fixes the peak by paying for idleness the rest of the day."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhum: chamar quando a fila cresce é o certo",
+      "en": "None: calling when the queue grows is right"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Chamar quando a fila cresce funciona para o imprevisto; aqui o pico é todo dia.",
+      "en": "Calling when the queue grows works for the unexpected; here the peak happens every day."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quanto tempo o terceiro atendente leva para chegar?",
+    "en": "How long does the third staff member take to arrive?"
+   },
+   {
+    "pt": "O pico acontece todo dia na mesma hora.",
+    "en": "The rush happens every day at the same time."
+   },
+   {
+    "pt": "Exemplo resolvido: escala por agenda, terceiro atendente entra antes das 6h.",
+    "en": "Worked example: scheduled scaling, the third staff member starts before 6 am."
+   }
+  ],
+  "regra": {
+   "pt": "Atraso de reação existe fora da nuvem também: o previsível se agenda.",
+   "en": "Reaction lag exists outside the cloud too: schedule what's predictable."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "O autoscaling tem máximo 6, cada instância atende 100 e o pico é 900. O que acontece?",
+    "en": "Autoscaling has a maximum of 6, each instance serves 100 and the peak is 900. What happens?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Perdem-se pedidos: o teto é 600",
+       "en": "Requests are lost: the ceiling is 600"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o máximo é um limite rígido.",
+       "en": "Right: the maximum is a hard limit."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ele passa do máximo no pico",
+       "en": "It goes past the maximum at the peak"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não passa: o máximo existe justamente para controlar o custo.",
+       "en": "It doesn't: the maximum exists precisely to control cost."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Autoscaling liga e desliga instâncias entre um mínimo e um máximo. O máximo precisa caber o pico; o alvo abaixo de 100% dá folga para o atraso de reação. Pico com hora marcada: escale antes, por agenda.",
+  "en": "Autoscaling starts and stops instances between a minimum and a maximum. The maximum must fit the peak; a target below 100% gives headroom for the reaction lag. A peak at a set time: scale ahead, on a schedule."
+ }
+}

@@ -1,0 +1,552 @@
+{
+ "id": "vm-conteiner-ou-funcao",
+ "mundo": "02",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "Máquina, contêiner ou função",
+  "en": "Machine, container or function"
+ },
+ "seo": {
+  "slug": "vm-conteiner-serverless",
+  "titulo": {
+   "pt": "Máquina virtual, contêiner ou serverless: quando usar cada um (aula grátis)",
+   "en": "Virtual machine, container or serverless: when to use each (free lesson)"
+  },
+  "descricao": {
+   "pt": "Compare máquinas virtuais, contêineres e funções serverless numa simulação de carga e custo: quando a função sai mais barata, quando sai mais cara e o que é a partida a frio.",
+   "en": "Compare virtual machines, containers and serverless functions in a load and cost simulation: when a function is cheaper, when it's more expensive and what a cold start is."
+  }
+ },
+ "abertura": {
+  "pt": "A Ilha das Fotos recebe imagens dos visitantes de vez em quando, e alguém precisa reduzi-las. A Ilha do Mercado tem movimento o dia inteiro. Lina quer usar a mesma solução nas duas. Falcon desconfia.",
+  "en": "Photo Island gets visitors' pictures every now and then, and someone needs to shrink them. Market Island is busy all day. Lina wants to use the same solution for both. Falcon is suspicious."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Há três jeitos comuns de rodar código na nuvem. A **máquina virtual** é um computador inteiro, com sistema operacional seu. O **contêiner** empacota só o programa e o que ele precisa, sobe em segundos e roda igual em qualquer lugar. A **função** (serverless) roda só quando um evento chega, e você paga por execução.",
+    "en": "There are three common ways to run code in the cloud. A **virtual machine** is a whole computer, with an operating system of your own. A **container** packs just the program and what it needs, starts in seconds and runs the same anywhere. A **function** (serverless) runs only when an event arrives, and you pay per execution."
+   },
+   {
+    "pt": "A função parece sempre mais barata, mas não é: com movimento constante, pagar por execução sai mais caro que uma máquina ligada. E quando ela fica parada, a primeira chamada demora mais (**partida a frio**).",
+    "en": "Functions look cheaper every time, but they aren't: with constant traffic, paying per execution costs more than a machine that stays on. And when one sits idle, the first call takes longer (a **cold start**)."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Máquina virtual",
+     "en": "Virtual machine"
+    },
+    "def": {
+     "pt": "Um computador simulado dentro de um servidor físico, com sistema operacional próprio.",
+     "en": "A simulated computer inside a physical server, with its own operating system."
+    },
+    "dia": {
+     "pt": "Um apartamento num prédio: parece uma casa inteira.",
+     "en": "A flat in a building: it feels like a whole house."
+    },
+    "reserva": {
+     "pt": "Uma torre inteira numa ilha.",
+     "en": "A whole tower on an island."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Contêiner",
+     "en": "Container"
+    },
+    "def": {
+     "pt": "Pacote com o programa e suas dependências, que compartilha o sistema da máquina e sobe em segundos.",
+     "en": "A package with the program and its dependencies, sharing the machine's system and starting in seconds."
+    },
+    "dia": {
+     "pt": "Uma marmita pronta: abre e come em qualquer mesa.",
+     "en": "A packed lunch: open it and eat at any table."
+    },
+    "reserva": {
+     "pt": "Caixas padronizadas que encaixam em qualquer torre.",
+     "en": "Standard boxes that fit in any tower."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Função (serverless)",
+     "en": "Function (serverless)"
+    },
+    "def": {
+     "pt": "Código que roda só quando um evento chega; o provedor sobe e desliga sozinho, e cobra por execução.",
+     "en": "Code that runs only when an event arrives; the provider starts and stops it, and charges per execution."
+    },
+    "dia": {
+     "pt": "Táxi: paga só a corrida.",
+     "en": "A taxi: you only pay for the ride."
+    },
+    "reserva": {
+     "pt": "Um mensageiro que só voa quando há carta.",
+     "en": "A messenger who only flies when there's a letter."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Partida a frio",
+     "en": "Cold start"
+    },
+    "def": {
+     "pt": "O atraso da primeira execução depois de um tempo parada, enquanto o provedor prepara o ambiente.",
+     "en": "The delay on the first run after some idle time, while the provider prepares the environment."
+    },
+    "dia": {
+     "pt": "Ligar o carro numa manhã fria.",
+     "en": "Starting the car on a cold morning."
+    },
+    "reserva": {
+     "pt": "O mensageiro que estava dormindo.",
+     "en": "The messenger who was asleep."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma pequena loja manda um e-mail de confirmação a cada pedido, uns 50 por dia.",
+    "en": "A small shop sends a confirmation email for each order, about 50 a day."
+   },
+   "passos": [
+    {
+     "pt": "Uma máquina ligada 24 horas para mandar 50 e-mails passa quase todo o tempo parada.",
+     "en": "A machine on 24 hours to send 50 emails sits idle almost all the time."
+    },
+    {
+     "pt": "Uma função roda 50 vezes e cobra 50 execuções.",
+     "en": "A function runs 50 times and charges 50 executions."
+    },
+    {
+     "pt": "Se a loja crescer para milhões de pedidos por hora, constantes, a conta da função passa a da máquina.",
+     "en": "If the shop grows to millions of orders an hour, constantly, the function's bill overtakes the machine's."
+    }
+   ],
+   "conclusao": {
+    "pt": "Função para eventos esparsos; máquina ou contêiner para movimento constante.",
+    "en": "Functions for sparse events; machines or containers for constant traffic."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Quando a função (serverless) costuma ser a escolha mais barata?",
+    "en": "When is a function (serverless) usually the cheapest choice?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Quando os eventos são poucos e espaçados",
+      "en": "When events are few and far between"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: você não paga pelo tempo parado.",
+      "en": "Right: you don't pay for idle time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quando o movimento é alto e constante o dia todo",
+      "en": "When traffic is high and constant all day"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí pagar por execução acumula; uma máquina ligada sai mais barata.",
+      "en": "Then paying per execution adds up; a machine that stays on is cheaper."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Cada tarefa tem um jeito que combina mais. Escolha para cada uma.",
+     "en": "Each task has a best fit. Pick one for each."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Tarefas de Cirrus",
+     "en": "Cirrus tasks"
+    },
+    "categorias": [
+     {
+      "id": "vm",
+      "texto": {
+       "pt": "Máquina virtual",
+       "en": "Virtual machine"
+      }
+     },
+     {
+      "id": "ct",
+      "texto": {
+       "pt": "Contêiner",
+       "en": "Container"
+      }
+     },
+     {
+      "id": "fn",
+      "texto": {
+       "pt": "Função (serverless)",
+       "en": "Function (serverless)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Reduzir uma foto toda vez que um visitante envia uma, algumas vezes por dia",
+       "en": "Shrink a photo each time a visitor uploads one, a few times a day"
+      },
+      "certa": "fn",
+      "fb": {
+       "pt": "Evento esporádico e curto: função, que só roda (e só cobra) quando chega foto.",
+       "en": "A sporadic, short event: a function, which only runs (and only charges) when a photo arrives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um programa antigo que exige um sistema operacional específico e configurado à mão",
+       "en": "An old program that needs a specific, hand-configured operating system"
+      },
+      "certa": "vm",
+      "fb": {
+       "pt": "Só a máquina virtual deixa você escolher e ajustar o sistema inteiro.",
+       "en": "Only a virtual machine lets you choose and tune the whole system."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O site do Mercado, empacotado, que precisa subir cópias em segundos em várias ilhas",
+       "en": "The Market site, packaged, which needs copies started in seconds on several islands"
+      },
+      "certa": "ct",
+      "fb": {
+       "pt": "Pacote padrão que sobe rápido e igual em qualquer lugar: contêiner.",
+       "en": "A standard package that starts quickly and identically anywhere: a container."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mandar um lembrete às 8h todo dia",
+       "en": "Send a reminder at 8 am every day"
+      },
+      "certa": "fn",
+      "fb": {
+       "pt": "Um evento por dia: função agendada. Manter uma máquina ligada para isso seria desperdício.",
+       "en": "One event a day: a scheduled function. Keeping a machine on for that would be waste."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quanto tempo a tarefa fica parada entre um uso e outro?",
+     "en": "How long does the task sit idle between uses?"
+    },
+    {
+     "pt": "Precisa escolher o sistema operacional? Então é máquina virtual.",
+     "en": "Need to choose the operating system? Then it's a virtual machine."
+    },
+    {
+     "pt": "Exemplo resolvido: foto e lembrete → função; programa antigo → máquina virtual; site empacotado que sobe rápido → contêiner.",
+     "en": "Worked example: photo and reminder → function; old program → virtual machine; packaged site that starts fast → container."
+    }
+   ],
+   "regra": {
+    "pt": "Evento esporádico → função. Sistema sob medida → máquina virtual. Pacote que sobe rápido em vários lugares → contêiner.",
+    "en": "Sporadic event → function. Custom system → virtual machine. Package that starts quickly in many places → container."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "A Ilha das Fotos recebe rajadas: quase nada a maior parte do dia, com dois picos curtos. Hoje uma máquina fica ligada o dia todo. Compare com uma função.",
+     "en": "Photo Island gets bursts: almost nothing most of the day, with two short peaks. Today a machine stays on all day. Compare with a function."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para esse movimento em rajadas, qual sai mais barato no dia?",
+     "en": "For this bursty traffic, which is cheaper over the day?"
+    },
+    "opcoes": [
+     {
+      "pt": "A máquina ligada",
+      "en": "The machine left on"
+     },
+     {
+      "pt": "A função",
+      "en": "The function"
+     },
+     {
+      "pt": "Dá o mesmo",
+      "en": "It's the same"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A máquina cobra as 24 horas, inclusive as paradas. A função cobra só as execuções, que aqui são poucas.",
+     "en": "The machine charges for all 24 hours, idle ones included. The function only charges for executions, which are few here."
+    }
+   },
+   "bancada": {
+    "tipo": "escala",
+    "titulo": {
+     "pt": "Ilha das Fotos · um dia",
+     "en": "Photo Island · one day"
+    },
+    "curva": "rajadas",
+    "cap": 100,
+    "preco": 0.4,
+    "precoFuncao": 2,
+    "modos": [
+     "fixo",
+     "funcao"
+    ],
+    "inicial": {
+     "modo": "fixo",
+     "n": 1
+    },
+    "instrucao": {
+     "pt": "Troque o jeito de rodar e compare o custo do dia. A meta: nenhum pedido perdido, gastando no máximo 1 crédito.",
+     "en": "Switch how it runs and compare the day's cost. Goal: no lost requests, spending at most 1 credit."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "perdidas",
+       "op": "<=",
+       "valor": 0
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quanto a máquina cobra nas horas em que não chega nenhuma foto?",
+     "en": "How much does the machine charge in the hours when no photo arrives?"
+    },
+    {
+     "pt": "Troque para “Função” e olhe o custo.",
+     "en": "Switch to “Function” and look at the cost."
+    },
+    {
+     "pt": "Exemplo resolvido: máquina = 24 h × 0,4 = 9,6 créditos; função ≈ 0,4 crédito pelas poucas execuções.",
+     "en": "Worked example: machine = 24 h × 0.4 = 9.6 credits; function ≈ 0.4 credit for the few executions."
+    }
+   ],
+   "regra": {
+    "pt": "Com rajadas e muito tempo parado, a função ganha: não se paga ociosidade.",
+    "en": "With bursts and lots of idle time, the function wins: you don't pay for idleness."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Agora o Mercado: **200 pedidos por segundo o dia inteiro**. Lina quer usar função aqui também, “porque deu certo nas fotos”.",
+     "en": "Now the Market: **200 requests per second all day**. Lina wants a function here too, “because it worked for the photos”."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com movimento alto e constante, a função vai sair…",
+     "en": "With high, constant traffic, the function will come out…"
+    },
+    "opcoes": [
+     {
+      "pt": "mais barata que máquinas",
+      "en": "cheaper than machines"
+     },
+     {
+      "pt": "mais cara que máquinas",
+      "en": "more expensive than machines"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "São 17 milhões de execuções por dia. Pagar uma a uma passa do custo de duas máquinas sempre ocupadas.",
+     "en": "That's 17 million executions a day. Paying for each one beats the cost of two always-busy machines."
+    }
+   },
+   "bancada": {
+    "tipo": "escala",
+    "titulo": {
+     "pt": "Ilha do Mercado · um dia",
+     "en": "Market Island · one day"
+    },
+    "curva": "estavel",
+    "cap": 100,
+    "preco": 0.4,
+    "precoFuncao": 2,
+    "modos": [
+     "fixo",
+     "funcao"
+    ],
+    "inicial": {
+     "modo": "funcao",
+     "n": 1
+    },
+    "instrucao": {
+     "pt": "Encontre a forma mais barata de atender todos os pedidos. Meta: nada perdido e no máximo 25 créditos no dia.",
+     "en": "Find the cheapest way to serve every request. Goal: nothing lost and at most 25 credits for the day."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "perdidas",
+       "op": "<=",
+       "valor": 0
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 25
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Cada máquina atende 100 pedidos por segundo. Quantas cobrem 200?",
+     "en": "Each machine serves 100 requests per second. How many cover 200?"
+    },
+    {
+     "pt": "Volte para “Máquinas fixas” e ajuste a quantidade.",
+     "en": "Switch back to “Fixed machines” and set the number."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 máquinas × 24 h × 0,4 = 19,2 créditos, contra uns 35 da função.",
+     "en": "Worked example: 2 machines × 24 h × 0.4 = 19.2 credits, against about 35 for the function."
+    }
+   ],
+   "regra": {
+    "pt": "Movimento alto e constante: máquina (ou contêiner) ocupada sai mais barata que pagar por execução.",
+    "en": "High, constant traffic: a busy machine (or container) is cheaper than paying per execution."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Um aplicativo de pagamentos precisa responder **sempre** em menos de 100 milissegundos, inclusive na primeira compra da madrugada, quando quase ninguém usa.",
+    "en": "A payments app must **always** respond in under 100 milliseconds, including the first purchase of the night, when almost nobody is using it."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que pesa contra usar só função nesse caso?",
+    "en": "What counts against using only functions here?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A partida a frio: a primeira chamada depois de um tempo parado demora mais",
+      "en": "Cold start: the first call after idle time takes longer"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Dá para manter instâncias “aquecidas” ou usar contêineres sempre ligados, sabendo que isso custa.",
+      "en": "Right. You can keep instances “warm” or use always-on containers, knowing that costs money."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Funções não aguentam pagamentos",
+      "en": "Functions can't handle payments"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aguentam. O problema é o tempo da primeira resposta.",
+      "en": "They can. The problem is the first response time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Funções são sempre mais caras",
+      "en": "Functions are always more expensive"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com pouco movimento, costumam ser mais baratas. Aqui o problema é a latência.",
+      "en": "With little traffic, they're usually cheaper. The problem here is latency."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que acontece com uma função que ficou horas sem uso?",
+    "en": "What happens to a function that went hours unused?"
+   },
+   {
+    "pt": "A exigência é “sempre”, inclusive na primeira chamada.",
+    "en": "The requirement is “always”, including the first call."
+   },
+   {
+    "pt": "Exemplo resolvido: partida a frio quebra o limite de 100 ms na primeira compra; solução é manter algo sempre ligado.",
+    "en": "Worked example: a cold start breaks the 100 ms limit on the first purchase; the fix is to keep something always on."
+   }
+  ],
+  "regra": {
+   "pt": "Exigência de latência firme pesa contra a função pura: pense na partida a frio.",
+   "en": "A firm latency requirement counts against pure functions: think about cold starts."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Movimento constante de milhões de pedidos por hora. Função ou máquinas?",
+    "en": "Constant traffic of millions of requests an hour. Function or machines?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Máquinas ou contêineres",
+       "en": "Machines or containers"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: com movimento constante, pagar por execução sai caro.",
+       "en": "Right: with constant traffic, paying per execution is expensive."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Função",
+       "en": "Function"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Função brilha com eventos esparsos.",
+       "en": "Functions shine with sparse events."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Máquina virtual: sistema sob medida. Contêiner: pacote que sobe rápido e igual em qualquer lugar. Função: paga por execução, ótima para eventos esparsos, cara para movimento constante e com partida a frio.",
+  "en": "Virtual machine: a custom system. Container: a package that starts quickly and identically anywhere. Function: pay per execution, great for sparse events, expensive for constant traffic and with cold starts."
+ }
+}

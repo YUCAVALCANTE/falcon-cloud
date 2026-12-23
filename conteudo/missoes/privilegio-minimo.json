@@ -1,0 +1,549 @@
+{
+ "id": "privilegio-minimo",
+ "mundo": "11",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "Privilégio mínimo",
+  "en": "Least privilege"
+ },
+ "seo": {
+  "slug": "privilegio-minimo-iam-nuvem",
+  "titulo": {
+   "pt": "Privilégio mínimo e permissões (IAM) na nuvem: aula grátis com exercício",
+   "en": "Least privilege and permissions (IAM) in the cloud: free lesson with exercise"
+  },
+  "descricao": {
+   "pt": "Corrija permissões excessivas dando a cada identidade só o que ela precisa, troque chaves permanentes por papéis temporários e proteja quem pode apagar backups.",
+   "en": "Fix excessive permissions by giving each identity only what it needs, swap permanent keys for temporary roles and protect who can delete backups."
+  }
+ },
+ "abertura": {
+  "pt": "Um programa de relatórios de Cirrus foi invadido. O invasor não precisou de nenhum truque: o programa tinha permissão de administrador “porque era mais fácil”. Com ela, apagou os backups. Falcon abre a tabela de permissões. Está toda marcada.",
+  "en": "A Cirrus reporting program was hacked. The attacker needed no tricks: the program had administrator permission “because it was easier”. With it, they deleted the backups. Falcon opens the permissions table. Every box is ticked."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Na nuvem, tudo que age tem uma **identidade**: pessoas, programas, máquinas. Cada identidade recebe **permissões**: o que pode fazer em quais recursos. O princípio do **privilégio mínimo** diz: cada uma recebe só o que precisa para o seu trabalho, e nada mais.",
+    "en": "In the cloud, everything that acts has an **identity**: people, programs, machines. Each identity gets **permissions**: what it may do on which resources. The principle of **least privilege** says: each gets only what it needs for its job, and nothing more."
+   },
+   {
+    "pt": "Assim, quando uma identidade é invadida (e um dia alguma será), o estrago fica do tamanho da permissão dela. Programas devem usar **papéis** com credenciais temporárias, não chaves permanentes. E ações destrutivas, como apagar backups, ficam com pouquíssimas pessoas e exigem **verificação em duas etapas**.",
+    "en": "That way, when an identity is compromised (and one day one will be), the damage is the size of its permission. Programs should use **roles** with temporary credentials, not permanent keys. And destructive actions, such as deleting backups, stay with very few people and require **two-step verification**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Identidade",
+     "en": "Identity"
+    },
+    "def": {
+     "pt": "Quem age: uma pessoa, um programa ou uma máquina, reconhecido pela nuvem.",
+     "en": "Who acts: a person, a program or a machine, recognised by the cloud."
+    },
+    "dia": {
+     "pt": "O crachá de cada funcionário.",
+     "en": "Each employee's badge."
+    },
+    "reserva": {
+     "pt": "Cada torre e cada ave de Cirrus.",
+     "en": "Each tower and each bird in Cirrus."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Privilégio mínimo",
+     "en": "Least privilege"
+    },
+    "def": {
+     "pt": "Dar a cada identidade só as permissões necessárias para o trabalho dela.",
+     "en": "Giving each identity only the permissions its job needs."
+    },
+    "dia": {
+     "pt": "A faxineira tem a chave das salas, não do cofre.",
+     "en": "The cleaner has the room keys, not the safe's."
+    },
+    "reserva": {
+     "pt": "O relatório só lê; não apaga nada.",
+     "en": "The report only reads; it deletes nothing."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Papel (role)",
+     "en": "Role"
+    },
+    "def": {
+     "pt": "Um conjunto de permissões que uma identidade assume por um tempo, com credenciais temporárias.",
+     "en": "A set of permissions an identity takes on for a while, with temporary credentials."
+    },
+    "dia": {
+     "pt": "O crachá de visitante que vale só hoje.",
+     "en": "A visitor badge valid for today only."
+    },
+    "reserva": {
+     "pt": "A licença de voo que vence no fim do dia.",
+     "en": "The flight permit that expires at the end of the day."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma loja online tem um programa que gera notas fiscais. Ele precisa ler pedidos e gravar notas.",
+    "en": "An online shop has a program that generates invoices. It needs to read orders and write invoices."
+   },
+   "passos": [
+    {
+     "pt": "Com permissão de administrador, se for invadido, o invasor apaga a loja inteira.",
+     "en": "With administrator permission, if it's hacked, the attacker deletes the whole shop."
+    },
+    {
+     "pt": "Com “ler pedidos” e “gravar notas”, o invasor consegue só ler pedidos e gravar notas.",
+     "en": "With “read orders” and “write invoices”, the attacker can only read orders and write invoices."
+    },
+    {
+     "pt": "O estrago fica do tamanho da permissão.",
+     "en": "The damage stays the size of the permission."
+    }
+   ],
+   "conclusao": {
+    "pt": "Pergunte para cada identidade: do que ela precisa para trabalhar? O resto sai.",
+    "en": "Ask for each identity: what does it need to work? The rest goes."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Um programa só precisa ler fotos. Que permissão ele recebe?",
+    "en": "A program only needs to read photos. What permission does it get?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Só ler fotos",
+      "en": "Read photos only"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso.",
+      "en": "Right."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Administrador, para não dar erro no futuro",
+      "en": "Administrator, to avoid errors in future"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Permissão sobrando é estrago esperando acontecer.",
+      "en": "Spare permission is damage waiting to happen."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Esta é a tabela de permissões de Cirrus. Hoje, todos podem tudo. O que cada um faz: o **sistema de reservas** lê e grava reservas e mostra fotos; o **relatório** lê reservas; a **galeria** lê e grava fotos.",
+     "en": "This is Cirrus's permissions table. Today, everyone can do everything. What each does: the **booking system** reads and writes bookings and shows photos; the **report** reads bookings; the **gallery** reads and writes photos."
+    }
+   ],
+   "bancada": {
+    "tipo": "permissoes",
+    "titulo": {
+     "pt": "Permissões de Cirrus",
+     "en": "Cirrus permissions"
+    },
+    "identidades": [
+     {
+      "id": "reservas",
+      "texto": {
+       "pt": "sistema de reservas",
+       "en": "booking system"
+      }
+     },
+     {
+      "id": "relatorio",
+      "texto": {
+       "pt": "relatório",
+       "en": "report"
+      }
+     },
+     {
+      "id": "galeria",
+      "texto": {
+       "pt": "galeria de fotos",
+       "en": "photo gallery"
+      }
+     }
+    ],
+    "acoes": [
+     {
+      "id": "ler-reservas",
+      "texto": {
+       "pt": "ler reservas",
+       "en": "read bookings"
+      }
+     },
+     {
+      "id": "gravar-reservas",
+      "texto": {
+       "pt": "gravar reservas",
+       "en": "write bookings"
+      }
+     },
+     {
+      "id": "ler-fotos",
+      "texto": {
+       "pt": "ler fotos",
+       "en": "read photos"
+      }
+     },
+     {
+      "id": "gravar-fotos",
+      "texto": {
+       "pt": "gravar fotos",
+       "en": "write photos"
+      }
+     },
+     {
+      "id": "apagar-backups",
+      "texto": {
+       "pt": "apagar backups",
+       "en": "delete backups"
+      }
+     },
+     {
+      "id": "administrar",
+      "texto": {
+       "pt": "administrar contas",
+       "en": "manage accounts"
+      }
+     }
+    ],
+    "precisa": {
+     "reservas": [
+      "ler-reservas",
+      "gravar-reservas",
+      "ler-fotos"
+     ],
+     "relatorio": [
+      "ler-reservas"
+     ],
+     "galeria": [
+      "ler-fotos",
+      "gravar-fotos"
+     ]
+    },
+    "inicial": {
+     "reservas": [
+      "ler-reservas",
+      "gravar-reservas",
+      "ler-fotos",
+      "gravar-fotos",
+      "apagar-backups",
+      "administrar"
+     ],
+     "relatorio": [
+      "ler-reservas",
+      "gravar-reservas",
+      "ler-fotos",
+      "gravar-fotos",
+      "apagar-backups",
+      "administrar"
+     ],
+     "galeria": [
+      "ler-reservas",
+      "gravar-reservas",
+      "ler-fotos",
+      "gravar-fotos",
+      "apagar-backups",
+      "administrar"
+     ]
+    },
+    "instrucao": {
+     "pt": "Marque e desmarque. Meta: cada identidade com exatamente o que precisa.",
+     "en": "Tick and untick. Goal: each identity with exactly what it needs."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "certo",
+       "op": "=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece tirando o que ninguém precisa no dia a dia: apagar backups e administrar contas.",
+     "en": "Start by removing what nobody needs day to day: deleting backups and managing accounts."
+    },
+    {
+     "pt": "Depois, linha por linha: o relatório só lê reservas.",
+     "en": "Then, row by row: the report only reads bookings."
+    },
+    {
+     "pt": "Exemplo resolvido: reservas = ler e gravar reservas + ler fotos; relatório = ler reservas; galeria = ler e gravar fotos.",
+     "en": "Worked example: bookings = read and write bookings + read photos; report = read bookings; gallery = read and write photos."
+    }
+   ],
+   "regra": {
+    "pt": "Cada identidade só com o que precisa: o estrago de uma invasão fica do tamanho da permissão.",
+    "en": "Each identity with only what it needs: an intrusion's damage stays the size of the permission."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "O relatório acessa o banco com uma **chave permanente** escrita no arquivo de configuração. Falcon sugere trocar por um **papel** da máquina, com credenciais que vencem em uma hora.",
+     "en": "The report reaches the database with a **permanent key** written in its config file. Falcon suggests swapping it for the machine's **role**, with credentials that expire in an hour."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que o papel é melhor?",
+     "en": "Why is the role better?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Se a credencial vazar, ela para de funcionar sozinha em pouco tempo, e não existe chave esquecida num arquivo",
+       "en": "If the credential leaks, it stops working on its own soon, and there's no key forgotten in a file"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: credencial temporária limita o tempo do estrago; não ter chave em arquivo elimina o vazamento mais comum.",
+       "en": "Right: a temporary credential limits how long the damage lasts; having no key in a file removes the most common leak."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o papel dá mais permissões",
+       "en": "Because the role gives more permissions"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As permissões podem ser as mesmas; muda a duração e onde a credencial mora.",
+       "en": "The permissions can be the same; what changes is the duration and where the credential lives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não é melhor: chave permanente é mais simples",
+       "en": "It isn't better: a permanent key is simpler"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Simples para o invasor também: uma chave vazada vale para sempre.",
+       "en": "Simple for the attacker too: a leaked key works forever."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que acontece com uma chave permanente que vaza?",
+     "en": "What happens to a permanent key that leaks?"
+    },
+    {
+     "pt": "E com uma credencial que vence em uma hora?",
+     "en": "And to a credential that expires in an hour?"
+    },
+    {
+     "pt": "Exemplo resolvido: papel da máquina, credencial temporária renovada sozinha, nenhuma chave em arquivo.",
+     "en": "Worked example: the machine's role, a temporary credential renewed automatically, no key in a file."
+    }
+   ],
+   "regra": {
+    "pt": "Programas usam papéis com credenciais temporárias, não chaves permanentes.",
+    "en": "Programs use roles with temporary credentials, not permanent keys."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Agora ninguém do dia a dia pode apagar backups. Mas **alguém** precisa poder, para limpar cópias antigas.",
+     "en": "Now nobody day-to-day can delete backups. But **someone** needs to be able to, to clean up old copies."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Como proteger essa permissão?",
+     "en": "How should that permission be protected?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Duas pessoas no máximo, com verificação em duas etapas, e uma regra que impede apagar backups com menos de 30 dias",
+       "en": "Two people at most, with two-step verification, and a rule preventing deletion of backups younger than 30 days"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: poucas mãos, segunda prova de identidade e um freio contra o pior caso.",
+       "en": "Right: few hands, a second proof of identity and a brake against the worst case."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dar para toda a equipe de operação, para ninguém ficar travado",
+       "en": "Give it to the whole operations team, so nobody gets stuck"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quanto mais pessoas, mais contas para invadir.",
+       "en": "The more people, the more accounts to hack."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Deixar com o relatório, que roda toda noite",
+       "en": "Leave it with the report, which runs every night"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Foi exatamente assim que o invasor apagou os backups.",
+       "en": "That's exactly how the attacker deleted the backups."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quantas contas um invasor teria que tomar?",
+     "en": "How many accounts would an attacker have to take?"
+    },
+    {
+     "pt": "O que impede o pior caso, mesmo com uma conta tomada?",
+     "en": "What prevents the worst case, even with an account taken?"
+    },
+    {
+     "pt": "Exemplo resolvido: duas pessoas + verificação em duas etapas + bloqueio de exclusão por 30 dias.",
+     "en": "Worked example: two people + two-step verification + a 30-day deletion lock."
+    }
+   ],
+   "regra": {
+    "pt": "Ação destrutiva: pouquíssimas pessoas, verificação em duas etapas e uma trava de tempo.",
+    "en": "Destructive actions: very few people, two-step verification and a time lock."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "falcon",
+  "pergunta": [
+   {
+    "pt": "Um aplicativo de lanterna pede acesso aos seus contatos, à localização e ao microfone.",
+    "en": "A flashlight app asks for access to your contacts, location and microphone."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Pensando em privilégio mínimo, o que fazer?",
+    "en": "Thinking about least privilege, what should you do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Negar: uma lanterna só precisa da luz do flash",
+      "en": "Deny: a flashlight only needs the flash"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: permissão que não combina com a função é risco, ou coleta de dados.",
+      "en": "Right: a permission that doesn't match the function is a risk, or data harvesting."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Aceitar tudo, senão o aplicativo pode não funcionar",
+      "en": "Accept everything, otherwise the app might not work"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A lanterna funciona sem contatos, localização e microfone.",
+      "en": "The flashlight works without contacts, location and microphone."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Aceitar só a localização",
+      "en": "Accept only location"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Lanterna também não precisa de localização.",
+      "en": "A flashlight doesn't need location either."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Do que uma lanterna precisa para funcionar?",
+    "en": "What does a flashlight need to work?"
+   },
+   {
+    "pt": "O resto é permissão sobrando.",
+    "en": "The rest is spare permission."
+   },
+   {
+    "pt": "Exemplo resolvido: negar contatos, localização e microfone.",
+    "en": "Worked example: deny contacts, location and microphone."
+   }
+  ],
+  "regra": {
+   "pt": "Privilégio mínimo também vale no seu celular.",
+   "en": "Least privilege applies on your phone too."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Um programa de relatórios precisa só ler reservas. Ele deve poder apagar backups?",
+    "en": "A reporting program only needs to read bookings. Should it be able to delete backups?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não",
+       "en": "No"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: só o que precisa.",
+       "en": "Right: only what it needs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, por precaução",
+       "en": "Yes, just in case"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Precaução seria o contrário.",
+       "en": "Caution would be the opposite."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Privilégio mínimo: cada identidade só com o que precisa; o estrago de uma invasão fica do tamanho da permissão. Programas usam papéis com credenciais temporárias. Ações destrutivas: pouquíssimas pessoas, verificação em duas etapas e trava de tempo.",
+  "en": "Least privilege: each identity with only what it needs; an intrusion's damage stays the size of the permission. Programs use roles with temporary credentials. Destructive actions: very few people, two-step verification and a time lock."
+ }
+}

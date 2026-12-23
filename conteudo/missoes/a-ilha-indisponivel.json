@@ -1,0 +1,636 @@
+{
+ "id": "a-ilha-indisponivel",
+ "mundo": "04",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "A ilha indisponível",
+  "en": "The unavailable island"
+ },
+ "seo": {
+  "slug": "alta-disponibilidade-zonas-de-disponibilidade",
+  "titulo": {
+   "pt": "Alta disponibilidade com zonas de disponibilidade: aula grátis com simulação",
+   "en": "High availability with availability zones: free lesson with simulation"
+  },
+  "descricao": {
+   "pt": "Derrube uma zona inteira e veja o que sobra: espalhe instâncias, réplica do banco com failover e balanceador regional, comparando disponibilidade, tempo de recuperação e custo.",
+   "en": "Take down a whole zone and see what's left: spread instances, add a database replica with failover and a regional load balancer, comparing availability, recovery time and cost."
+  }
+ },
+ "abertura": {
+  "pt": "Ontem à noite a zona A de Cirrus perdeu energia por quarenta minutos, e o sistema de reservas inteiro sumiu junto. Ninguém entende: “mas tínhamos duas instâncias!”. Falcon abre o mapa do arquipélago e aponta: as duas estavam na mesma ilha.",
+  "en": "Last night Cirrus's zone A lost power for forty minutes, and the whole booking system vanished with it. Nobody understands: “but we had two instances!”. Falcon opens the archipelago map and points: both were on the same island."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma **região** é um lugar do mundo onde o provedor tem vários centros de dados. Cada um deles, com energia, rede e refrigeração próprias, é uma **zona de disponibilidade**. Zonas falham de vez em quando, inteiras.",
+    "en": "A **region** is a place in the world where the provider has several data centres. Each one, with its own power, network and cooling, is an **availability zone**. Zones occasionally fail, whole."
+   },
+   {
+    "pt": "Ter duas cópias não basta: elas precisam estar em zonas **diferentes**. E não só a aplicação: o **banco de dados** precisa de réplica em outra zona com **failover** (troca automática), e o **balanceador** que distribui os pedidos também não pode morar numa zona só. Qualquer peça que existe num lugar só é um **ponto único de falha**.",
+    "en": "Having two copies isn't enough: they must be in **different** zones. And not only the application: the **database** needs a replica in another zone with **failover** (automatic switchover), and the **load balancer** spreading requests can't live in a single zone either. Any piece that exists in only one place is a **single point of failure**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Região",
+     "en": "Region"
+    },
+    "def": {
+     "pt": "Uma área geográfica com vários centros de dados do provedor.",
+     "en": "A geographic area with several of the provider's data centres."
+    },
+    "dia": {
+     "pt": "Uma cidade com vários hospitais.",
+     "en": "A city with several hospitals."
+    },
+    "reserva": {
+     "pt": "O Arquipélago Cirrus inteiro.",
+     "en": "The whole Cirrus Archipelago."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Zona de disponibilidade",
+     "en": "Availability zone"
+    },
+    "def": {
+     "pt": "Um ou mais centros de dados com energia e rede independentes dentro de uma região.",
+     "en": "One or more data centres with independent power and networking within a region."
+    },
+    "dia": {
+     "pt": "Cada hospital da cidade, com gerador próprio.",
+     "en": "Each hospital in the city, with its own generator."
+    },
+    "reserva": {
+     "pt": "Cada ilha flutuante: A, B e C.",
+     "en": "Each floating island: A, B and C."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Ponto único de falha",
+     "en": "Single point of failure"
+    },
+    "def": {
+     "pt": "Uma peça que, se falhar, derruba o sistema inteiro.",
+     "en": "A piece that, if it fails, brings down the whole system."
+    },
+    "dia": {
+     "pt": "A única ponte para uma cidade.",
+     "en": "The only bridge into a town."
+    },
+    "reserva": {
+     "pt": "Qualquer peça que só existe numa ilha.",
+     "en": "Any piece that only exists on one island."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Failover",
+     "en": "Failover"
+    },
+    "def": {
+     "pt": "A troca automática para uma cópia reserva quando a principal falha.",
+     "en": "The automatic switch to a standby copy when the main one fails."
+    },
+    "dia": {
+     "pt": "O gerador que liga sozinho quando falta luz.",
+     "en": "The generator that starts on its own in a power cut."
+    },
+    "reserva": {
+     "pt": "A réplica do banco na ilha B assumindo.",
+     "en": "The database replica on island B taking over."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Balanceador de carga",
+     "en": "Load balancer"
+    },
+    "def": {
+     "pt": "A peça que recebe os pedidos e distribui entre as instâncias que estão de pé.",
+     "en": "The piece that receives requests and spreads them across the instances that are up."
+    },
+    "dia": {
+     "pt": "A recepcionista que manda cada cliente para um caixa livre.",
+     "en": "The receptionist sending each customer to a free till."
+    },
+    "reserva": {
+     "pt": "O farol que guia cada visitante a uma torre acesa.",
+     "en": "The lighthouse guiding each visitor to a lit tower."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma loja online tem duas instâncias na zona A, o banco na zona A e o balanceador na zona A.",
+    "en": "An online shop has two instances in zone A, the database in zone A and the load balancer in zone A."
+   },
+   "passos": [
+    {
+     "pt": "Zona A cai: as duas instâncias, o banco e o balanceador caem juntos. Loja fora do ar.",
+     "en": "Zone A goes down: both instances, the database and the load balancer go with it. Shop offline."
+    },
+    {
+     "pt": "Mover uma instância para B não basta: o banco e o balanceador continuam só em A.",
+     "en": "Moving one instance to B isn't enough: the database and load balancer are still only in A."
+    },
+    {
+     "pt": "Com instâncias em A e B, réplica do banco em B com failover e balanceador regional, a queda de qualquer zona deixa a loja de pé.",
+     "en": "With instances in A and B, a database replica in B with failover and a regional load balancer, losing any zone leaves the shop up."
+    }
+   ],
+   "conclusao": {
+    "pt": "Teste cada zona: “se esta ilha cair, o que sobra?”. Toda peça precisa de resposta.",
+    "en": "Test each zone: “if this island goes down, what's left?”. Every piece needs an answer."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Duas instâncias na mesma zona protegem contra a queda dessa zona?",
+    "en": "Do two instances in the same zone protect against that zone failing?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, porque são duas",
+      "en": "Yes, because there are two"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As duas dependem da mesma energia e da mesma rede: caem juntas.",
+      "en": "Both depend on the same power and network: they go down together."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: precisam estar em zonas diferentes",
+      "en": "No: they need to be in different zones"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: redundância só vale se as cópias não falham juntas.",
+      "en": "Right: redundancy only counts if the copies don't fail together."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Este é o sistema de reservas como estava ontem: duas instâncias na **ilha A**. Por enquanto, esqueça o banco: o balanceador já é regional.",
+     "en": "This is the booking system as it was yesterday: two instances on **island A**. For now, forget the database: the load balancer is already regional."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se a ilha A cair, quantas instâncias ficam atendendo?",
+     "en": "If island A goes down, how many instances keep serving?"
+    },
+    "opcoes": [
+     {
+      "pt": "Duas",
+      "en": "Two"
+     },
+     {
+      "pt": "Uma",
+      "en": "One"
+     },
+     {
+      "pt": "Nenhuma",
+      "en": "None"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "As duas estão na mesma ilha e caem juntas. Ter duas protegia contra uma instância travar, não contra a ilha cair.",
+     "en": "Both are on the same island and fall together. Having two protected against one instance crashing, not against the island going down."
+    }
+   },
+   "bancada": {
+    "tipo": "arquipelago",
+    "titulo": {
+     "pt": "Sistema de reservas",
+     "en": "Booking system"
+    },
+    "zonas": [
+     "A",
+     "B",
+     "C"
+    ],
+    "inicial": {
+     "apps": {
+      "A": 2,
+      "B": 0,
+      "C": 0
+     },
+     "lb": "regional",
+     "banco": null,
+     "replicas": [],
+     "failover": false,
+     "minApps": 1
+    },
+    "travar": [
+     "lb",
+     "banco",
+     "replicas",
+     "failover"
+    ],
+    "instrucao": {
+     "pt": "Mova as instâncias entre as ilhas e derrube cada ilha para testar. Meta: o serviço resiste à queda de qualquer ilha, sem comprar instância nova.",
+     "en": "Move instances between islands and knock each island down to test. Goal: the service survives any island going down, without buying a new instance."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "todas",
+       "op": "=",
+       "valor": 1
+      },
+      {
+       "stat": "apps",
+       "op": "<=",
+       "valor": 2
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Derrube a ilha A no simulador e veja o que sobra.",
+     "en": "Knock island A down in the simulator and see what's left."
+    },
+    {
+     "pt": "Com duas instâncias, cada uma pode ficar numa ilha.",
+     "en": "With two instances, each one can be on a different island."
+    },
+    {
+     "pt": "Exemplo resolvido: uma instância na ilha A e outra na B. Cai A, B atende; cai B, A atende; cai C, nada muda.",
+     "en": "Worked example: one instance on island A and another on B. A goes down, B serves; B goes down, A serves; C goes down, nothing changes."
+    }
+   ],
+   "regra": {
+    "pt": "Cópias só protegem se não caem juntas: espalhe por zonas.",
+    "en": "Copies only protect you if they don't fail together: spread them across zones."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Agora o banco de dados entra no mapa. Ele está na **ilha A**, sozinho.",
+     "en": "Now the database comes onto the map. It's on **island A**, alone."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com as instâncias espalhadas, o que acontece se a ilha A cair?",
+     "en": "With the instances spread out, what happens if island A goes down?"
+    },
+    "opcoes": [
+     {
+      "pt": "Nada: a instância da ilha B continua",
+      "en": "Nothing: the instance on island B carries on"
+     },
+     {
+      "pt": "O serviço cai: a instância da ilha B fica sem banco",
+      "en": "The service goes down: the instance on island B has no database"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A aplicação depende do banco. Sem ele, a instância de B está de pé, mas não consegue fazer reserva nenhuma.",
+     "en": "The application depends on the database. Without it, B's instance is up but can't take any booking."
+    }
+   },
+   "bancada": {
+    "tipo": "arquipelago",
+    "titulo": {
+     "pt": "Sistema de reservas com banco",
+     "en": "Booking system with database"
+    },
+    "zonas": [
+     "A",
+     "B",
+     "C"
+    ],
+    "inicial": {
+     "apps": {
+      "A": 1,
+      "B": 1,
+      "C": 0
+     },
+     "lb": "regional",
+     "banco": "A",
+     "replicas": [],
+     "failover": false,
+     "minApps": 1,
+     "precisaBanco": true
+    },
+    "travar": [
+     "apps",
+     "lb"
+    ],
+    "instrucao": {
+     "pt": "Proteja o banco. Meta: o serviço resiste à queda de qualquer ilha.",
+     "en": "Protect the database. Goal: the service survives any island going down."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "todas",
+       "op": "=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O banco existe em quantas ilhas?",
+     "en": "How many islands does the database exist on?"
+    },
+    {
+     "pt": "Uma réplica sozinha não basta: alguém precisa promovê-la quando o principal cai. Ligue o failover.",
+     "en": "A replica alone isn't enough: something has to promote it when the primary goes down. Turn on failover."
+    },
+    {
+     "pt": "Exemplo resolvido: banco principal em A, réplica em B, failover ligado. Cai A, a réplica de B assume em cerca de um minuto.",
+     "en": "Worked example: primary database in A, replica in B, failover on. A goes down, B's replica takes over in about a minute."
+    }
+   ],
+   "regra": {
+    "pt": "O banco também precisa de cópia em outra zona e de failover: aplicação sem banco não atende.",
+    "en": "The database also needs a copy in another zone and failover: an application without its database doesn't serve."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Capitão Brás revisou outra equipe: instâncias em A e B, banco em B com réplica em A e failover. “Está tudo duplicado”, dizem.",
+     "en": "Captain Brás reviewed another team: instances in A and B, database in B with a replica in A and failover. “Everything is duplicated”, they say."
+    }
+   ],
+   "bancada": {
+    "tipo": "arquipelago",
+    "titulo": {
+     "pt": "Sistema da outra equipe",
+     "en": "The other team's system"
+    },
+    "zonas": [
+     "A",
+     "B",
+     "C"
+    ],
+    "inicial": {
+     "apps": {
+      "A": 1,
+      "B": 1,
+      "C": 0
+     },
+     "lb": "A",
+     "banco": "B",
+     "replicas": [
+      "A"
+     ],
+     "failover": true,
+     "minApps": 1,
+     "precisaBanco": true
+    },
+    "travar": [
+     "apps",
+     "banco",
+     "replicas",
+     "failover"
+    ],
+    "instrucao": {
+     "pt": "Derrube as ilhas e ache a peça que ainda não está protegida. Meta: resistir à queda de qualquer ilha.",
+     "en": "Knock the islands down and find the piece that still isn't protected. Goal: survive any island going down."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "todas",
+       "op": "=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual era o ponto único de falha que ninguém viu?",
+     "en": "What was the single point of failure nobody saw?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O balanceador, que morava só na ilha A",
+       "en": "The load balancer, which lived only on island A"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: sem a porta de entrada, ninguém chega às instâncias de pé. Um balanceador regional existe em todas as zonas.",
+       "en": "Right: without the front door, nobody reaches the instances that are up. A regional load balancer exists in every zone."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A réplica do banco",
+       "en": "The database replica"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A réplica estava em outra ilha e com failover: essa parte estava certa.",
+       "en": "The replica was on another island with failover: that part was right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As instâncias",
+       "en": "The instances"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estavam em duas ilhas. O que faltava era a porta de entrada.",
+       "en": "They were on two islands. What was missing was the front door."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Derrube a ilha A: o que para de funcionar, se as instâncias de B e o banco estão de pé?",
+     "en": "Knock island A down: what stops working, if B's instances and the database are up?"
+    },
+    {
+     "pt": "Quem recebe os pedidos antes das instâncias?",
+     "en": "Who receives requests before the instances?"
+    },
+    {
+     "pt": "Exemplo resolvido: o balanceador estava só em A. Trocar por um balanceador regional resolve.",
+     "en": "Worked example: the load balancer was only in A. Switching to a regional load balancer fixes it."
+    }
+   ],
+   "regra": {
+    "pt": "Teste a queda de cada zona para cada peça, inclusive a porta de entrada: o balanceador também falha.",
+    "en": "Test each zone failing for every piece, front door included: the load balancer fails too."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Na Grande Feira, o sistema precisa de **pelo menos duas instâncias atendendo**, mesmo com uma ilha fora do ar. O conselho deu um teto de **920 créditos por mês**.",
+    "en": "During the Great Fair, the system needs **at least two instances serving**, even with an island down. The council set a ceiling of **920 credits a month**."
+   }
+  ],
+  "bancada": {
+   "tipo": "arquipelago",
+   "titulo": {
+    "pt": "Reservas na Grande Feira",
+    "en": "Bookings during the Great Fair"
+   },
+   "zonas": [
+    "A",
+    "B",
+    "C"
+   ],
+   "inicial": {
+    "apps": {
+     "A": 2,
+     "B": 0,
+     "C": 0
+    },
+    "lb": "A",
+    "banco": "A",
+    "replicas": [],
+    "failover": false,
+    "minApps": 2,
+    "precisaBanco": true
+   },
+   "travar": [],
+   "mostrarPrecos": true,
+   "instrucao": {
+    "pt": "Monte tudo do zero. Meta: resistir à queda de qualquer ilha com duas instâncias de pé, gastando no máximo 920 créditos.",
+    "en": "Build it all from scratch. Goal: survive any island going down with two instances up, spending at most 920 credits."
+   },
+   "meta": {
+    "conds": [
+     {
+      "stat": "todas",
+      "op": "=",
+      "valor": 1
+     },
+     {
+      "stat": "custo",
+      "op": "<=",
+      "valor": 920
+     }
+    ]
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Com duas ilhas, cada uma precisa de duas instâncias para aguentar a outra cair. E com três?",
+    "en": "With two islands, each needs two instances to cover the other going down. And with three?"
+   },
+   {
+    "pt": "Uma instância em cada uma das três ilhas: cai uma, sobram duas.",
+    "en": "One instance on each of the three islands: one goes down, two remain."
+   },
+   {
+    "pt": "Exemplo resolvido: 1 instância em A, B e C (360), balanceador regional (40), banco em A com réplica em B e failover (520) = 920.",
+    "en": "Worked example: 1 instance in A, B and C (360), regional load balancer (40), database in A with a replica in B and failover (520) = 920."
+   }
+  ],
+  "regra": {
+   "pt": "Espalhar por mais zonas pode sair mais barato: cada zona perdida leva uma fatia menor.",
+   "en": "Spreading over more zones can be cheaper: each lost zone takes a smaller slice."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Instâncias em duas zonas e banco numa zona só. O sistema resiste à queda da zona do banco?",
+    "en": "Instances in two zones and the database in one zone. Does the system survive the database's zone going down?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: as instâncias ficam sem banco",
+       "en": "No: the instances are left without a database"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: falta réplica com failover.",
+       "en": "Right: it needs a replica with failover."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: as instâncias estão espalhadas",
+       "en": "Yes: the instances are spread out"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Instâncias sem banco não atendem.",
+       "en": "Instances without a database don't serve."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "O balanceador numa zona só é um problema?",
+    "en": "Is a load balancer in a single zone a problem?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim: é um ponto único de falha",
+       "en": "Yes: it's a single point of failure"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: use um balanceador regional.",
+       "en": "Right: use a regional load balancer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: ele só distribui pedidos",
+       "en": "No: it only spreads requests"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se ele cai, nenhum pedido chega a ninguém.",
+       "en": "If it falls, no request reaches anyone."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Zona = centro de dados independente; região = várias zonas. Para resistir à queda de uma zona: instâncias em zonas diferentes, banco com réplica em outra zona e failover, balanceador regional. Teste cada zona e cada peça. Mais zonas podem custar menos que dobrar tudo em duas.",
+  "en": "Zone = independent data centre; region = several zones. To survive a zone failing: instances in different zones, a database with a replica in another zone and failover, a regional load balancer. Test each zone and each piece. More zones can cost less than doubling everything in two."
+ }
+}

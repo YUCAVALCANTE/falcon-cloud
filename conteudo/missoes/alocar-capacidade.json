@@ -1,0 +1,440 @@
+{
+ "id": "alocar-capacidade",
+ "mundo": "02",
+ "quem": "bras",
+ "titulo": {
+  "pt": "Alocar capacidade",
+  "en": "Allocating capacity"
+ },
+ "seo": {
+  "slug": "dimensionar-capacidade-servidores",
+  "titulo": {
+   "pt": "Dimensionar capacidade de servidores na nuvem: aula grátis com simulação",
+   "en": "Sizing server capacity in the cloud: free lesson with simulation"
+  },
+  "descricao": {
+   "pt": "Calcule quantas instâncias atendem o pico, quanto fica ocioso de madrugada e a diferença entre escalar na vertical e na horizontal, numa simulação de carga de 24 horas.",
+   "en": "Work out how many instances cover the peak, how much sits idle at night and the difference between scaling vertically and horizontally, in a 24-hour load simulation."
+  }
+ },
+ "abertura": {
+  "pt": "O Escritório de Cirrus abre às 8h e fecha às 18h. Capitão Brás quer saber quantas instâncias manter ligadas: “nem tão poucas que o sistema caia no pico, nem tantas que a gente pague para elas dormirem”.",
+  "en": "The Cirrus Office opens at 8 am and closes at 6 pm. Captain Brás wants to know how many instances to keep running: “not so few that the system falls over at the peak, not so many that we pay for them to sleep”."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Capacidade** é quanto o sistema aguenta ao mesmo tempo. Com instâncias fixas, você precisa cobrir o **pico**: se a carga passa da capacidade, pedidos são perdidos ou ficam lentos.",
+    "en": "**Capacity** is how much the system can handle at once. With fixed instances, you have to cover the **peak**: if the load goes over capacity, requests are lost or slowed down."
+   },
+   {
+    "pt": "Mas cobrir o pico o dia todo deixa máquinas **ociosas** de madrugada. Há dois jeitos de crescer: **vertical** (uma máquina maior) e **horizontal** (mais máquinas iguais). O horizontal também ajuda quando uma máquina falha.",
+    "en": "But covering the peak all day leaves machines **idle** at night. There are two ways to grow: **vertical** (a bigger machine) and **horizontal** (more identical machines). Horizontal also helps when a machine fails."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Capacidade",
+     "en": "Capacity"
+    },
+    "def": {
+     "pt": "Quanto trabalho o sistema atende por segundo sem perder pedidos.",
+     "en": "How much work the system serves per second without losing requests."
+    },
+    "dia": {
+     "pt": "Lugares num ônibus.",
+     "en": "Seats on a bus."
+    },
+    "reserva": {
+     "pt": "Pedidos por segundo que as torres atendem.",
+     "en": "Requests per second the towers serve."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Ociosidade",
+     "en": "Idleness"
+    },
+    "def": {
+     "pt": "A parte da capacidade paga que ficou sem uso.",
+     "en": "The share of paid capacity that went unused."
+    },
+    "dia": {
+     "pt": "Ônibus rodando vazio de madrugada.",
+     "en": "A bus running empty at night."
+    },
+    "reserva": {
+     "pt": "Torres acesas esperando ninguém.",
+     "en": "Towers lit up waiting for no one."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Escala vertical e horizontal",
+     "en": "Vertical and horizontal scaling"
+    },
+    "def": {
+     "pt": "Vertical: trocar por uma máquina maior. Horizontal: somar mais máquinas iguais.",
+     "en": "Vertical: swap for a bigger machine. Horizontal: add more identical machines."
+    },
+    "dia": {
+     "pt": "Um ônibus maior ou mais ônibus.",
+     "en": "A bigger bus or more buses."
+    },
+    "reserva": {
+     "pt": "Uma torre mais alta ou mais torres.",
+     "en": "A taller tower or more towers."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um site tem pico de 250 pedidos por segundo e cada instância atende 100.",
+    "en": "A site peaks at 250 requests per second and each instance serves 100."
+   },
+   "passos": [
+    {
+     "pt": "2 instâncias = 200: no pico, 50 por segundo ficam sem resposta.",
+     "en": "2 instances = 200: at the peak, 50 per second go unanswered."
+    },
+    {
+     "pt": "3 instâncias = 300: o pico passa, com folga de 50.",
+     "en": "3 instances = 300: the peak gets through, with 50 to spare."
+    },
+    {
+     "pt": "De madrugada, com 20 pedidos por segundo, as 3 ficam quase paradas: é a ociosidade.",
+     "en": "At night, with 20 requests per second, all 3 sit almost idle: that's idleness."
+    }
+   ],
+   "conclusao": {
+    "pt": "Número de instâncias = pico ÷ capacidade de cada uma, arredondado para cima.",
+    "en": "Number of instances = peak ÷ each one's capacity, rounded up."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Pico de 340 pedidos por segundo, 100 por instância. Quantas instâncias fixas, no mínimo?",
+    "en": "Peak of 340 requests per second, 100 per instance. How many fixed instances, at least?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "3",
+      "en": "3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "3 × 100 = 300, abaixo do pico.",
+      "en": "3 × 100 = 300, below the peak."
+     }
+    },
+    {
+     "texto": {
+      "pt": "4",
+      "en": "4"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 340 ÷ 100 = 3,4, arredondado para cima.",
+      "en": "Right: 340 ÷ 100 = 3.4, rounded up."
+     }
+    },
+    {
+     "texto": {
+      "pt": "34",
+      "en": "34"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "34 seriam para 3.400 pedidos por segundo.",
+      "en": "34 would be for 3,400 requests per second."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Este é o movimento de um dia do Escritório. Cada instância atende **100 pedidos por segundo** e custa 0,4 crédito por hora.",
+     "en": "This is one day's traffic at the Office. Each instance serves **100 requests per second** and costs 0.4 credit an hour."
+    }
+   ],
+   "bancada": {
+    "tipo": "escala",
+    "titulo": {
+     "pt": "Escritório de Cirrus · um dia",
+     "en": "Cirrus Office · one day"
+    },
+    "curva": "escritorio",
+    "cap": 100,
+    "preco": 0.4,
+    "modos": [
+     "fixo"
+    ],
+    "inicial": {
+     "modo": "fixo",
+     "n": 2
+    },
+    "instrucao": {
+     "pt": "Ajuste o número de instâncias até nenhum pedido ser perdido, sem gastar a mais. Meta: 0% perdido e no máximo 40 créditos.",
+     "en": "Adjust the number of instances until no request is lost, without overspending. Goal: 0% lost and at most 40 credits."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "perdidas",
+       "op": "<=",
+       "valor": 0
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 40
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Ache a hora mais alta do gráfico.",
+     "en": "Find the highest hour on the chart."
+    },
+    {
+     "pt": "O pico é 340. Divida pela capacidade de cada instância.",
+     "en": "The peak is 340. Divide by each instance's capacity."
+    },
+    {
+     "pt": "Exemplo resolvido: 340 ÷ 100 = 3,4 → 4 instâncias; 4 × 24 h × 0,4 = 38,4 créditos.",
+     "en": "Worked example: 340 ÷ 100 = 3.4 → 4 instances; 4 × 24 h × 0.4 = 38.4 credits."
+    }
+   ],
+   "regra": {
+    "pt": "Com capacidade fixa: instâncias = pico ÷ capacidade de cada uma, arredondado para cima.",
+    "en": "With fixed capacity: instances = peak ÷ each one's capacity, rounded up."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Na semana da Grande Feira, a previsão é de o pico crescer **20%**: de 340 para 408 pedidos por segundo.",
+     "en": "During the Great Fair week, the peak is forecast to grow **20%**: from 340 to 408 requests per second."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantas instâncias fixas são necessárias nessa semana?",
+     "en": "How many fixed instances are needed that week?"
+    },
+    "valor": 5,
+    "tol": 0,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 4,
+      "tol": 0,
+      "fb": {
+       "pt": "4 × 100 = 400, e o pico é 408: ainda faltam 8 por segundo.",
+       "en": "4 × 100 = 400, and the peak is 408: still 8 per second short."
+      }
+     },
+     {
+      "valor": 4.08,
+      "tol": 0.01,
+      "fb": {
+       "pt": "Não existe 0,08 de instância: arredonde para cima.",
+       "en": "There's no such thing as 0.08 of an instance: round up."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Divida 408 pela capacidade de cada instância.",
+     "en": "Divide 408 by each instance's capacity."
+    },
+    {
+     "pt": "4,08 instâncias não existe. Para cima ou para baixo?",
+     "en": "4.08 instances doesn't exist. Up or down?"
+    },
+    {
+     "pt": "Exemplo resolvido: 408 ÷ 100 = 4,08 → 5 instâncias.",
+     "en": "Worked example: 408 ÷ 100 = 4.08 → 5 instances."
+    }
+   ],
+   "regra": {
+    "pt": "Capacidade sempre se arredonda para cima: um pedaço de instância não existe.",
+    "en": "Capacity always rounds up: part of an instance doesn't exist."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Lina propõe trocar as 4 instâncias por **uma só, quatro vezes maior**: “mesma capacidade, menos coisas para cuidar”.",
+     "en": "Lina suggests swapping the 4 instances for **a single one, four times bigger**: “same capacity, fewer things to look after”."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que se perde com essa troca?",
+     "en": "What's lost with that swap?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada: a capacidade é a mesma",
+       "en": "Nothing: the capacity is the same"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A capacidade é a mesma, mas agora tudo depende de uma máquina só.",
+       "en": "The capacity is the same, but now everything depends on one machine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Se a única máquina falhar, o serviço inteiro cai; com quatro, perder uma deixa três atendendo",
+       "en": "If the single machine fails, the whole service goes down; with four, losing one leaves three serving"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: escalar na horizontal também é proteção contra falha.",
+       "en": "Right: scaling horizontally is also protection against failure."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A máquina grande é sempre mais cara",
+       "en": "The big machine is always more expensive"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Muitas vezes o preço é proporcional. O problema é o ponto único de falha.",
+       "en": "The price is often proportional. The problem is the single point of failure."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que acontece com o serviço se essa única máquina reiniciar?",
+     "en": "What happens to the service if that one machine restarts?"
+    },
+    {
+     "pt": "Com quatro máquinas, uma falha tira quanto da capacidade?",
+     "en": "With four machines, how much capacity does one failure take away?"
+    },
+    {
+     "pt": "Exemplo resolvido: uma máquina grande = ponto único de falha. Quatro pequenas: uma falha tira 25%, o resto segue.",
+     "en": "Worked example: one big machine = single point of failure. Four small ones: one failure takes 25%, the rest carry on."
+    }
+   ],
+   "regra": {
+    "pt": "Crescer na horizontal dá capacidade e tolerância a falhas; na vertical, só capacidade.",
+    "en": "Growing horizontally gives capacity and fault tolerance; vertically, only capacity."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Uma rádio online tem picos de 1.800 ouvintes simultâneos no jogo de domingo. Cada servidor de transmissão aguenta 500 ouvintes.",
+    "en": "An online radio peaks at 1,800 simultaneous listeners during the Sunday match. Each streaming server handles 500 listeners."
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos servidores, no mínimo, no domingo?",
+    "en": "How many servers, at least, on Sunday?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "casas": 0,
+   "erros": [
+    {
+     "valor": 3,
+     "tol": 0,
+     "fb": {
+      "pt": "3 × 500 = 1.500: faltam 300 ouvintes.",
+      "en": "3 × 500 = 1,500: 300 listeners short."
+     }
+    },
+    {
+     "valor": 3.6,
+     "tol": 0.01,
+     "fb": {
+      "pt": "Arredonde para cima: 0,6 de servidor não existe.",
+      "en": "Round up: 0.6 of a server doesn't exist."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Pico ÷ capacidade de cada servidor.",
+    "en": "Peak ÷ each server's capacity."
+   },
+   {
+    "pt": "1.800 ÷ 500 = 3,6.",
+    "en": "1,800 ÷ 500 = 3.6."
+   },
+   {
+    "pt": "Exemplo resolvido: 3,6 → 4 servidores.",
+    "en": "Worked example: 3.6 → 4 servers."
+   }
+  ],
+  "regra": {
+   "pt": "A mesma conta vale fora da nuvem: pico ÷ capacidade, para cima.",
+   "en": "The same sum works outside the cloud: peak ÷ capacity, rounded up."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "Uma máquina grande ou quatro pequenas com a mesma capacidade: qual tolera a falha de uma máquina?",
+    "en": "One big machine or four small ones with the same capacity: which tolerates one machine failing?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "As quatro pequenas",
+       "en": "The four small ones"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: perder uma deixa 75% da capacidade.",
+       "en": "Right: losing one leaves 75% of capacity."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A grande",
+       "en": "The big one"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela é um ponto único de falha.",
+       "en": "It's a single point of failure."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Capacidade fixa cobre o pico: instâncias = pico ÷ capacidade, arredondado para cima. O custo vem com ociosidade fora do pico. Crescer na horizontal dá capacidade e tolerância a falha; na vertical, só capacidade.",
+  "en": "Fixed capacity covers the peak: instances = peak ÷ capacity, rounded up. The cost comes with idleness outside the peak. Growing horizontally gives capacity and fault tolerance; vertically, only capacity."
+ }
+}

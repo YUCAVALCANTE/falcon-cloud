@@ -1,0 +1,263 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Cloud",
+   "tema": {
+    "pt": "IaaS, PaaS, SaaS e responsabilidade compartilhada",
+    "en": "IaaS, PaaS, SaaS and shared responsibility"
+   },
+   "resumo": {
+    "pt": "Entender o que o provedor cuida e o que continua seu, e escolher o modelo de serviço.",
+    "en": "Understand what the provider handles and what stays yours, and choose the service model."
+   },
+   "missoes": [
+    "quem-cuida-de-que",
+    "escolher-o-modelo"
+   ]
+  },
+  {
+   "numero": "02",
+   "nome": "Compute",
+   "tema": {
+    "pt": "Máquinas virtuais, contêineres e serverless",
+    "en": "Virtual machines, containers and serverless"
+   },
+   "resumo": {
+    "pt": "Escolher onde o código roda e alocar capacidade para cada carga.",
+    "en": "Choose where code runs and allocate capacity for each workload."
+   },
+   "missoes": [
+    "vm-conteiner-ou-funcao",
+    "alocar-capacidade"
+   ]
+  },
+  {
+   "numero": "03",
+   "nome": "Storage",
+   "tema": {
+    "pt": "Objetos, blocos, arquivos e durabilidade",
+    "en": "Objects, blocks, files and durability"
+   },
+   "resumo": {
+    "pt": "Escolher o armazenamento pelo jeito de acesso e não confundir durabilidade com backup.",
+    "en": "Choose storage by access pattern and don't confuse durability with backup."
+   },
+   "missoes": [
+    "objeto-bloco-ou-arquivo",
+    "durabilidade-nao-e-backup"
+   ]
+  },
+  {
+   "numero": "04",
+   "nome": "Network",
+   "tema": {
+    "pt": "Regiões, zonas, redes e identidade",
+    "en": "Regions, zones, networks and identity"
+   },
+   "resumo": {
+    "pt": "Espalhar o sistema por zonas sem pontos únicos de falha e montar uma rede segura.",
+    "en": "Spread the system across zones without single points of failure and build a secure network."
+   },
+   "missoes": [
+    "a-ilha-indisponivel",
+    "a-rede-das-ilhas"
+   ]
+  },
+  {
+   "numero": "05",
+   "nome": "Scale",
+   "tema": {
+    "pt": "Balanceamento, autoscaling e filas",
+    "en": "Load balancing, autoscaling and queues"
+   },
+   "resumo": {
+    "pt": "Atravessar o pico da Grande Feira sem perder pedidos e sem pagar o pico o dia todo.",
+    "en": "Get through the Great Fair's peak without losing requests and without paying for the peak all day."
+   },
+   "missoes": [
+    "o-pico-da-feira",
+    "a-fila-que-segura-o-pico"
+   ]
+  },
+  {
+   "numero": "06",
+   "nome": "Distributed",
+   "tema": {
+    "pt": "Replicação, partição e consistência",
+    "en": "Replication, partitions and consistency"
+   },
+   "resumo": {
+    "pt": "Decidir o que cada dado faz quando a rede entre as ilhas falha.",
+    "en": "Decide what each piece of data does when the network between islands fails."
+   },
+   "missoes": [
+    "o-cabo-cortado",
+    "o-conselho-das-replicas"
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "Reliability",
+   "tema": {
+    "pt": "SLO, redundância e degradação",
+    "en": "SLOs, redundancy and degradation"
+   },
+   "resumo": {
+    "pt": "Calcular disponibilidade, escolher onde a redundância vale e decidir pelo orçamento de erros.",
+    "en": "Calculate availability, choose where redundancy pays and decide by the error budget."
+   },
+   "missoes": [
+    "quantos-noves",
+    "o-orcamento-de-erros"
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Recovery",
+   "tema": {
+    "pt": "Backup, RTO, RPO e testes de restauração",
+    "en": "Backups, RTO, RPO and restore tests"
+   },
+   "resumo": {
+    "pt": "Planejar quanto se perde e quanto se espera, e provar que o backup restaura.",
+    "en": "Plan how much is lost and how long you wait, and prove the backup restores."
+   },
+   "missoes": [
+    "rpo-e-rto",
+    "o-backup-que-ninguem-testou"
+   ]
+  },
+  {
+   "numero": "09",
+   "nome": "Observe",
+   "tema": {
+    "pt": "Logs, métricas, traces e alertas",
+    "en": "Logs, metrics, traces and alerts"
+   },
+   "resumo": {
+    "pt": "Diagnosticar um incidente distribuído seguindo as pistas certas.",
+    "en": "Diagnose a distributed incident by following the right clues."
+   },
+   "missoes": [
+    "logs-metricas-e-traces",
+    "o-incidente-da-terca"
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "FinOps",
+   "tema": {
+    "pt": "Custos, utilização e orçamento",
+    "en": "Costs, utilisation and budgets"
+   },
+   "resumo": {
+    "pt": "Cortar a conta sem perder capacidade e comparar arquiteturas equivalentes pela conta inteira.",
+    "en": "Cut the bill without losing capacity and compare equivalent architectures by the whole bill."
+   },
+   "missoes": [
+    "a-conta-do-mes",
+    "arquiteturas-equivalentes"
+   ]
+  },
+  {
+   "numero": "11",
+   "nome": "Security",
+   "tema": {
+    "pt": "Privilégio mínimo, segredos e criptografia",
+    "en": "Least privilege, secrets and encryption"
+   },
+   "resumo": {
+    "pt": "Corrigir permissões excessivas e guardar segredos no lugar certo.",
+    "en": "Fix excessive permissions and keep secrets in the right place."
+   },
+   "missoes": [
+    "privilegio-minimo",
+    "segredos-no-lugar-certo"
+   ]
+  },
+  {
+   "numero": "12",
+   "nome": "Architect",
+   "tema": {
+    "pt": "Trade-offs, documentação e defesa",
+    "en": "Trade-offs, documentation and defence"
+   },
+   "resumo": {
+    "pt": "Escolher a arquitetura mais simples que atende e defendê-la com evidências.",
+    "en": "Choose the simplest architecture that meets the need and defend it with evidence."
+   },
+   "missoes": [
+    "tres-propostas",
+    "defender-a-arquitetura"
+   ]
+  }
+ ],
+ "atos": [
+  {
+   "no": {
+    "pt": "Ato I",
+    "en": "Act I"
+   },
+   "nome": "Recognise",
+   "sub": {
+    "pt": "Reconhecer · modelos, computação e armazenamento",
+    "en": "Recognise · models, compute and storage"
+   },
+   "mundos": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato II",
+    "en": "Act II"
+   },
+   "nome": "Build",
+   "sub": {
+    "pt": "Aplicar · zonas, escala e sistemas distribuídos",
+    "en": "Apply · zones, scale and distributed systems"
+   },
+   "mundos": [
+    "04",
+    "05",
+    "06"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato III",
+    "en": "Act III"
+   },
+   "nome": "Diagnose",
+   "sub": {
+    "pt": "Comparar e diagnosticar · confiabilidade, recuperação e incidentes",
+    "en": "Compare and diagnose · reliability, recovery and incidents"
+   },
+   "mundos": [
+    "07",
+    "08",
+    "09"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato IV",
+    "en": "Act IV"
+   },
+   "nome": "Defend",
+   "sub": {
+    "pt": "Integrar e defender · custo, segurança e arquitetura",
+    "en": "Integrate and defend · cost, security and architecture"
+   },
+   "mundos": [
+    "10",
+    "11",
+    "12"
+   ]
+  }
+ ]
+}

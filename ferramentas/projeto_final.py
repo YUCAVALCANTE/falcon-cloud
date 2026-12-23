@@ -1,33 +1,26 @@
-"""Finch.stat · Projeto final “O estado da Reserva Avelã” (GDD: rubrica de 100 pontos, aprovação com 80 e sem erro crítico).
+"""Falcon.cloud · Projeto final “O posto de saúde flutuante” (GDD: rubrica Compreensão 20, Aplicação 30,
+Transferência 30, Justificativa 20; aprovação com 80 e sem erro crítico, que não é compensado por nota).
 
 Importado por ferramentas/gerar_missoes.py, que grava conteudo/projeto.json.
-Cada pergunta vale pontos de um critério da rubrica. Opções marcadas como "critico" são os erros que o GDD
-reprova mesmo com nota alta: afirmar causa sem desenho que a sustente e ler o valor-p como P(H0).
+Cada pergunta vale pontos de um critério. Opções marcadas como "critico" são os erros que reprovam mesmo
+com nota alta: deixar um ponto único de falha no dado essencial, jogar a responsabilidade dos dados para o
+provedor e tratar réplica como backup.
 """
-import math
-
 from textos import P, op
 
 ID = "projeto-final"
 MINIMO = 80
 
-# Dados do dossiê (fictícios, coerentes com o Mundo 14: 24 parcelas, sorteio em blocos por habitat)
-MEDIA_T, MEDIA_C, N_T, N_C = 14.2, 12.0, 11, 11
-DIF, EP = round(MEDIA_T - MEDIA_C, 1), 0.8
-T_20 = 2.086  # t de Student com 20 graus de liberdade (11 + 11 − 2), 95%
-LO, HI = DIF - T_20 * EP, DIF + T_20 * EP
-
-
-def v(x, casas=2):
-    return f"{x:.{casas}f}".replace(".", ",")
-
+PRECOS = {"app": 120, "lb": 40, "banco": 260, "replica": 260, "pitr": 40, "backup": 24}
+TOTAL = 2 * PRECOS["app"] + PRECOS["lb"] + PRECOS["banco"] + PRECOS["replica"] + PRECOS["pitr"] + PRECOS["backup"]
+TETO = 1000
+DISP = round(0.9999 ** 3 * 100, 2)
 
 CRITERIOS = [
-    {"id": "desenho", "pontos": 20, "nome": P("Pergunta e desenho", "Question and design"), "desc": P("População, variável, estimando e método de coleta definidos.", "Population, variable, estimand and collection method defined.")},
-    {"id": "exploracao", "pontos": 20, "nome": P("Exploração e qualidade", "Exploration and quality"), "desc": P("Resumos adequados, dados faltantes e vieses discutidos.", "Suitable summaries, missing data and biases discussed.")},
-    {"id": "inferencia", "pontos": 25, "nome": P("Inferência e método", "Inference and method"), "desc": P("Método compatível, hipóteses verificadas, incerteza quantificada.", "Compatible method, assumptions checked, uncertainty quantified.")},
-    {"id": "interpretacao", "pontos": 25, "nome": P("Interpretação", "Interpretation"), "desc": P("Efeito, relevância, limites e causalidade tratados corretamente.", "Effect, relevance, limits and causation handled correctly.")},
-    {"id": "comunicacao", "pontos": 10, "nome": P("Comunicação", "Communication"), "desc": P("Conclusão clara, reproduzível e proporcional à evidência.", "A clear, reproducible conclusion proportional to the evidence.")},
+    {"id": "compreensao", "pontos": 20, "nome": P("Compreensão", "Understanding"), "desc": P("Modelo de serviço e responsabilidades identificados corretamente.", "Service model and responsibilities correctly identified.")},
+    {"id": "aplicacao", "pontos": 30, "nome": P("Aplicação", "Application"), "desc": P("Topologia resistente à queda de uma zona e disponibilidade calculada.", "A topology that survives a zone failure, with availability calculated.")},
+    {"id": "transferencia", "pontos": 30, "nome": P("Transferência", "Transfer"), "desc": P("Escala, fila e recuperação adaptadas a uma situação nova.", "Scaling, queues and recovery adapted to a new situation.")},
+    {"id": "justificativa", "pontos": 20, "nome": P("Justificativa", "Justification"), "desc": P("Orçamento conferido e decisão registrada com evidências.", "Budget checked and decision recorded with evidence.")},
 ]
 
 
@@ -37,70 +30,66 @@ def critico(pt, en, fb_pt, fb_en):
     return o
 
 
+def num(x, casas=0):
+    s = f"{x:,.{casas}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 PERGUNTAS = [
-    # ---------------- Pergunta e desenho (20)
-    {"id": "unidade", "criterio": "desenho", "pontos": 10,
-     "pergunta": P("No experimento do manejo, qual é a unidade experimental e qual o n de cada grupo antes das perdas?", "In the management experiment, what is the experimental unit and what is each group's n before the losses?"),
+    # ---------------- Compreensão (20)
+    {"id": "modelo", "criterio": "compreensao", "pontos": 10,
+     "pergunta": P("O agendamento é um sistema escrito pela equipe do posto, que tem três pessoas e nenhuma cuida de servidores. Em que modelo ele deve rodar?", "The booking system was written by the clinic's team, which has three people and none of them looks after servers. Which model should it run on?"),
      "resposta": {"tipo": "escolha", "opcoes": [
-         op("A parcela; 12 com manejo e 12 controle", "The plot; 12 with management and 12 control", True, "Isso: o sorteio foi por parcela.", "Right: the draw was by plot."),
-         op("A contagem; 36 com manejo e 36 controle", "The count; 36 with management and 36 control", False, "As 3 contagens da mesma parcela são medições repetidas: contar 36 é pseudorreplicação.", "The 3 counts in the same plot are repeated measurements: counting 36 is pseudoreplication."),
-         op("A ave; centenas em cada grupo", "The bird; hundreds in each group", False, "As aves não foram sorteadas; quem recebeu o manejo foi a parcela.", "The birds weren't randomized; the plot got the treatment.")]}},
-    {"id": "estimando", "criterio": "desenho", "pontos": 10,
-     "pergunta": P("Qual é o estimando, isto é, o número que o estudo quer conhecer?", "What is the estimand, that is, the number the study wants to know?"),
+         op("PaaS: a equipe entrega o código e a plataforma cuida do sistema operacional e das atualizações", "PaaS: the team hands over the code and the platform looks after the operating system and updates", True, "Isso: código próprio, ambiente comum, equipe pequena.", "Right: own code, ordinary environment, small team."),
+         op("IaaS, para ter controle de tudo", "IaaS, to control everything", False, "Três pessoas sem experiência em servidores teriam que manter sistema e atualizações.", "Three people with no server experience would have to maintain the system and updates."),
+         op("SaaS", "SaaS", False, "O sistema é da equipe; não existe um SaaS que seja ele.", "The system belongs to the team; there's no SaaS that is it.")]}},
+    {"id": "responsabilidade", "criterio": "compreensao", "pontos": 10,
+     "pergunta": P("Quem é responsável por decidir quem pode ver os dados dos pacientes?", "Who is responsible for deciding who can see patients' data?"),
      "resposta": {"tipo": "escolha", "opcoes": [
-         op("A diferença média de espécies por parcela (manejo − controle) nas parcelas da reserva", "The mean difference in species per plot (management − control) in the reserve's plots", True, "Isso: população (parcelas da reserva), variável (espécies) e comparação (manejo − controle).", "Right: population (the reserve's plots), variable (species) and comparison (management − control)."),
-         op("Se o valor-p fica abaixo de 0,05", "Whether the p-value is below 0.05", False, "O valor-p é uma ferramenta, não o que se quer conhecer.", "The p-value is a tool, not what we want to know."),
-         op("O número total de aves da reserva", "The reserve's total number of birds", False, "O estudo compara grupos de parcelas; não é um censo de aves.", "The study compares groups of plots; it isn't a bird census.")]}},
-    # ---------------- Exploração e qualidade (20)
-    {"id": "grafico", "criterio": "exploracao", "pontos": 10,
-     "pergunta": P("Antes de qualquer teste, que resumo mostra melhor os dados das 22 parcelas?", "Before any test, which summary best shows the data from the 22 plots?"),
+         critico("O provedor da nuvem, que guarda os dados", "The cloud provider, which stores the data", "Responsabilidade compartilhada: dados e acessos são sempre do cliente, em qualquer modelo.", "Shared responsibility: data and access always belong to the customer, in any model."),
+         op("A equipe do posto: dados e acessos são sempre do cliente", "The clinic's team: data and access always belong to the customer", True, "Isso: o provedor protege a infraestrutura; quem acessa os dados é decisão nossa.", "Right: the provider protects the infrastructure; who accesses the data is our decision."),
+         op("Ninguém, se a rede for privada", "Nobody, if the network is private", False, "Rede privada não decide quem da equipe pode ver o quê.", "A private network doesn't decide who on the team may see what.")]}},
+    # ---------------- Aplicação (30)
+    {"id": "topologia", "criterio": "aplicacao", "pontos": 15,
+     "pergunta": P("Qual topologia atende o SLO de 99,9% resistindo à queda de qualquer zona?", "Which topology meets the 99.9% SLO by surviving any zone failure?"),
      "resposta": {"tipo": "escolha", "opcoes": [
-         op("Os pontos de cada parcela (ou boxplots) por grupo, separados por habitat", "Each plot's points (or boxplots) by group, split by habitat", True, "Isso: mostra centro, dispersão, valores atípicos e o bloco.", "Right: it shows centre, spread, outliers and the block."),
-         op("Só as duas médias num gráfico de barras", "Just the two means in a bar chart", False, "Duas barras escondem a dispersão e os valores atípicos.", "Two bars hide the spread and the outliers."),
-         op("Um gráfico de pizza com o total de espécies", "A pie chart with the total number of species", False, "Pizza mostra partes de um todo, não a comparação entre grupos.", "A pie shows parts of a whole, not the comparison between groups.")]}},
-    {"id": "faltantes", "criterio": "exploracao", "pontos": 10,
-     "pergunta": P("Duas parcelas do campo (uma de cada grupo) perderam as contagens porque a estrada alagou no dia marcado. O que fazer?", "Two field plots (one from each group) lost their counts because the road flooded on the scheduled day. What should you do?"),
+         op("Duas instâncias em zonas diferentes, balanceador regional, banco com réplica em outra zona e failover", "Two instances in different zones, a regional load balancer, a database with a replica in another zone and failover", True, "Isso: nenhuma peça mora numa zona só.", "Right: no piece lives in a single zone."),
+         critico("Duas instâncias em zonas diferentes e o banco numa zona só, com backup diário", "Two instances in different zones and the database in a single zone, with a daily backup", "O banco é um ponto único de falha: a zona dele cai e o agendamento para por horas.", "The database is a single point of failure: its zone goes down and booking stops for hours."),
+         op("Quatro instâncias na mesma zona, para ter folga", "Four instances in the same zone, for headroom", False, "Folga não protege contra a zona cair: as quatro caem juntas.", "Headroom doesn't protect against the zone failing: all four fall together.")]}},
+    {"id": "disponibilidade", "criterio": "aplicacao", "pontos": 15,
+     "pergunta": P("Em série: balanceador regional (99,99%), par de instâncias (99,99%) e banco com réplica (99,99%). Qual é a disponibilidade total, em %, com duas casas?", "In series: regional load balancer (99.99%), pair of instances (99.99%) and database with replica (99.99%). What's the total availability, in %, to two decimal places?"),
+     "resposta": {"tipo": "numero", "valor": DISP, "tol": 0.01, "casas": 2, "sufixo": "%",
+                  "erros": [{"valor": 99.99, "tol": 0.001, "fb": P("Em série as disponibilidades se multiplicam: o total fica abaixo de cada peça.", "In series availabilities multiply: the total ends up below each part.")}]},
+     "fb": P(f"0,9999 × 0,9999 × 0,9999 ≈ {num(DISP, 2)}%, acima do SLO de 99,9%.", f"0.9999 × 0.9999 × 0.9999 ≈ {DISP:.2f}%, above the 99.9% SLO.")},
+    # ---------------- Transferência (30)
+    {"id": "pico", "criterio": "transferencia", "pontos": 15,
+     "pergunta": P("Todo dia às 7h a agenda da semana abre e o movimento multiplica por dez. Cada marcação gera um lembrete por mensagem. O que fazer?", "Every day at 7 am the week's schedule opens and traffic multiplies by ten. Each appointment triggers a reminder message. What should be done?"),
      "resposta": {"tipo": "escolha", "opcoes": [
-         op("Relatar a perda; como foi por um motivo sem relação com o manejo nem com as aves, analisar as 22 custa precisão, não traz viés", "Report the loss; since it happened for a reason unrelated to the management or the birds, analysing the 22 costs precision, not bias", True, "Isso: falta ao acaso, relatada com transparência.", "Right: missing at random, reported transparently."),
-         op("Não mencionar: são só duas", "Don't mention it: it's only two", False, "Toda perda de dados entra no relatório, mesmo pequena.", "Every data loss goes in the report, however small."),
-         op("Repetir as contagens das parcelas que deram mais aves para completar", "Repeat counts on the plots with the most birds to fill the gap", False, "Isso inventaria dados e escolheria justamente as parcelas boas: viés.", "That would invent data and pick precisely the good plots: bias.")]}},
-    # ---------------- Inferência e método (25)
-    {"id": "metodo", "criterio": "inferencia", "pontos": 10,
-     "pergunta": P("Qual análise combina com o desenho?", "Which analysis matches the design?"),
+         op("Escalar por agenda antes das 7h, manter autoscaling com folga para o imprevisto e mandar os lembretes por uma fila", "Scale on a schedule before 7 am, keep autoscaling with headroom for the unexpected and send reminders through a queue", True, "Isso: pico previsível se agenda; o que pode esperar vai para a fila.", "Right: a predictable peak gets scheduled; what can wait goes in the queue."),
+         op("Pôr a marcação inteira numa fila", "Put the whole booking in a queue", False, "O paciente precisa saber na hora se conseguiu o horário.", "The patient needs to know right away whether they got the slot."),
+         op("Manter capacidade de pico o dia todo", "Keep peak capacity all day", False, "Atende, pagando ociosidade nas outras 23 horas.", "It works, paying for idleness the other 23 hours.")]}},
+    {"id": "recuperacao", "criterio": "transferencia", "pontos": 15,
+     "pergunta": P("Um erro no programa apagou as consultas de amanhã às 14h05. O RPO é de 5 minutos e o RTO de 4 horas. O que recupera os dados certos?", "A program bug deleted tomorrow's appointments at 2:05 pm. The RPO is 5 minutes and the RTO 4 hours. What recovers the right data?"),
      "resposta": {"tipo": "escolha", "opcoes": [
-         op("Comparar a média por parcela entre os grupos, com intervalo de confiança (t), levando em conta o habitat", "Compare the per-plot mean between groups, with a confidence interval (t), taking habitat into account", True, "Isso: unidade certa (parcela), incerteza quantificada e bloco respeitado.", "Right: the right unit (plot), quantified uncertainty and the block respected."),
-         op("Um teste com as 66 contagens como se fossem independentes", "A test with the 66 counts as if they were independent", False, "Pseudorreplicação: as contagens da mesma parcela não são independentes.", "Pseudoreplication: counts in the same plot aren't independent."),
-         op("Qui-quadrado com o número de espécies", "Chi-square with the number of species", False, "O desfecho é uma média numérica por parcela, não uma tabela de contagens por categoria.", "The outcome is a numeric mean per plot, not a table of counts by category.")]}},
-    {"id": "intervalo", "criterio": "inferencia", "pontos": 15,
-     "pergunta": P(f"Diferença observada: {v(DIF, 1)} espécies; erro padrão da diferença: {v(EP, 1)}; multiplicador t com 20 graus de liberdade: {v(T_20, 3)}. Qual é o **limite de baixo** do intervalo de 95%?",
-                   f"Observed difference: {DIF:.1f} species; standard error of the difference: {EP:.1f}; t multiplier with 20 degrees of freedom: {T_20:.3f}. What is the **lower limit** of the 95% interval?"),
-     "resposta": {"tipo": "numero", "valor": round(LO, 2), "tol": 0.02, "casas": 2,
-                  "erros": [{"valor": round(DIF - 1.96 * EP, 2), "fb": P("Você usou 1,96. Com 22 parcelas, use o t dado (2,086).", "You used 1.96. With 22 plots, use the given t (2.086).")},
-                            {"valor": round(DIF - EP, 2), "fb": P("Faltou multiplicar o erro padrão pelo t.", "You forgot to multiply the standard error by t.")}]},
-     "fb": P(f"{v(DIF, 1)} − {v(T_20, 3)} × {v(EP, 1)} ≈ {v(LO)}. O intervalo vai de {v(LO)} a {v(HI)} espécies.", f"{DIF:.1f} − {T_20:.3f} × {EP:.1f} ≈ {LO:.2f}. The interval runs from {LO:.2f} to {HI:.2f} species.")},
-    # ---------------- Interpretação (25)
-    {"id": "valorp", "criterio": "interpretacao", "pontos": 10,
-     "pergunta": P("O teste deu p = 0,012. Qual leitura está correta?", "The test gave p = 0.012. Which reading is correct?"),
+         critico("Promover a réplica da outra zona", "Promote the replica in the other zone", "A réplica copiou a exclusão em segundos. Réplica protege contra perder a zona, não contra o erro.", "The replica copied the deletion within seconds. A replica protects against losing the zone, not against the mistake."),
+         op("Recuperação a um ponto no tempo para 14h04, com a restauração já ensaiada dentro das 4 horas", "Point-in-time recovery to 2:04 pm, with the restore already rehearsed within the 4 hours", True, "Isso: volta para antes do erro, perde segundos, e o ensaio prova que cabe no RTO.", "Right: it goes back to before the mistake, loses seconds, and the rehearsal proves it fits the RTO."),
+         op("O backup da meia-noite", "The midnight backup", False, "Perderia as marcações de 0h às 14h05, muito além do RPO de 5 minutos.", "It would lose bookings from midnight to 2:05 pm, far beyond the 5-minute RPO.")]}},
+    # ---------------- Justificativa (20)
+    {"id": "orcamento", "criterio": "justificativa", "pontos": 10,
+     "pergunta": P(f"Custos por mês: 2 instâncias a {PRECOS['app']}, balanceador regional {PRECOS['lb']}, banco {PRECOS['banco']}, réplica {PRECOS['replica']}, recuperação a um ponto no tempo {PRECOS['pitr']} e backups {PRECOS['backup']}. Quanto sobra do teto de {num(TETO)} créditos?",
+                   f"Monthly costs: 2 instances at {PRECOS['app']}, regional load balancer {PRECOS['lb']}, database {PRECOS['banco']}, replica {PRECOS['replica']}, point-in-time recovery {PRECOS['pitr']} and backups {PRECOS['backup']}. How much is left of the {TETO:,} credit ceiling?"),
+     "resposta": {"tipo": "numero", "valor": TETO - TOTAL, "tol": 0.5, "casas": 0,
+                  "erros": [{"valor": TOTAL, "tol": 0.5, "fb": P(f"{num(TOTAL)} é o total. A pergunta é quanto sobra.", f"{TOTAL} is the total. The question is how much is left.")},
+                            {"valor": TETO - TOTAL + PRECOS["app"], "tol": 0.5, "fb": P("Conte as duas instâncias.", "Count both instances.")}]},
+     "fb": P(f"Total {num(TOTAL)}; sobram {num(TETO - TOTAL)} créditos de folga.", f"Total {TOTAL}; {TETO - TOTAL} credits of headroom are left.")},
+    {"id": "registro", "criterio": "justificativa", "pontos": 10,
+     "pergunta": P("Qual registro de decisão vai para o conselho?", "Which decision record goes to the council?"),
      "resposta": {"tipo": "escolha", "opcoes": [
-         critico("Há 1,2% de chance de o manejo não ter efeito", "There's a 1.2% chance the management has no effect", "O valor-p não é a probabilidade de H0. Ele supõe H0 verdadeira e mede quão raros seriam dados assim.", "The p-value isn't the probability of H0. It assumes H0 is true and measures how rare such data would be."),
-         op("Se o manejo não tivesse efeito, uma diferença deste tamanho ou maior apareceria em cerca de 1,2% dos experimentos", "If the management had no effect, a difference this size or larger would show up in about 1.2% of experiments", True, "Isso: é a leitura correta do valor-p.", "Right: that's the correct reading of the p-value."),
-         critico("Há 98,8% de chance de o manejo funcionar", "There's a 98.8% chance the management works", "1 − p não é a probabilidade de a hipótese ser verdadeira.", "1 − p isn't the probability that the hypothesis is true.")]}},
-    {"id": "causa", "criterio": "interpretacao", "pontos": 15,
-     "pergunta": P("Fora do experimento, nas 40 áreas da reserva, as que já tinham capim baixo têm mais espécies de aves. Um conselheiro quer citar isso como “prova extra de que o capim baixo causa mais aves”. Como você responde?",
-                   "Outside the experiment, in the reserve's 40 areas, those that already had short grass have more bird species. A councillor wants to cite this as “extra proof that short grass causes more birds”. How do you answer?"),
-     "resposta": {"tipo": "escolha", "opcoes": [
-         critico("Concordo: as duas coisas juntas provam a causa", "I agree: both things together prove the cause", "Os dados das 40 áreas são observacionais. Quem tem capim baixo pode diferir em solo, água, trilhas… A conclusão causal vem só do experimento sorteado.", "The 40-area data are observational. Areas with short grass may differ in soil, water, trails… The causal conclusion comes only from the randomized experiment."),
-         op("É uma associação observacional, sujeita a confundimento; combina com o experimento, mas não é prova de causa. A causa vem do experimento sorteado", "It's an observational association, open to confounding; it fits with the experiment but isn't proof of cause. The cause comes from the randomized experiment", True, "Isso: cada evidência com o peso que o desenho permite.", "Right: each piece of evidence with the weight its design allows."),
-         op("Isso mostra que o experimento estava errado", "This shows the experiment was wrong", False, "Os dois resultados apontam para o mesmo lado; nada aqui contradiz o experimento.", "Both results point the same way; nothing here contradicts the experiment.")]}},
-    # ---------------- Comunicação (10)
-    {"id": "conclusao", "criterio": "comunicacao", "pontos": 10,
-     "pergunta": P("O mínimo relevante definido antes era 1 espécie a mais por parcela. Qual conclusão vai para o conselho?", "The minimum relevant effect set in advance was 1 more species per plot. Which conclusion goes to the council?"),
-     "resposta": {"tipo": "escolha", "opcoes": [
-         op("“O manejo funciona (p = 0,012). Adotar em toda a reserva.”", "“The management works (p = 0.012). Adopt it across the reserve.”", False, "Esconde o tamanho do efeito, o intervalo, a relevância, as perdas e os limites.", "It hides the effect size, the interval, the relevance, the losses and the limits."),
-         op(f"“Experimento sorteado em 24 parcelas (2 perdidas por enchente): +{v(DIF, 1)} espécies por parcela com o manejo (IC 95%: {v(LO)} a {v(HI)}). O efeito provavelmente existe, mas pode ficar abaixo do mínimo relevante de 1. Recomendamos adotar em parte das áreas e monitorar por mais uma temporada.”",
-            f"“Randomized experiment on 24 plots (2 lost to flooding): +{DIF:.1f} species per plot with the management (95% CI: {LO:.2f} to {HI:.2f}). The effect probably exists, but may fall below the minimum relevant value of 1. We recommend adopting it in part of the areas and monitoring for one more season.”", True,
-            "Isso: método, efeito com incerteza, relevância, limitações e próximo passo, numa decisão proporcional à evidência.", "Right: method, effect with uncertainty, relevance, limitations and next step, in a decision proportional to the evidence."),
-         op("“Os resultados são inconclusivos e nada pode ser dito.”", "“The results are inconclusive and nothing can be said.”", False, "Dá para dizer bastante: há sinal de efeito e sabemos sua incerteza.", "Quite a lot can be said: there's a sign of an effect and we know its uncertainty.")]}},
+         op(f"Contexto (SLO 99,9%, RPO 5 min, RTO 4 h, teto {num(TETO)}, dados em Cirrus); decisão (PaaS em duas zonas, réplica com failover, PITR, fila de lembretes); alternativas (uma zona; duas regiões ativas, fora do teto e da lei); consequências ({num(TOTAL)} por mês, {num(DISP, 2)}% calculados, ensaio de restauração mensal)",
+            f"Context (99.9% SLO, 5 min RPO, 4 h RTO, {TETO:,} ceiling, data in Cirrus); decision (PaaS in two zones, replica with failover, PITR, reminder queue); alternatives (one zone; two active regions, over the ceiling and against the law); consequences ({TOTAL} a month, {DISP:.2f}% calculated, monthly restore rehearsal)", True,
+            "Isso: as quatro partes, cada uma com requisito e número.", "Right: all four parts, each with a requirement and a number."),
+         op("“Usamos a nuvem com boas práticas de alta disponibilidade.”", "“We use the cloud with high-availability best practice.”", False, "Não cita requisito, número, alternativa nem consequência.", "It cites no requirement, number, alternative or consequence."),
+         op("O diagrama, sem texto", "The diagram, with no text", False, "O diagrama mostra o quê, não o porquê.", "The diagram shows what, not why.")]}},
 ]
 
 assert sum(c["pontos"] for c in CRITERIOS) == 100
@@ -109,17 +98,17 @@ for c in CRITERIOS:
 
 PROJETO = {
     "id": ID, "minimo": MINIMO,
-    "titulo": P("O estado da Reserva Avelã", "The state of Hazel Reserve"),
-    "abertura": P("Você percorreu os 16 mundos. Agora o conselho quer uma recomendação que possa ser auditada: o novo manejo do capim aumenta a variedade de aves? Atlas entrega o dossiê do experimento e a rubrica com que o seu relatório será avaliado.",
-                  "You've walked through all 16 worlds. Now the council wants a recommendation that can be audited: does the new grass management increase bird variety? Atlas hands over the experiment's dossier and the rubric your report will be marked against."),
+    "titulo": P("O posto de saúde flutuante", "The floating health clinic"),
+    "abertura": P("Você atravessou os 12 mundos. Agora o conselho de Cirrus quer levar o agendamento do posto de saúde flutuante para a nuvem, e quer uma arquitetura que possa ser auditada. Capitão Brás entrega os requisitos e avisa que vai fazer as três perguntas de sempre.",
+                  "You've crossed all 12 worlds. Now Cirrus's council wants to move the floating health clinic's booking system to the cloud, and wants an architecture that can be audited. Captain Brás hands over the requirements and warns he'll ask his usual three questions."),
     "dossie": [
-        P("**Pergunta**: o novo manejo do capim aumenta o número de espécies de aves por parcela?", "**Question**: does the new grass management increase the number of bird species per plot?"),
-        P("**Desenho**: 24 parcelas, 12 no bosque e 12 no campo. Em cada habitat, 6 sorteadas para o manejo e 6 para o controle (sorteio em blocos). Mínimo relevante combinado antes: **1 espécie** a mais por parcela.", "**Design**: 24 plots, 12 in the woods and 12 in the field. In each habitat, 6 randomly assigned to management and 6 to control (blocked randomization). Minimum relevant effect agreed in advance: **1 more species** per plot."),
-        P("**Coleta**: 3 contagens de aves por parcela na temporada; o desfecho é a média de espécies por parcela. Duas parcelas do campo (uma de cada grupo) perderam as contagens porque a estrada alagou.", "**Collection**: 3 bird counts per plot over the season; the outcome is the mean number of species per plot. Two field plots (one from each group) lost their counts because the road flooded."),
-        P(f"**Resultados**: manejo {v(MEDIA_T, 1)} espécies em média (n = {N_T}); controle {v(MEDIA_C, 1)} (n = {N_C}); diferença {v(DIF, 1)}, erro padrão {v(EP, 1)}, p = 0,012.", f"**Results**: management {MEDIA_T:.1f} species on average (n = {N_T}); control {MEDIA_C:.1f} (n = {N_C}); difference {DIF:.1f}, standard error {EP:.1f}, p = 0.012."),
+        P("**Serviço**: agendamento de consultas do posto de saúde flutuante, escrito pela equipe do posto (três pessoas).", "**Service**: appointment booking for the floating health clinic, written by the clinic's team (three people)."),
+        P(f"**Requisitos**: SLO de **99,9%**; perder no máximo **5 minutos** de marcações (RPO); voltar em até **4 horas** (RTO); teto de **{num(TETO)} créditos por mês**; os dados dos pacientes **ficam em Cirrus** por lei.", f"**Requirements**: **99.9%** SLO; lose at most **5 minutes** of bookings (RPO); back within **4 hours** (RTO); a ceiling of **{TETO:,} credits a month**; patients' data **stays in Cirrus** by law."),
+        P("**Movimento**: a agenda da semana abre todo dia às 7h e o tráfego multiplica por dez por cerca de uma hora. Cada marcação gera um lembrete por mensagem.", "**Traffic**: the week's schedule opens every day at 7 am and traffic multiplies by ten for about an hour. Each booking triggers a reminder message."),
+        P("Preços e números são fictícios e servem para comparar escolhas.", "Prices and figures are fictional and serve to compare choices."),
     ],
     "criterios": CRITERIOS,
     "perguntas": PERGUNTAS,
-    "criticos": P("Erros críticos reprovam mesmo com nota alta: afirmar causa sem um desenho que a sustente e ler o valor-p como a probabilidade de a hipótese nula ser verdadeira.",
-                  "Critical errors fail the report even with a high score: claiming cause without a design to support it, and reading the p-value as the probability that the null hypothesis is true."),
+    "criticos": P("Erros críticos reprovam mesmo com nota alta: deixar o banco como ponto único de falha, jogar para o provedor a responsabilidade pelos dados e tratar réplica como backup.",
+                  "Critical errors fail the project even with a high score: leaving the database as a single point of failure, passing responsibility for the data to the provider and treating a replica as a backup."),
 }

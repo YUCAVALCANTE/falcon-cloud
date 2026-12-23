@@ -1,0 +1,438 @@
+{
+ "id": "o-conselho-das-replicas",
+ "mundo": "06",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "O conselho das réplicas",
+  "en": "The council of replicas"
+ },
+ "seo": {
+  "slug": "replicacao-quorum-consistencia",
+  "titulo": {
+   "pt": "Replicação e quórum (N, W, R) em bancos distribuídos: aula grátis com simulação",
+   "en": "Replication and quorum (N, W, R) in distributed databases: free lesson with simulation"
+  },
+  "descricao": {
+   "pt": "Ajuste quantas réplicas confirmam cada escrita e quantas respondem cada leitura: quando W + R > N a leitura sempre vê o dado novo, e quanto isso custa em tolerância a falhas.",
+   "en": "Adjust how many replicas confirm each write and how many answer each read: when W + R > N reads always see new data, and what that costs in fault tolerance."
+  }
+ },
+ "abertura": {
+  "pt": "O banco de Cirrus agora tem três réplicas, uma em cada ilha. Mas, de vez em quando, alguém faz uma reserva e, um segundo depois, não a encontra. Falcon chama isso de “conselho mal combinado”.",
+  "en": "Cirrus's database now has three replicas, one on each island. But every now and then someone makes a booking and, a second later, can't find it. Falcon calls it “a badly agreed council”."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Com **N** réplicas, você decide quantas precisam confirmar cada escrita (**W**) e quantas são consultadas em cada leitura (**R**). Se W + R for **maior que N**, o grupo que leu e o grupo que escreveu sempre têm pelo menos uma réplica em comum: a leitura sempre encontra o dado novo.",
+    "en": "With **N** replicas, you decide how many must confirm each write (**W**) and how many are asked on each read (**R**). If W + R is **greater than N**, the group that read and the group that wrote always share at least one replica: the read always finds the new data."
+   },
+   {
+    "pt": "Mas exigir mais réplicas tem um preço: se W = N, **qualquer** réplica fora do ar impede escrever. O equilíbrio comum com N = 3 é W = 2 e R = 2: consistente e aguenta uma réplica caída tanto para ler quanto para escrever.",
+    "en": "But demanding more replicas has a price: if W = N, **any** replica being down stops writes. The common balance with N = 3 is W = 2 and R = 2: consistent and tolerating one replica down for both reading and writing."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Réplica",
+     "en": "Replica"
+    },
+    "def": {
+     "pt": "Uma cópia completa dos dados em outra máquina.",
+     "en": "A complete copy of the data on another machine."
+    },
+    "dia": {
+     "pt": "A cópia do caderno com cada colega.",
+     "en": "Each classmate's copy of the notes."
+    },
+    "reserva": {
+     "pt": "O banco repetido em cada ilha.",
+     "en": "The database repeated on each island."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Quórum",
+     "en": "Quorum"
+    },
+    "def": {
+     "pt": "O número mínimo de réplicas que precisam participar para uma escrita (W) ou leitura (R) valer.",
+     "en": "The minimum number of replicas that must take part for a write (W) or read (R) to count."
+    },
+    "dia": {
+     "pt": "O mínimo de pessoas para uma assembleia votar.",
+     "en": "The minimum attendance for a meeting to vote."
+    },
+    "reserva": {
+     "pt": "Quantas ilhas precisam dizer “anotado”.",
+     "en": "How many islands must say “noted”."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Consistência eventual",
+     "en": "Eventual consistency"
+    },
+    "def": {
+     "pt": "Quando W + R ≤ N: uma leitura pode ver dado velho por um tempo, até as réplicas se acertarem.",
+     "en": "When W + R ≤ N: a read may see stale data for a while, until the replicas catch up."
+    },
+    "dia": {
+     "pt": "O recado que chega a todos, mas não ao mesmo tempo.",
+     "en": "The message that reaches everyone, but not at once."
+    },
+    "reserva": {
+     "pt": "A ilha C que só sabe da reserva depois.",
+     "en": "Island C only hearing of the booking later."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Cinco réplicas (N = 5). Escrita confirma em 3 (W = 3). Quantas a leitura precisa consultar?",
+    "en": "Five replicas (N = 5). A write confirms on 3 (W = 3). How many must a read ask?"
+   },
+   "passos": [
+    {
+     "pt": "Para W + R > 5, com W = 3, R precisa ser pelo menos 3.",
+     "en": "For W + R > 5, with W = 3, R must be at least 3."
+    },
+    {
+     "pt": "Com R = 2, a leitura poderia consultar justamente as 2 réplicas que ainda não receberam a escrita.",
+     "en": "With R = 2, the read could ask exactly the 2 replicas that haven't received the write yet."
+    },
+    {
+     "pt": "Com R = 3, pelo menos uma das consultadas tem o dado novo.",
+     "en": "With R = 3, at least one of those asked has the new data."
+    }
+   ],
+   "conclusao": {
+    "pt": "W + R > N garante que os grupos se cruzam.",
+    "en": "W + R > N guarantees the groups overlap."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "N = 3, W = 1, R = 1. Uma leitura sempre vê a escrita mais recente?",
+    "en": "N = 3, W = 1, R = 1. Does a read always see the latest write?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: 1 + 1 não passa de 3",
+      "en": "No: 1 + 1 doesn't exceed 3"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a leitura pode cair numa réplica que ainda não sabe.",
+      "en": "Right: the read may land on a replica that doesn't know yet."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim: todas as réplicas recebem a escrita",
+      "en": "Yes: every replica receives the write"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Recebem, mas não ao mesmo tempo; com W = 1, a confirmação vem antes.",
+      "en": "They do, but not at once; with W = 1, confirmation comes first."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "O banco de Cirrus está com N = 3, W = 1 e R = 1: rápido, mas às vezes a reserva “some”. Ajuste o conselho.",
+     "en": "Cirrus's database is set to N = 3, W = 1 and R = 1: fast, but sometimes the booking “disappears”. Adjust the council."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Por que a reserva às vezes some logo depois de feita?",
+     "en": "Why does the booking sometimes disappear right after being made?"
+    },
+    "opcoes": [
+     {
+      "pt": "A leitura consulta uma réplica que ainda não recebeu a escrita",
+      "en": "The read asks a replica that hasn't received the write yet"
+     },
+     {
+      "pt": "O banco apagou a reserva",
+      "en": "The database deleted the booking"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Com W = 1, a escrita é confirmada por uma réplica só. Com R = 1, a leitura pode consultar outra.",
+     "en": "With W = 1, the write is confirmed by just one replica. With R = 1, the read may ask another."
+    }
+   },
+   "bancada": {
+    "tipo": "quorum",
+    "titulo": {
+     "pt": "Conselho das réplicas",
+     "en": "Council of replicas"
+    },
+    "inicial": {
+     "N": 3,
+     "W": 1,
+     "R": 1
+    },
+    "ajustes": [
+     "W",
+     "R"
+    ],
+    "instrucao": {
+     "pt": "Ajuste W e R. Meta: leitura sempre consistente e aguentar uma réplica caída tanto para escrever quanto para ler.",
+     "en": "Adjust W and R. Goal: always-consistent reads and tolerating one replica down for both writing and reading."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "consistente",
+       "op": "=",
+       "valor": 1
+      },
+      {
+       "stat": "toleraEscrita",
+       "op": ">=",
+       "valor": 1
+      },
+      {
+       "stat": "toleraLeitura",
+       "op": ">=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Para ser consistente, W + R precisa passar de 3.",
+     "en": "To be consistent, W + R must exceed 3."
+    },
+    {
+     "pt": "W = 3 é consistente, mas uma réplica caída impede escrever.",
+     "en": "W = 3 is consistent, but one replica down stops writes."
+    },
+    {
+     "pt": "Exemplo resolvido: W = 2 e R = 2: 4 > 3, e sobra uma réplica de folga para cada lado.",
+     "en": "Worked example: W = 2 and R = 2: 4 > 3, with one spare replica on each side."
+    }
+   ],
+   "regra": {
+    "pt": "W + R > N dá consistência; W e R abaixo de N dão tolerância a falhas.",
+    "en": "W + R > N gives consistency; W and R below N give fault tolerance."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Na ilha nova, o banco terá **N = 5** réplicas e escrita confirmada em **W = 3**.",
+     "en": "On the new island, the database will have **N = 5** replicas and writes confirmed on **W = 3**."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Qual é o menor R que garante leitura consistente?",
+     "en": "What's the smallest R that guarantees consistent reads?"
+    },
+    "valor": 3,
+    "tol": 0,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 2,
+      "tol": 0,
+      "fb": {
+       "pt": "3 + 2 = 5, que não é maior que 5: os grupos podem não se cruzar.",
+       "en": "3 + 2 = 5, which isn't greater than 5: the groups might not overlap."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A regra é W + R > N.",
+     "en": "The rule is W + R > N."
+    },
+    {
+     "pt": "3 + R > 5.",
+     "en": "3 + R > 5."
+    },
+    {
+     "pt": "Exemplo resolvido: R > 2, então R = 3.",
+     "en": "Worked example: R > 2, so R = 3."
+    }
+   ],
+   "regra": {
+    "pt": "R mínimo = N − W + 1.",
+    "en": "Minimum R = N − W + 1."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Uma equipe pôs **W = 3 e R = 1** com N = 3: “leitura rapidíssima e sempre consistente”. Numa terça, a ilha C ficou fora do ar por uma hora.",
+     "en": "A team set **W = 3 and R = 1** with N = 3: “super-fast reads and always consistent”. One Tuesday, island C was down for an hour."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que aconteceu nessa hora?",
+     "en": "What happened during that hour?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ninguém conseguiu fazer reserva: toda escrita precisa das 3 réplicas",
+       "en": "Nobody could make a booking: every write needs all 3 replicas"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: W = N troca tolerância a falha de escrita por leitura rápida.",
+       "en": "Right: W = N trades write fault tolerance for fast reads."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: as outras duas ilhas cobriram",
+       "en": "Nothing: the other two islands covered"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Para ler, sim. Para escrever, faltava a terceira confirmação.",
+       "en": "For reading, yes. For writing, the third confirmation was missing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As leituras mostraram dados velhos",
+       "en": "Reads showed stale data"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com W = 3, todas as réplicas vivas têm o dado novo; o problema foi não conseguir escrever.",
+       "en": "With W = 3, all live replicas have the new data; the problem was being unable to write."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quantas réplicas uma escrita precisa? Quantas estavam de pé?",
+     "en": "How many replicas does a write need? How many were up?"
+    },
+    {
+     "pt": "3 necessárias, 2 de pé.",
+     "en": "3 needed, 2 up."
+    },
+    {
+     "pt": "Exemplo resolvido: escrita parada por uma hora; leituras funcionando.",
+     "en": "Worked example: writes stopped for an hour; reads working."
+    }
+   ],
+   "regra": {
+    "pt": "Quanto maior W, mais frágil a escrita; quanto maior R, mais frágil a leitura.",
+    "en": "The higher W, the more fragile writes; the higher R, the more fragile reads."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "falcon",
+  "pergunta": [
+   {
+    "pt": "Um condomínio decide: uma mudança no regulamento vale se **4 dos 7** conselheiros assinarem. Para conferir se uma mudança existe, um morador consulta alguns conselheiros.",
+    "en": "A residents' association decides: a rule change is valid if **4 of the 7** board members sign. To check whether a change exists, a resident asks some board members."
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos conselheiros o morador precisa consultar, no mínimo, para ter certeza de encontrar alguém que assinou?",
+    "en": "How many board members must the resident ask, at least, to be sure of finding someone who signed?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "casas": 0,
+   "erros": [
+    {
+     "valor": 3,
+     "tol": 0,
+     "fb": {
+      "pt": "Com 3, ele pode consultar justamente os 3 que não assinaram.",
+      "en": "With 3, they might ask exactly the 3 who didn't sign."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "N = 7, W = 4. Qual R?",
+    "en": "N = 7, W = 4. Which R?"
+   },
+   {
+    "pt": "R = N − W + 1.",
+    "en": "R = N − W + 1."
+   },
+   {
+    "pt": "Exemplo resolvido: 7 − 4 + 1 = 4.",
+    "en": "Worked example: 7 − 4 + 1 = 4."
+   }
+  ],
+  "regra": {
+   "pt": "O quórum funciona com pessoas também: grupos que se cruzam.",
+   "en": "Quorum works with people too: groups that overlap."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "N = 3. Qual combinação é consistente e aguenta uma réplica caída para ler e escrever?",
+    "en": "N = 3. Which combination is consistent and tolerates one replica down for reading and writing?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "W = 2, R = 2",
+       "en": "W = 2, R = 2"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "W = 3, R = 1",
+       "en": "W = 3, R = 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Consistente, mas uma réplica caída para a escrita.",
+       "en": "Consistent, but one replica down stops writes."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "N réplicas, escrita confirmada em W, leitura em R. W + R > N: leitura sempre vê o dado novo. W ou R iguais a N: uma réplica caída para tudo. Com N = 3, W = 2 e R = 2 é o equilíbrio comum. R mínimo = N − W + 1.",
+  "en": "N replicas, writes confirmed on W, reads on R. W + R > N: reads always see new data. W or R equal to N: one replica down stops everything. With N = 3, W = 2 and R = 2 is the usual balance. Minimum R = N − W + 1."
+ }
+}

@@ -112,7 +112,7 @@ export function simularEscala(p) {
       continue;
     }
     if (p.modo === 'auto') {
-      const base = historico.length >= atraso ? historico[historico.length - atraso] : carga[0];
+      const base = atraso === 0 ? carga[h] : historico.length >= atraso ? historico[historico.length - atraso] : carga[0];
       const desejado = Math.ceil(base / (cap * (p.alvo ?? 0.7)));
       n = Math.min(p.max ?? 10, Math.max(p.min ?? 1, desejado));
     }

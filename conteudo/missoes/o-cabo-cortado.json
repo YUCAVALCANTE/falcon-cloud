@@ -1,0 +1,514 @@
+{
+ "id": "o-cabo-cortado",
+ "mundo": "06",
+ "quem": "bras",
+ "titulo": {
+  "pt": "O cabo cortado",
+  "en": "The cut cable"
+ },
+ "seo": {
+  "slug": "teorema-cap-particao-de-rede",
+  "titulo": {
+   "pt": "Teorema CAP e partição de rede explicados com simulação: aula grátis",
+   "en": "The CAP theorem and network partitions explained with a simulation: free lesson"
+  },
+  "descricao": {
+   "pt": "Corte o cabo entre duas réplicas e escolha: responder com um dado talvez velho ou recusar até a rede voltar. Consistência e disponibilidade em sistemas distribuídos.",
+   "en": "Cut the cable between two replicas and choose: answer with possibly stale data or refuse until the network returns. Consistency and availability in distributed systems."
+  }
+ },
+ "abertura": {
+  "pt": "Uma tempestade rompeu o cabo entre as ilhas A e B. As duas continuam de pé, mas não conseguem conversar. Na ilha A, alguém acabou de comprar o último lugar do barco das 9h. Um visitante na ilha B pergunta: ainda tem lugar?",
+  "en": "A storm broke the cable between islands A and B. Both are still up, but they can't talk. On island A, someone has just bought the last seat on the 9 am boat. A visitor on island B asks: are there still seats?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Num **sistema distribuído**, os dados ficam copiados em várias máquinas que conversam pela rede. Quando a rede entre elas falha, há uma **partição**: cada lado continua vivo, mas sem saber o que o outro fez.",
+    "en": "In a **distributed system**, data is copied across several machines that talk over the network. When the network between them fails, there's a **partition**: each side is still alive, but doesn't know what the other did."
+   },
+   {
+    "pt": "Durante a partição, cada lado precisa escolher: **parar** e recusar responder até a rede voltar (**consistência**: nunca entrega dado velho), ou **seguir respondendo** com o que sabe (**disponibilidade**: sempre responde, às vezes com dado velho). Não dá para ter as duas coisas durante o corte: essa é a ideia do **teorema CAP**.",
+    "en": "During the partition, each side must choose: **stop** and refuse to answer until the network returns (**consistency**: never serves stale data), or **keep answering** with what it knows (**availability**: always answers, sometimes with stale data). You can't have both during the cut: that's the idea of the **CAP theorem**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Partição de rede",
+     "en": "Network partition"
+    },
+    "def": {
+     "pt": "Quando partes de um sistema continuam funcionando, mas não conseguem se comunicar.",
+     "en": "When parts of a system keep working but can't communicate."
+    },
+    "dia": {
+     "pt": "Duas agências de um banco sem telefone entre elas.",
+     "en": "Two bank branches with no phone line between them."
+    },
+    "reserva": {
+     "pt": "O cabo entre as ilhas A e B rompido.",
+     "en": "The cable between islands A and B broken."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Consistência",
+     "en": "Consistency"
+    },
+    "def": {
+     "pt": "Toda leitura vê a escrita mais recente, ou recebe um erro.",
+     "en": "Every read sees the most recent write, or gets an error."
+    },
+    "dia": {
+     "pt": "O caixa que só informa o saldo se tiver certeza.",
+     "en": "The cashier who only tells you the balance if they're sure."
+    },
+    "reserva": {
+     "pt": "A ilha B que prefere calar a errar.",
+     "en": "Island B preferring silence to being wrong."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Disponibilidade",
+     "en": "Availability"
+    },
+    "def": {
+     "pt": "Todo pedido recebe resposta, mesmo que não seja a mais recente.",
+     "en": "Every request gets an answer, even if it's not the latest."
+    },
+    "dia": {
+     "pt": "O mural que sempre mostra algo, mesmo desatualizado.",
+     "en": "The noticeboard that always shows something, even if outdated."
+    },
+    "reserva": {
+     "pt": "A ilha B que responde com o que sabe.",
+     "en": "Island B answering with what it knows."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Teorema CAP",
+     "en": "CAP theorem"
+    },
+    "def": {
+     "pt": "Durante uma partição, um sistema distribuído escolhe entre consistência e disponibilidade.",
+     "en": "During a partition, a distributed system chooses between consistency and availability."
+    },
+    "dia": {
+     "pt": "Sem telefone, ou a agência espera, ou arrisca.",
+     "en": "Without a phone, the branch either waits or takes the risk."
+    },
+    "reserva": {
+     "pt": "A escolha de cada ilha quando o cabo cai.",
+     "en": "Each island's choice when the cable falls."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma rede social tem cópias do contador de curtidas em dois países; o cabo entre eles cai por 10 minutos.",
+    "en": "A social network has copies of the like counter in two countries; the cable between them goes down for 10 minutes."
+   },
+   "passos": [
+    {
+     "pt": "Se o sistema parasse, ninguém conseguiria ver nem curtir nada por 10 minutos.",
+     "en": "If the system stopped, nobody could see or like anything for 10 minutes."
+    },
+    {
+     "pt": "Seguindo disponível, cada país mostra um número um pouco diferente.",
+     "en": "Staying available, each country shows a slightly different number."
+    },
+    {
+     "pt": "Quando o cabo volta, os números se acertam. Ninguém foi prejudicado por ver 1.204 em vez de 1.207.",
+     "en": "When the cable returns, the numbers reconcile. Nobody was harmed by seeing 1,204 instead of 1,207."
+    }
+   ],
+   "conclusao": {
+    "pt": "A escolha depende do custo do erro: dado velho incomoda ou causa prejuízo?",
+    "en": "The choice depends on the cost of being wrong: is stale data a nuisance or does it cause harm?"
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Durante uma partição, um sistema que prefere consistência faz o quê?",
+    "en": "During a partition, a system that prefers consistency does what?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Recusa responder no lado que pode estar desatualizado",
+      "en": "Refuses to answer on the side that may be out of date"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: melhor um erro que um dado errado.",
+      "en": "Right: better an error than wrong data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Responde com o último valor que conhece",
+      "en": "Answers with the last value it knows"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é preferir disponibilidade.",
+      "en": "That's preferring availability."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Este é o sistema de lugares do barco das 9h, com uma cópia em cada ilha. Corte o cabo, venda o último lugar na ilha A e pergunte na ilha B, uma vez em cada modo.",
+     "en": "This is the seat system for the 9 am boat, with a copy on each island. Cut the cable, sell the last seat on island A and ask on island B, once in each mode."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "No modo “seguir respondendo”, o que a ilha B diz sobre os lugares?",
+     "en": "In “keep answering” mode, what does island B say about the seats?"
+    },
+    "opcoes": [
+     {
+      "pt": "Que acabou, igual à ilha A",
+      "en": "That they're sold out, like island A"
+     },
+     {
+      "pt": "Que ainda há 1 lugar: ela não soube da venda",
+      "en": "That there's still 1 seat: it didn't hear about the sale"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Sem o cabo, a venda feita em A não chega a B. B responde com o que sabe: 1 lugar.",
+     "en": "Without the cable, the sale on A doesn't reach B. B answers with what it knows: 1 seat."
+    }
+   },
+   "bancada": {
+    "tipo": "particao",
+    "titulo": {
+     "pt": "Lugares do barco das 9h",
+     "en": "Seats on the 9 am boat"
+    },
+    "inicial": 1,
+    "instrucao": {
+     "pt": "Corte o cabo, venda em A e consulte em B nos dois modos. Meta: ver o que cada modo faz durante a partição.",
+     "en": "Cut the cable, sell on A and check on B in both modes. Goal: see what each mode does during the partition."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "viuCP",
+       "op": ">=",
+       "valor": 1
+      },
+      {
+       "stat": "viuAP",
+       "op": ">=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro corte o cabo. Depois venda o lugar na ilha A.",
+     "en": "First cut the cable. Then sell the seat on island A."
+    },
+    {
+     "pt": "Consulte na ilha B com o modo “parar e esperar”, troque o modo e consulte de novo.",
+     "en": "Check on island B in “stop and wait” mode, switch modes and check again."
+    },
+    {
+     "pt": "Exemplo resolvido: “parar” → B recusa responder; “seguir” → B diz que há 1 lugar, que já foi vendido.",
+     "en": "Worked example: “stop” → B refuses to answer; “keep going” → B says there's 1 seat, which has already been sold."
+    }
+   ],
+   "regra": {
+    "pt": "Na partição, cada lado escolhe: calar (consistência) ou responder com o que sabe (disponibilidade).",
+    "en": "During a partition, each side chooses: stay silent (consistency) or answer with what it knows (availability)."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Agora decida, para cada parte de Cirrus, o que fazer quando o cabo cair.",
+     "en": "Now decide, for each part of Cirrus, what to do when the cable falls."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Durante a partição",
+     "en": "During the partition"
+    },
+    "categorias": [
+     {
+      "id": "cp",
+      "texto": {
+       "pt": "Parar e esperar (consistência)",
+       "en": "Stop and wait (consistency)"
+      }
+     },
+     {
+      "id": "ap",
+      "texto": {
+       "pt": "Seguir respondendo (disponibilidade)",
+       "en": "Keep answering (availability)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Venda do último lugar no barco",
+       "en": "Selling the last seat on the boat"
+      },
+      "certa": "cp",
+      "fb": {
+       "pt": "Vender o mesmo lugar duas vezes causa prejuízo real: melhor recusar por alguns minutos.",
+       "en": "Selling the same seat twice causes real harm: better to refuse for a few minutes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Saldo da carteira de créditos dos visitantes",
+       "en": "Visitors' credit wallet balance"
+      },
+      "certa": "cp",
+      "fb": {
+       "pt": "Gastar o mesmo crédito duas vezes não pode acontecer.",
+       "en": "Spending the same credit twice must not happen."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Contador de visitantes no mural da praça",
+       "en": "Visitor counter on the square's noticeboard"
+      },
+      "certa": "ap",
+      "fb": {
+       "pt": "Um número um pouco velho não prejudica ninguém.",
+       "en": "A slightly old number harms nobody."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fotos e comentários sobre as ilhas",
+       "en": "Photos and comments about the islands"
+      },
+      "certa": "ap",
+      "fb": {
+       "pt": "Melhor mostrar algo que uma tela de erro; os comentários se acertam depois.",
+       "en": "Better to show something than an error screen; comments reconcile later."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: se o dado estiver velho por alguns minutos, alguém perde dinheiro ou um lugar?",
+     "en": "Ask: if the data is a few minutes stale, does someone lose money or a seat?"
+    },
+    {
+     "pt": "Dinheiro e itens únicos pedem consistência.",
+     "en": "Money and unique items call for consistency."
+    },
+    {
+     "pt": "Exemplo resolvido: lugar e saldo → parar; contador e fotos → seguir.",
+     "en": "Worked example: seat and balance → stop; counter and photos → keep going."
+    }
+   ],
+   "regra": {
+    "pt": "Dado velho causa prejuízo → consistência. Dado velho só incomoda → disponibilidade.",
+    "en": "Stale data causes harm → consistency. Stale data is just a nuisance → availability."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Lina pergunta: “e se a gente fizer uma rede que nunca cai, aí não precisa escolher?”",
+     "en": "Lina asks: “what if we build a network that never fails, then we don't have to choose?”"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a melhor resposta?",
+     "en": "What's the best answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Redes reais sempre podem falhar; a escolha precisa estar decidida antes, para cada tipo de dado",
+       "en": "Real networks can always fail; the choice has to be decided beforehand, for each kind of data"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: partição é questão de quando, não de se. O projeto decide o comportamento antes da tempestade.",
+       "en": "Right: a partition is a question of when, not if. The design decides the behaviour before the storm."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Boa ideia: com cabo duplo, o problema some",
+       "en": "Good idea: with a double cable, the problem goes away"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cabo duplo diminui a chance, mas não zera. E na hora ruim o sistema precisa saber o que fazer.",
+       "en": "A double cable lowers the odds but doesn't remove them. And when it goes wrong, the system needs to know what to do."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Basta escolher disponibilidade sempre",
+       "en": "Just always choose availability"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Para lugares e dinheiro, responder errado causa prejuízo.",
+       "en": "For seats and money, answering wrongly causes harm."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Existe rede que nunca falha?",
+     "en": "Is there a network that never fails?"
+    },
+    {
+     "pt": "O que o sistema faz quando a rede falha precisa estar decidido antes.",
+     "en": "What the system does when the network fails has to be decided beforehand."
+    },
+    {
+     "pt": "Exemplo resolvido: cabo duplo ajuda, mas cada dado ainda tem sua regra para a partição.",
+     "en": "Worked example: a double cable helps, but each piece of data still has its partition rule."
+    }
+   ],
+   "regra": {
+    "pt": "Partição vai acontecer: decida antes o que cada dado faz.",
+    "en": "Partitions will happen: decide beforehand what each piece of data does."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Num ônibus sem internet, a maquininha de cartão aceita pagamentos pequenos “offline” e envia tudo quando o sinal volta. Pagamentos grandes ela recusa até ter sinal.",
+    "en": "On a bus without internet, the card machine accepts small payments “offline” and sends everything when signal returns. Large payments it refuses until it has signal."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que essa maquininha está fazendo?",
+    "en": "What is this card machine doing?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Escolhendo disponibilidade para valores pequenos e consistência para os grandes, conforme o tamanho do prejuízo possível",
+      "en": "Choosing availability for small amounts and consistency for large ones, according to the size of the possible harm"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a mesma escolha do CAP, decidida por tipo de pedido.",
+      "en": "Right: the same CAP choice, decided per kind of request."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Escolhendo sempre consistência",
+      "en": "Always choosing consistency"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela aceita os pequenos sem confirmar: isso é disponibilidade.",
+      "en": "It accepts small ones without confirming: that's availability."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada a ver com partição",
+      "en": "Nothing to do with partitions"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ficar sem sinal é exatamente uma partição entre a maquininha e o banco.",
+      "en": "Losing signal is exactly a partition between the machine and the bank."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Ficar sem sinal é que tipo de falha?",
+    "en": "What kind of failure is losing signal?"
+   },
+   {
+    "pt": "Os pequenos seguem; os grandes param.",
+    "en": "Small ones carry on; large ones stop."
+   },
+   {
+    "pt": "Exemplo resolvido: partição; pequeno → disponibilidade, grande → consistência.",
+    "en": "Worked example: partition; small → availability, large → consistency."
+   }
+  ],
+  "regra": {
+   "pt": "A escolha CAP pode variar por pedido, conforme o prejuízo de errar.",
+   "en": "The CAP choice can vary per request, according to the harm of being wrong."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "Para o saldo de uma carteira digital, durante uma partição, o melhor é…",
+    "en": "For a digital wallet's balance, during a partition, it's best to…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "parar e recusar até ter certeza",
+       "en": "stop and refuse until sure"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: dinheiro pede consistência.",
+       "en": "Right: money calls for consistency."
+      }
+     },
+     {
+      "texto": {
+       "pt": "seguir com o último saldo conhecido",
+       "en": "carry on with the last known balance"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Daria para gastar o mesmo dinheiro duas vezes.",
+       "en": "You could spend the same money twice."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Partição: os lados vivem, mas não se falam. Cada lado escolhe parar (consistência: nunca dado velho) ou seguir (disponibilidade: sempre responde). Dinheiro e itens únicos → consistência; contadores e conteúdo → disponibilidade. Partição vai acontecer: decida antes.",
+  "en": "Partition: the sides live on but can't talk. Each side chooses to stop (consistency: never stale data) or carry on (availability: always answers). Money and unique items → consistency; counters and content → availability. Partitions will happen: decide beforehand."
+ }
+}
