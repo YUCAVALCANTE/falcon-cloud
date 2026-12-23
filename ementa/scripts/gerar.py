@@ -195,6 +195,7 @@ pagina = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
 <title>{e(S["seo"]["titulo"]["pt"])}</title>
 <meta name="description" content="{a(S["seo"]["desc"]["pt"])}">
