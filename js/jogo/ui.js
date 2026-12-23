@@ -1,6 +1,6 @@
-// Finch.stat: peças de tela.
+// Falcon.cloud: peças de tela.
 import { t, tx, L } from './i18n.js';
-import { finchAnimado, retratoVivo } from './mascote.js';
+import { falconAnimado, retratoVivo } from './mascote.js';
 
 export function h(tag, attrs = {}, ...filhos) {
   const el = document.createElement(tag);
@@ -45,15 +45,15 @@ export function svgUso(simbolo, viewBox, classe) {
   return s('svg', { viewBox, 'aria-hidden': 'true', class: classe }, s('use', { href: `#${simbolo}` }));
 }
 
-// Retratos: Finch é a ave desenhada na página; Bruma, Tília e Atlas usam os emblemas da ementa (o GDD não define a espécie deles).
+// Retratos: folhas de papel com o canto dobrado e a ave em origami (símbolos #retrato-* da página, de ferramentas/gerar_arte.py).
 export function retrato(quem, classe = '') {
   return s('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true', class: `retrato retrato-${quem} ${classe}` }, s('use', { href: `#retrato-${quem}` }));
 }
-const QUEM = { finch: 'quemFinch', bruma: 'quemBruma', tilia: 'quemTilia', atlas: 'quemAtlas' };
-export const nomeQuem = q => t(QUEM[q] || 'quemFinch');
+const QUEM = { falcon: 'quemFalcon', lina: 'quemLina', bras: 'quemBras' };
+export const nomeQuem = q => t(QUEM[q] || 'quemFalcon');
 
 export function fala(quem, ...conteudo) {
-  return h('div', { class: `fala fala-${quem}` }, quem === 'finch' ? retratoVivo() : retrato(quem), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
+  return h('div', { class: `fala fala-${quem}` }, quem === 'falcon' ? retratoVivo() : retrato(quem), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 
 // Texto do conteúdo com **destaque** (só negrito; nada de HTML vindo do JSON)
@@ -69,8 +69,8 @@ export function rico(o, tag = 'p', attrs = {}) {
 export function retorno(tipo, titulo, ...texto) {
   const corpo = [h('p', { class: 'retorno-titulo' }, titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' || (x && !(x instanceof Node)) ? rico(x) : x)];
   if (tipo !== 'ok' && tipo !== 'nao') return h('div', { class: `retorno retorno-${tipo}`, role: 'status' }, ...corpo);
-  // O Finch reage junto: comemora no acerto e inclina a cabeça, pensando, no erro.
-  const ave = finchAnimado({ tamanho: 'mini' });
+  // O Falcon reage junto: comemora no acerto e inclina a cabeça, pensando, no erro.
+  const ave = falconAnimado({ tamanho: 'mini' });
   requestAnimationFrame(() => requestAnimationFrame(() => ave.reagir(tipo === 'ok' ? 'feliz' : 'pensa')));
   return h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, ave.el, h('div', { class: 'retorno-corpo' }, ...corpo));
 }

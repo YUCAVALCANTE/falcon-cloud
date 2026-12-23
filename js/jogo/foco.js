@@ -1,4 +1,4 @@
-// Finch.stat: tela focada das lições, missões e do diagnóstico (o mesmo jeito do Coral.py e do Silk.web):
+// Falcon.cloud: tela focada das lições, missões e do diagnóstico (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "fechar", trilha e contador; barra de progresso; conteúdo no centro; botão principal fixo embaixo.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
@@ -14,7 +14,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
     h('header', { class: 'foco-topo' },
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': L('Fechar e voltar ao início', 'Close and go back home') }, h('span', { 'aria-hidden': 'true' }, '×')),
       h('a', { class: 'voltar-cf foco-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-      h('p', { class: 'foco-trilha' }, h('b', {}, 'Finch.stat'), h('span', { 'aria-hidden': 'true' }, ' / '), h('span', { class: 'visualmente-oculto' }, ' · '), trilha || ''),
+      h('p', { class: 'foco-trilha' }, h('b', {}, 'Falcon.cloud'), h('span', { 'aria-hidden': 'true' }, ' / '), h('span', { class: 'visualmente-oculto' }, ' · '), trilha || ''),
       cont),
     h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),
     h('div', { class: 'foco-conteudo' }, corpo,

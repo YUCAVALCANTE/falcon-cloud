@@ -1,8 +1,8 @@
-// Finch.stat: a lição "Antes de começar" e o fluxo de uma missão
+// Falcon.cloud: a lição "Antes de começar" e o fluxo de uma missão
 // (abertura → etapas com previsão, bancada e resposta → caso novo → resultado), com o caderno de palavras ao lado.
 import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico } from './ui.js';
-import { finchAnimado } from './mascote.js';
+import { falconAnimado } from './mascote.js';
 import { abrirFoco } from './foco.js';
 import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
@@ -17,7 +17,7 @@ export function cartaoTermo(tm, compacto = false) {
     rico(tm.def, 'p', { class: 'termo-def' }),
     compacto ? null : h('dl', { class: 'termo-ex' },
       tm.dia ? h('div', {}, h('dt', {}, t('noDiaADia')), rico(tm.dia, 'dd')) : null,
-      tm.reserva ? h('div', {}, h('dt', {}, t('naReserva')), rico(tm.reserva, 'dd')) : null));
+      tm.reserva ? h('div', {}, h('dt', {}, t('emCirrus')), rico(tm.reserva, 'dd')) : null));
 }
 
 // ---------- pistas em degraus (a última é um exemplo resolvido) ----------
@@ -230,7 +230,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
           if (resolvida) return;
           const c = conferirNumero(inp.value, r);
           if (c.motivo === 'invalido') { limpar(ret).append(retorno('aviso', t('quase'), t('numeroInvalido'))); inp.focus(); return; }
-          if (c.ok) { inp.setAttribute('aria-invalid', 'false'); resolver([L(`${fmt(c.alvo, r.casas ?? 2)}${r.unidade ? ` ${tx(r.unidade)}` : ''}.`, `${fmt(c.alvo, r.casas ?? 2, 'en')}${r.unidade ? ` ${tx(r.unidade)}` : ''}.`)]); return; }
+          if (c.ok) { inp.setAttribute('aria-invalid', 'false'); resolver([L(`${fmt(c.alvo, r.casas ?? 2)}${(r.unidade) ? ` ${tx(r.unidade)}` : ''}.`, `${fmt(c.alvo, r.casas ?? 2, 'en')}${(r.unidade) ? ` ${tx(r.unidade)}` : ''}.`)]); return; }
           inp.setAttribute('aria-invalid', 'true');
           E.registrarErro(id, `${inp.value}`);
           falhou(c.erro ? `numero:conhecido:${c.erro.valor}` : 'numero:longe');
@@ -290,7 +290,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     const prevs = Object.values(r.previsoes || {});
     const novas = novasDesde(C, E.estado(), conquistasAntes);
     passo = etapas.length; atualizarPassos();
-    const ave = finchAnimado({ tamanho: 'medio', chegar: true });
+    const ave = falconAnimado({ tamanho: 'medio', chegar: true });
     setTimeout(() => ave.reagir('feliz', 1400), 950);
     const festa = h('div', { class: 'festa', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, n) => h('span', { class: `folha folha-${n % 7}` })));
     limpar(area).append(h('div', { class: 'resultado resultado-com-ave' },
@@ -304,7 +304,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
       def.diario ? h('div', { class: 'regra grande' }, h('p', { class: 'regra-tit' }, `${t('diario')} · ${tx(def.titulo)}`), rico(def.diario)) : null,
       avisoNovas(novas),
       h('div', { class: 'acoes' },
-        h('a', { class: 'btn alt', href: '#/diario' }, L('Abrir o diário de campo', 'Open the field journal')),
+        h('a', { class: 'btn alt', href: '#/diario' }, L('Abrir o diário de bordo', 'Open the logbook')),
         h('button', { class: 'btn alt', type: 'button', onclick: () => { E.missao(id).passo = 0; E.salvar(); mostrar(0); } }, t('jogarDeNovo')),
         h('button', { class: 'btn alt', type: 'button', onclick: aoTerminar }, t('voltarMapa'))))));
     limpar(f.rodape).append(aoProxima

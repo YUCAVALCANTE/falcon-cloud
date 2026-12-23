@@ -10,7 +10,7 @@ def pregas(poly, cid, x0, x1, y0, y1, passo=13, cor=PAPEL):
         y += passo
     return f'<clipPath id="{cid}"><polygon points="{P(poly)}"/></clipPath><g clip-path="url(#{cid})">{"".join(s)}</g>'
 
-def falcao(k, olho_id="olho-f"):
+def falcao(k, olho_id="olho-f", partes=False):
     """Falcão-peregrino pousado, de perfil para a esquerda, corpo inclinado para a frente. Origem nos pés.
     Silhueta encorpada: cabeça grande e redonda, capuz preto com bigodeira larga, anel amarelo grosso no olho,
     bico em gancho forte, peito largo barrado, as DUAS pontas de asa cruzando sobre a cauda."""
@@ -47,6 +47,8 @@ def falcao(k, olho_id="olho-f"):
             f'<circle cx="-52.2" cy="-264.5" r="2" fill="#fff"/></g>')
     pernas = (f'<g stroke="{tom(M,.9)}" stroke-width="7" stroke-linecap="round" fill="none"><path d="M-36 -20 L-38 0"/><path d="M-20 -18 L-18 0"/></g>'
               f'<g stroke="{tom(M,.78)}" stroke-width="4.5" stroke-linecap="round"><path d="M-38 0 l-14 1 M-38 0 l-4 7 M-18 0 l-14 1 M-18 0 l-1 7 M-18 0 l8 2"/></g>')
+    if partes:
+        return {"corpo": pernas + peca(k, f[:5], barras), "asa": peca(k, f[5:9]), "cabeca": peca(k, f[9:])}
     return pernas + peca(k, f, barras) + olho
 
 def andorinha(k):
@@ -78,35 +80,34 @@ def andorinha(k):
 
 def albatroz(k):
     """Albatroz-errante planando em 3/4: asas muito longas e estreitas, afinando até a ponta, com leve quebra no
-    punho; parte interna branca, ponta e borda de fuga pretas; corpo branco robusto; bico rosado grosso com ponta
-    curva amarelada; cauda curta. Origem no centro do corpo."""
+    punho e base larga presa ao corpo; parte interna branca, ponta e borda de fuga pretas; corpo branco robusto;
+    bico rosado grosso com a ponta em gancho do mesmo bico; cauda curta. Origem no centro do corpo."""
     G, C, Lr = GRAFITE, PAPEL, LARANJA
     rosa = tom(Lr, 1.42)
     f = [
-      # asa de lá (direita, sobe um pouco, em perspectiva)
-      ([(10,-20),(130,-52),(250,-70),(140,-26),(40,4)], C, 'm'),
-      ([(40,2),(140,-30),(250,-70),(150,-18),(50,10)], G, 'd'),
+      # asa de lá (direita, sobe um pouco, em perspectiva), base larga
+      ([(0,-26),(130,-54),(250,-70),(140,-24),(30,8)], C, 'm'),
+      ([(30,6),(140,-28),(250,-70),(150,-16),(46,14)], G, 'd'),
       ([(200,-62),(270,-78),(250,-70)], G, 'm'),
       # cauda curta
-      ([(64,-4),(104,-8),(100,10),(64,10)], C, 'l'),
-      # corpo robusto
-      ([(-40,-22),(20,-30),(70,-10),(66,6),(-34,4)], C, 'L'),
-      ([(-34,4),(66,6),(54,22),(-20,22)], C, 'm'),
+      ([(70,-6),(114,-10),(110,12),(70,14)], C, 'l'),
+      # corpo robusto (maior)
+      ([(-48,-28),(22,-36),(80,-12),(76,8),(-40,6)], C, 'L'),
+      ([(-40,6),(76,8),(62,28),(-24,28)], C, 'm'),
       # cabeça
-      ([(-70,-30),(-40,-38),(-26,-18),(-34,4),(-62,-6)], C, 'L'),
-      # bico grosso rosado com ponta curva
-      ([(-70,-30),(-62,-6),(-122,-16),(-120,-26)], rosa, 'l'),
-      ([(-62,-6),(-122,-16),(-112,-6),(-66,2)], rosa, 'd'),
-      ([(-120,-26),(-132,-16),(-122,-16)], MOSTARDA, 'm'),
-      # asa de cá (esquerda, desce em direção ao observador), quebra no punho
-      ([(-16,-14),(34,-6),(-90,36),(-170,48),(-80,12)], C, 'L'),
-      ([(30,-4),(36,8),(-80,48),(-170,48),(-90,34)], G, 'd'),
+      ([(-76,-34),(-44,-44),(-30,-22),(-40,6),(-68,-6)], C, 'L'),
+      # bico grosso rosado com a ponta em gancho
+      ([(-76,-34),(-68,-6),(-126,-18),(-124,-28)], rosa, 'l'),
+      ([(-68,-6),(-126,-18),(-116,-8),(-72,2)], rosa, 'd'),
+      ([(-124,-28),(-136,-18),(-126,-18)], tom(rosa,.8), 'm'),
+      # asa de cá (esquerda, desce em direção ao observador), base larga e quebra no punho
+      ([(-30,-20),(44,-8),(-90,36),(-170,48),(-80,10)], C, 'L'),
+      ([(40,-6),(46,10),(-80,48),(-170,48),(-90,34)], G, 'd'),
       ([(-170,48),(-80,18),(-130,30)], C, 'l'),
       ([(-170,48),(-270,70),(-200,52),(-130,30)], G, 'm'),
       ([(-170,48),(-80,48),(-200,60),(-270,70)], G, 'D'),
     ]
-    olho = (f'<path d="M-62 -28 q6 -2 12 1" stroke="{tom(C,.7)}" stroke-width="2" fill="none" stroke-linecap="round"/>'
-            f'<circle cx="-56" cy="-24" r="3.4" fill="{G}"/><circle cx="-56.8" cy="-25" r="1" fill="#fff"/>')
+    olho = f'<circle cx="-60" cy="-26" r="3.6" fill="{G}"/><circle cx="-60.8" cy="-27" r="1.1" fill="#fff"/>'
     return peca(k, f) + olho
 
 if __name__ == "__main__":

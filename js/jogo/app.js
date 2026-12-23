@@ -1,11 +1,10 @@
-// Finch.stat: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
-// #/ (início: cena, jornada e os 16 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
+// Falcon.cloud: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
+// #/ (início: cena, jornada e os 12 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
 // #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
-import { finchAnimado, retratoVivo } from './mascote.js';
-import { cenaFloresta, folhaPrensada } from './floresta.js';
-import { mapaDaReserva, carregarMapa, icone } from './mapa.js';
+import { falconAnimado, retratoVivo } from './mascote.js';
+import { mapaDoArquipelago, icone } from './mapa.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
 import * as E from './estado.js';
@@ -28,8 +27,7 @@ async function carregarConteudo() {
   const ids = j.mundos.flatMap(m => m.missoes);
   const missoes = Object.fromEntries(await Promise.all(ids.map(async id => [id, await (await fetch(new URL(`missoes/${id}.json`, base))).json()])));
   const projeto = await carregarProjeto().catch(() => null);
-  const mapa = await carregarMapa();
-  return { mapa, mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
+  return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
 }
 
 function aplicarAjustes() {
@@ -62,7 +60,7 @@ function montarTopo() {
   const topo = document.getElementById('topo');
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-    h('a', { class: 'marca', href: '#/' }, retrato('finch', 'marca-icone'), h('span', {}, 'Finch', h('b', {}, '.stat'))),
+    h('a', { class: 'marca', href: '#/' }, retrato('falcon', 'marca-icone'), h('span', {}, 'Falcon', h('b', {}, '.cloud'))),
     h('nav', { class: 'menu', 'aria-label': L('Jogo', 'Game') },
       h('a', { href: '#/' }, L('Início', 'Home')), h('a', { href: '#/diario' }, t('diario')), h('a', { href: '#/revisao' }, L('Revisão', 'Review'))),
     h('div', { class: 'controles' },
@@ -136,12 +134,12 @@ function telaInicio() {
   const faltam = mundo ? mundo.missoes.filter(x => !feita(st, x)).length : 0;
 
   let fala;
-  const ultimo = C.mundos[C.mundos.length - 1].numero, todos = C.mundos.length >= 16;
+  const ultimo = C.mundos[C.mundos.length - 1].numero, todos = C.mundos.length >= 12;
   const comProjeto = todos && C.projeto, projetoOk = projetoAprovado();
-  if (!def && comProjeto && !projetoOk) fala = L('Você concluiu os 16 mundos! Falta o projeto final: o conselho quer a sua recomendação sobre o manejo da reserva.', 'You completed all 16 worlds! The final project is left: the council wants your recommendation on the reserve\'s management.');
-  else if (!def) fala = todos ? L('Você concluiu os 16 mundos e o projeto final! O certificado já está pronto.', 'You completed all 16 worlds and the final project! Your certificate is ready.')
+  if (!def && comProjeto && !projetoOk) fala = L('Você concluiu os 12 mundos! Falta o projeto final: o posto de saúde flutuante precisa da sua arquitetura, defendida diante do Capitão Brás.', 'You completed all 12 worlds! The final project is left: the floating health post needs your architecture, defended before Captain Brás.');
+  else if (!def) fala = todos ? L('Você concluiu os 12 mundos e o projeto final! O certificado já está pronto.', 'You completed all 12 worlds and the final project! Your certificate is ready.')
     : L(`Você concluiu os mundos 01 a ${ultimo}! O certificado já está pronto, e os próximos mundos chegam aos poucos.`, `You completed worlds 01 to ${ultimo}! Your certificate is ready, and the next worlds arrive gradually.`);
-  else if (primeiraVez) fala = L('Oi! Eu sou o Finch. Os registros da reserva estão uma bagunça e preciso de ajuda para saber em quais dá para confiar. Aqui a gente aprende fazendo: você prevê, experimenta e vê se acertou.', 'Hi! I\'m Finch. The reserve\'s records are a mess and I need help finding which ones can be trusted. Here we learn by doing: you predict, experiment and see if you were right.');
+  else if (primeiraVez) fala = L('Oi! Eu sou o Falcon. Hoje cedo a ilha da zona A rachou e levou o serviço junto. Preciso de ajuda para montar sistemas que fiquem de pé quando uma ilha cair. Aqui a gente aprende fazendo: você prevê, monta na bancada e vê se aguentou.', 'Hi! I\'m Falcon. Early today zone A\'s island split and took the service down with it. I need help building systems that stay up when an island falls. Here we learn by doing: you predict, build at the bench and see if it held.');
   else fala = faltam > 1 ? L(`Faltam ${faltam} missões para fechar o mundo ${mundo.numero}.`, `${faltam} missions left to close world ${mundo.numero}.`) : L(`Última missão do mundo ${mundo.numero}. Vamos?`, `Last mission of world ${mundo.numero}. Shall we?`);
 
   const ave = retratoVivo('inicio-ave');
@@ -153,11 +151,11 @@ function telaInicio() {
   const fracNivel = nv.prox ? (total - nv.base) / (nv.prox - nv.base) : 1;
 
   const painel = h('section', { class: 'painel-jornada', 'aria-labelledby': 'jornada-t' },
-    h('p', { class: 'ficha-campo' }, L(`Ficha de campo nº ${concluidas + 1}`, `Field sheet no. ${concluidas + 1}`), h('span', { 'aria-hidden': 'true' }, ' · '), L('Reserva Avelã', 'Hazel Reserve')),
+    h('p', { class: 'ficha-campo' }, L(`Folha de voo nº ${concluidas + 1}`, `Flight sheet no. ${concluidas + 1}`), h('span', { 'aria-hidden': 'true' }, ' · '), L('Arquipélago Cirrus', 'Cirrus Archipelago')),
     h('div', { class: 'jornada-fala' }, ave,
       h('div', { class: 'jornada-balao' },
         def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('uns', 'about')} ${minutos(def)} min`) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
-        h('h2', { id: 'jornada-t' }, def ? tx(def.titulo) : L(`Mundos 01 a ${ultimo} investigados`, `Worlds 01 to ${ultimo} investigated`)),
+        h('h2', { id: 'jornada-t' }, def ? tx(def.titulo) : L(`Mundos 01 a ${ultimo} concluídos`, `Worlds 01 to ${ultimo} complete`)),
         h('p', {}, fala))),
     botao,
     h('div', { class: 'nivel-linha' }, h('span', { class: 'nivel-pilula' }, L(`Nível ${nv.numero}`, `Level ${nv.numero}`)), h('b', {}, nv.nome)),
@@ -172,12 +170,14 @@ function telaInicio() {
       h('a', { class: 'btn alt', href: '#/revisao' }, L('Revisão', 'Review')),
       cursoCompleto(C) && def ? h('a', { class: 'btn alt', href: '#/certificado' }, L('Certificado', 'Certificate')) : null));
 
-  const aveCena = finchAnimado({ tamanho: 'floresta', chegar: true });
+  const aveCena = falconAnimado({ tamanho: 'cena', chegar: true });
   if (primeiraVez) setTimeout(() => aveCena.falar(2200), 900);
   const investigados = C.mundos.filter(m => m.missoes.every(x => st.missoes[x]?.concluida)).length;
-  const cena = h('figure', { class: 'cena-reserva' },
-    cenaFloresta(aveCena.el),
-    h('figcaption', {}, h('b', {}, L('Reserva Avelã', 'Hazel Reserve')), ' · ', L(`${investigados} de 16 mundos investigados`, `${investigados} of 16 worlds investigated`)));
+  const cena = h('figure', { class: 'cena-cirrus' },
+    h('div', { class: 'cena-quadro' },
+      h('img', { class: 'cena-img', src: new URL(L('../../img/cena.svg', '../../img/cena-en.svg'), import.meta.url).href, alt: L('O Arquipélago Cirrus: a ilha da zona A rachou ao meio com as duas aplicações em cima; o banco continua de pé na ilha da zona B, onde o Falcon está pousado; a zona C está vazia. Lina voa entre as ilhas e o Capitão Brás plana no alto.', 'The Cirrus Archipelago: zone A\'s island has split in half with both apps on top; the database still stands on zone B\'s island, where Falcon is perched; zone C is empty. Lina flies between the islands and Captain Brás glides above.'), width: 1440, height: 860 }),
+      aveCena.el),
+    h('figcaption', {}, h('b', {}, L('Arquipélago Cirrus', 'Cirrus Archipelago')), ' · ', L(`${investigados} de ${C.mundos.length} mundos concluídos`, `${investigados} of ${C.mundos.length} worlds complete`)));
 
   const jogaveis = Object.fromEntries(C.mundos.map(m => [m.numero, m]));
   const futuros = Object.fromEntries((C.futuros || []).map(m => [m.numero, m]));
@@ -196,16 +196,16 @@ function telaInicio() {
     return { numero, nome: m.nome, tema: tx(m.tema), total: m.missoes.length, feitas: m.missoes.filter(x => st.missoes[x]?.concluida).length,
       atual: numero === mundoAtual, missoes: listaMissoes(m) };
   };
-  const LUGARES = [L('Borda da mata', 'Forest edge'), L('Riacho dos ensaios', 'Trial creek'), L('Mata fechada', 'Deep woods'), L('Mirante do conselho', 'Council lookout')];
+  const LUGARES = [L('Ilhas do porto', 'Harbour islands'), L('Ilhas das pontes', 'Bridge islands'), L('Ilhas do farol', 'Lighthouse islands'), L('Ilhas do conselho', 'Council islands')];
 
   limpar(raiz).append(h('article', { class: 'inicio envelope' },
-    h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Finch.stat: sua jornada na Reserva Avelã', 'Finch.stat: your journey in Hazel Reserve')),
-    h('div', { class: 'inicio-topo' }, cena, painel, folhaPrensada('folha-topo')),
+    h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Falcon.cloud: sua jornada no Arquipélago Cirrus', 'Falcon.cloud: your journey in the Cirrus Archipelago')),
+    h('div', { class: 'inicio-topo' }, cena, painel),
     cartaoRevisao(C),
     h('section', { class: 'jornada-mapa', 'aria-labelledby': 'mapa-t' },
-      h('h2', { id: 'mapa-t' }, L('Os 16 mundos da reserva', 'The reserve\'s 16 worlds')),
-      h('p', { class: 'mapa-lead' }, L('Uma trilha pela Reserva Avelã: cada lugar é um mundo, cada folha é uma missão. Toque num lugar para abrir a ficha dele.', 'A trail through Hazel Reserve: each place is a world, each leaf is a mission. Tap a place to open its field sheet.')),
-      mapaDaReserva((C.atos || []).map((a, k) => ({ no: tx(a.no), nome: a.nome, sub: tx(a.sub), lugar: LUGARES[k] || '', mundos: a.mundos.map(mundoNoMapa) })), C.mapa)),
+      h('h2', { id: 'mapa-t' }, L('Os 12 mundos do arquipélago', 'The archipelago\'s 12 worlds')),
+      h('p', { class: 'mapa-lead' }, L('Cada ilha é um mundo, ligada à próxima por uma ponte de papel; cada bandeirinha é uma missão. Toque numa ilha para ver as missões dela.', 'Each island is a world, linked to the next by a paper bridge; each little flag is a mission. Tap an island to see its missions.')),
+      mapaDoArquipelago((C.atos || []).map((a, k) => ({ no: tx(a.no), nome: a.nome, sub: tx(a.sub), lugar: LUGARES[k] || '', mundos: a.mundos.map(mundoNoMapa) })))),
     C.projeto ? h('section', { class: `cartao projeto-cartao${projetoOk ? ' feito' : ''}`, 'aria-labelledby': 'projeto-t' },
       h('h2', { id: 'projeto-t' }, L('Projeto final', 'Final project'), ': ', tx(C.projeto.titulo)),
       h('p', {}, projetoOk
@@ -286,7 +286,7 @@ function telaDiagnostico() {
     const respondidas = Object.keys(acertos).length;
     sabe.forEach(id => { if (!E.estado().missoes[id]?.concluida) E.marcarPulada(id); });
     const comeco = proxima(C, E.estado());
-    const ave = finchAnimado({ tamanho: 'medio', chegar: true });
+    const ave = falconAnimado({ tamanho: 'medio', chegar: true });
     setTimeout(() => ave.reagir(sabe.length ? 'feliz' : 'pensa', 1400), 950);
     limpar(f.corpo).append(h('div', { class: 'resultado-diag' }, ave.el,
       h('div', {},
@@ -304,7 +304,7 @@ function telaDiagnostico() {
   mostrar(0);
 }
 
-// Diário de campo: as regras de cada missão concluída e a calibração das previsões
+// Diário de bordo: as regras de cada missão concluída e a calibração das previsões
 function telaDiario() {
   const st = E.estado();
   const prevs = Object.values(st.missoes).flatMap(r => Object.values(r.previsoes || {})).filter(p => p && typeof p === 'object');
@@ -314,8 +314,8 @@ function telaDiario() {
   const [n1, , n3] = cal.niveis;
   if (cal.total >= 4) {
     const taxa = n => n.total ? n.certas / n.total : null;
-    if (n3.total >= 2 && taxa(n3) < 0.6) leitura = L('Quando você diz “tenho certeza”, ainda erra bastante. Normal: a estatística vive de intuições que enganam. Antes de cravar, procure o que poderia puxar o resultado para o outro lado.', 'When you say “I\'m sure”, you still miss quite often. That\'s normal: statistics is full of misleading intuitions. Before committing, look for what could pull the result the other way.');
-    else if (n3.total >= 2 && n1.total >= 1 && taxa(n3) > taxa(n1)) leitura = L('Sua certeza está bem calibrada: você acerta mais quando diz que tem certeza. É isso que se espera de quem investiga.', 'Your confidence is well calibrated: you get more right when you say you\'re sure. That\'s what we expect from an investigator.');
+    if (n3.total >= 2 && taxa(n3) < 0.6) leitura = L('Quando você diz “tenho certeza”, ainda erra bastante. Normal: sistemas distribuídos vivem de intuições que enganam. Antes de cravar, pergunte o que acontece quando uma peça cai.', 'When you say “I\'m sure”, you still miss quite often. That\'s normal: distributed systems are full of misleading intuitions. Before committing, ask what happens when one piece fails.');
+    else if (n3.total >= 2 && n1.total >= 1 && taxa(n3) > taxa(n1)) leitura = L('Sua certeza está bem calibrada: você acerta mais quando diz que tem certeza. É isso que se espera de quem projeta sistemas.', 'Your confidence is well calibrated: you get more right when you say you\'re sure. That\'s what we expect from a systems designer.');
     else leitura = L('Ainda poucas previsões para dizer muito. Continue registrando a sua certeza com honestidade.', 'Still too few predictions to say much. Keep recording your confidence honestly.');
   }
   const blocosRegras = C.mundos.map(m => h('section', { class: 'diario-mundo' },
@@ -330,9 +330,9 @@ function telaDiario() {
     })));
   limpar(raiz).append(h('article', { class: 'diario envelope' },
     h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
-    h('p', { class: 'sobre' }, 'Finch.stat'),
+    h('p', { class: 'sobre' }, 'Falcon.cloud'),
     h('h1', { tabindex: '-1' }, t('diario')),
-    h('p', { class: 'lead' }, L('O que você descobriu em campo, com as palavras certas. Volte aqui antes de uma missão nova.', 'What you found in the field, in the right words. Come back here before a new mission.')),
+    h('p', { class: 'lead' }, L('O que você aprendeu em cada ilha, com as palavras certas. Volte aqui antes de uma missão nova.', 'What you learned on each island, in the right words. Come back here before a new mission.')),
     h('section', { class: 'cartao calibracao', 'aria-labelledby': 'cal-t' },
       h('h2', { id: 'cal-t' }, L('Suas previsões', 'Your predictions')),
       h('div', { class: 'tabela-rola', tabindex: '0', role: 'region', 'aria-labelledby': 'cal-cap' }, h('table', { class: 'tab-dados tab-mini' },
@@ -358,30 +358,30 @@ function rota() {
     return;
   }
   if (tela === 'licao' && C.missoes[id]) {
-    document.title = `${tx(C.missoes[id].titulo)} · Finch.stat`;
+    document.title = `${tx(C.missoes[id].titulo)} · Falcon.cloud`;
     encerrarTela = mostrarLicao(C, id, raiz, { aoComecar: () => { location.hash = `#/missao/${id}`; } });
   } else if (tela === 'missao' && C.missoes[id]) {
     if (!st.licoes[id] && !st.missoes[id]) { location.replace(`#/licao/${id}`); return; }
-    document.title = `${tx(C.missoes[id].titulo)} · Finch.stat`;
+    document.title = `${tx(C.missoes[id].titulo)} · Falcon.cloud`;
     const prox = C.ordem[C.ordem.indexOf(id) + 1];
     encerrarTela = abrirMissao(C, id, raiz, {
       aoTerminar: () => { location.hash = '#/'; },
       aoProxima: prox ? () => { location.hash = destinoMissao(prox); } : null,
     });
   } else if (tela === 'diagnostico') {
-    document.title = `${L('Diagnóstico', 'Diagnostic')} · Finch.stat`;
+    document.title = `${L('Diagnóstico', 'Diagnostic')} · Falcon.cloud`;
     telaDiagnostico();
   } else if (tela === 'projeto' && C.projeto) {
-    document.title = `${L('Projeto final', 'Final project')} · Finch.stat`;
+    document.title = `${L('Projeto final', 'Final project')} · Falcon.cloud`;
     telaProjeto(C, C.projeto, raiz);
   } else if (tela === 'certificado') {
-    document.title = `${L('Certificado', 'Certificate')} · Finch.stat`;
+    document.title = `${L('Certificado', 'Certificate')} · Falcon.cloud`;
     telaCertificado(C, raiz);
   } else if (tela === 'revisao') {
-    document.title = `${L('Revisão', 'Review')} · Finch.stat`;
+    document.title = `${L('Revisão', 'Review')} · Falcon.cloud`;
     encerrarTela = telaRevisao(C, raiz);
   } else if (tela === 'diario') {
-    document.title = `${t('diario')} · Finch.stat`;
+    document.title = `${t('diario')} · Falcon.cloud`;
     telaDiario();
   } else telaInicio();
   marcarMenu();

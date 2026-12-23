@@ -234,7 +234,7 @@
     "valor": 99.97,
     "tol": 0.01,
     "casas": 2,
-    "sufixo": "%",
+    "unidade": "%",
     "erros": [
      {
       "valor": 99.99,

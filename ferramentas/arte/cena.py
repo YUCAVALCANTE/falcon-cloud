@@ -29,14 +29,33 @@ def caixa(k, x, y, w, h, p=None, cor=PAPEL, janelas=0):
     jan = "".join(f'<rect x="{x+w*.2:.1f}" y="{y-h+10+i*14:.1f}" width="{w*.6:.1f}" height="4" fill="{ARDOSIA}" opacity=".75"/>' for i in range(janelas))
     return f, jan
 
-def torre(k, x, y, w=46, h=120, cor=PAPEL, antena=True, luz=MOSTARDA):
-    """Torre futurista de papel: prisma alto com coroa em ponta (pirâmide dobrada) e antena."""
+def torre(k, x, y, w=46, h=120, cor=PAPEL, antena=True, luz=MOSTARDA, coroa=True, vidro=True):
+    """Torre futurista de papel: prisma alto com faixa de vidro (céu) na face de sombra, coroa em ponta
+    (pirâmide dobrada) e antena. Sem coroa, o topo é um terraço plano que serve de poleiro."""
     f, jan = caixa(k, x, y, w, h, cor=cor, janelas=int(h // 26))
     p = w * .45
+    if vidro:
+        f.append(([(x+w+p*.25, y-h*.1-p*.12), (x+w+p*.75, y-h*.1-p*.38), (x+w+p*.75, y-h*.9-p*.38), (x+w+p*.25, y-h*.9-p*.12)], tom(CEU, .95), 'd'))
     topo = (x + w/2 + p/2, y - h - p*.25 - w*.9)
-    f += [([(x,y-h),(x+w,y-h),topo], cor, 'm'), ([(x+w,y-h),(x+w+p,y-h-p*.5),topo], cor, 'D')]
-    ant = (f'<path d="M{topo[0]:.1f} {topo[1]:.1f} v-26" stroke="{GRAFITE}" stroke-width="2.4"/><circle cx="{topo[0]:.1f}" cy="{topo[1]-28:.1f}" r="4" fill="{luz}"/>' if antena else "")
+    if coroa:
+        f += [([(x,y-h),(x+w,y-h),topo], cor, 'm'), ([(x+w,y-h),(x+w+p,y-h-p*.5),topo], cor, 'D')]
+        ant = (f'<path d="M{topo[0]:.1f} {topo[1]:.1f} v-26" stroke="{GRAFITE}" stroke-width="2.4"/><circle cx="{topo[0]:.1f}" cy="{topo[1]-28:.1f}" r="4" fill="{luz}"/>' if antena else "")
+    else:
+        # terraço: mureta fina de grafite em volta do topo
+        ant = f'<path d="M{x-2:.1f} {y-h:.1f} H{x+w:.1f} L{x+w+p+2:.1f} {y-h-p*.5-1:.1f}" stroke="{GRAFITE}" stroke-width="3" fill="none" stroke-linejoin="round"/>'
     return peca(k, f, jan, sombra=False) + ant
+
+def cabo(a, b, flecha=26, cor=GRAFITE, cortado=False):
+    """Cabo de dados entre duas torres: fio grafite em catenária, com dois nós. Cortado = fio partido com as pontas soltas."""
+    mx, my = (a[0]+b[0])/2, (a[1]+b[1])/2 + flecha
+    if not cortado:
+        return (f'<path d="M{a[0]} {a[1]} Q{mx} {my} {b[0]} {b[1]}" fill="none" stroke="{cor}" stroke-width="2.2" stroke-opacity=".85"/>'
+                f'<circle cx="{a[0]}" cy="{a[1]}" r="3.2" fill="{cor}"/><circle cx="{b[0]}" cy="{b[1]}" r="3.2" fill="{cor}"/>')
+    q1 = ((a[0]+mx)/2, (a[1]+my)/2 + 10); q2 = ((b[0]+mx)/2, (b[1]+my)/2 + 10)
+    return (f'<path d="M{a[0]} {a[1]} Q{q1[0]:.1f} {q1[1]+14:.1f} {mx-8:.1f} {my+16:.1f}" fill="none" stroke="{cor}" stroke-width="2.2"/>'
+            f'<path d="M{b[0]} {b[1]} Q{q2[0]:.1f} {q2[1]+14:.1f} {mx+8:.1f} {my+20:.1f}" fill="none" stroke="{cor}" stroke-width="2.2"/>'
+            f'<path d="M{mx-4:.1f} {my+10:.1f} l-8 -6 M{mx+2:.1f} {my+8:.1f} l4 -10 M{mx+10:.1f} {my+12:.1f} l9 -4" stroke="{LARANJA}" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<circle cx="{a[0]}" cy="{a[1]}" r="3.2" fill="{cor}"/><circle cx="{b[0]}" cy="{b[1]}" r="3.2" fill="{cor}"/>')
 
 def cupula(k, x, y, r=40, cor=None):
     """Cúpula de dados (banco): meia-esfera dobrada em gomos, sobre base em anel."""
@@ -123,39 +142,48 @@ def fundo_ceu(k, W, H):
 
 def ilha_partida(k, w, h, predios, ang=11, dx=64, dy=74):
     """Ilha rachada ao meio: a metade direita se solta e despenca, com borda de papel rasgado."""
-    corte = [(-30,-80),(-8,-20),(-26,30),(4,90),(-12,150),(8,h)]
+    corte = [(-16,-400),(-20,-170),(-6,-128),(-24,-96),(-10,-60),(-30,-30),(-8,-14),(-26,30),(4,90),(-12,150),(8,h)]
     rasgo = " ".join(f"{x},{y}" for x, y in corte)
+    visivel = " ".join(f"{x},{y}" for x, y in [(-19,-140)] + corte[2:])  # a borda rasgada só aparece no papel, não no céu
     esq = f'-{w},-400 ' + rasgo + f' 8,{h+40} -{w},{h+40}'
     dir_ = f'{w},-400 ' + rasgo + f' 8,{h+40} {w},{h+40}'
     corpo = ilha(k, w, h, 3, predios)
-    borda = (f'<polyline points="{rasgo}" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linejoin="round" stroke-opacity=".85"/>'
-             f'<polyline points="{rasgo}" fill="none" stroke="{tom(MOSTARDA,.55)}" stroke-width="1.2" stroke-dasharray="1 3" stroke-opacity=".8" transform="translate(2 0)"/>')
+    borda = (f'<polyline points="{visivel}" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linejoin="round" stroke-opacity=".85"/>'
+             f'<polyline points="{visivel}" fill="none" stroke="{tom(MOSTARDA,.55)}" stroke-width="1.2" stroke-dasharray="1 3" stroke-opacity=".8" transform="translate(2 0)"/>')
     return (f'<clipPath id="{k}-esq"><polygon points="{esq}"/></clipPath><clipPath id="{k}-dir"><polygon points="{dir_}"/></clipPath>'
             f'<g clip-path="url(#{k}-esq)">{corpo}</g>{borda}'
             f'<g transform="translate({dx} {dy}) rotate({ang} 0 0)"><g clip-path="url(#{k}-dir)">{corpo}</g>'
             f'<g transform="translate(3 0)">{borda}</g></g>')
 
-def cena(k="c", W=1440, H=860):
-    s = [fundo_ceu(k, W, H), sol(k, 1290, 120), nuvem(k, 110, 170, 1.0), nuvem(k, 560, 100, .7), nuvem(k, 1150, 770, 1.1), nuvem(k, 40, 800, .8)]
-    s.append(f'<g class="albatroz" transform="translate(700 120) scale(.6) rotate(-4)">{albatroz(k)}</g>')
-    # ilha B (zona B, firme): app em torre + banco em cúpula; o falcão pousa na antena-poleiro
-    pB = [torre(k, -150, -8, 50, 130), torre(k, -60, 6, 34, 70, antena=False), passarela(k, (-100, -80), (-60, -50)), cupula(k, 60, -4, 54)]
+def cena(k="c", W=1440, H=860, com_falcao=True, idioma="pt"):
+    T = {"pt": ("zona A · app 1, app 2", "zona B · banco", "zona C · vazia"), "en": ("zone A · app 1, app 2", "zone B · database", "zone C · empty")}[idioma]
+    s = [fundo_ceu(k, W, H), sol(k, 1290, 120), nuvem(k, 110, 170, 1.0), nuvem(k, 560, 92, .7), nuvem(k, 1150, 770, 1.1), nuvem(k, 40, 800, .8)]
+    s.append(f'<g class="albatroz" transform="translate(760 150) scale(.6) rotate(-4)">{albatroz(k)}</g>')
+    # ilha B (zona B, firme): app em torre de terraço (poleiro do falcão) + banco em cúpula, ligados por cabo
+    pB = [torre(k, -150, -8, 50, 130, coroa=False), torre(k, -60, 6, 34, 70, antena=False), passarela(k, (-100, -80), (-60, -50)), cupula(k, 60, -4, 54),
+          cabo((-44, -60), (40, -40), 18)]
     s.append(f'<g class="ilha i2" transform="translate(990 470)">{ilha(k, 440, 270, 5, pB)}</g>')
     # ilha C, ao fundo, só com uma torre baixa
     s.append(f'<g class="ilha i3" transform="translate(640 700) scale(.8)">{ilha(k, 220, 140, 7, [torre(k, -24, -2, 40, 64)])}</g>')
-    s.append(ponte(k, (1080, 470), (1290, 470)) if False else "")
-    # ilha A (zona A): as duas apps moravam aqui e a ilha racha
-    pA = [torre(k, -150, -6, 48, 120, luz=LARANJA), torre(k, -66, 0, 48, 120, luz=LARANJA), torre(k, 60, -10, 40, 80, antena=False)]
-    s.append(f'<g class="ilha i1 caindo" transform="translate(330 480) rotate(-6)">{ilha_partida(k, 440, 280, pA)}</g>')
-    # diagrama de dependências: app A → banco (quebrado), app B → banco (ok), réplica
-    s.append(seta((260, 360), (990, 432), -150, cor=tom(LARANJA,.85), tracejada=True))
-    s.append(seta((866, 370), (980, 420), -20))
-    s.append(etiqueta(70, 250, "zona A · app 1, app 2", cor=LARANJA, tinta="#fff", fio=(214, 400), tam=17))
-    s.append(etiqueta(1140, 610, "zona B · banco", fio=(1080, 470), tam=17))
-    s.append(etiqueta(470, 820, "zona C · vazia", fio=(640, 720), tam=15))
-    s.append(f'<g class="falcao" transform="translate(888 328) scale(.5)">{falcao(k)}</g>')
-    s.append(f'<g class="andorinha" transform="translate(560 330) scale(.85) rotate(-8)">{andorinha(k)}</g>')
+    # ilha A (zona A): as duas apps moravam aqui e a ilha racha; a rachadura parte a torre do meio em duas metades
+    pA = [torre(k, -170, -8, 46, 116, luz=LARANJA), torre(k, -50, -2, 60, 136, luz=LARANJA), torre(k, 74, -12, 40, 80, antena=False),
+          cabo((-124, -70), (-44, -80), 14)]
+    s.append(f'<g class="ilha i1 caindo" transform="translate(330 466) rotate(-6)">{ilha_partida(k, 440, 280, pA)}</g>')
+    # diagrama de dependências: app A → banco (quebrado), app B → banco (ok)
+    s.append(seta((260, 350), (990, 432), -150, cor=tom(LARANJA,.85), tracejada=True))
+    s.append(seta((866, 380), (980, 420), -20))
+    # etiquetas: todas amarradas com o mesmo fio, do canto da etiqueta até a ilha
+    s.append(etiqueta(70, 250, T[0], cor=LARANJA, tinta="#fff", fio=(214, 400), tam=17))
+    s.append(etiqueta(1140, 610, T[1], fio=(1080, 480), tam=17))
+    s.append(etiqueta(380, 800, T[2], fio=(640, 720), tam=15))
+    if com_falcao:
+        s.append(f'<g class="falcao" transform="translate(880 {POLEIRO_Y}) scale(.5)">{falcao(k)}</g>')
+    s.append(f'<g class="andorinha" transform="translate(560 316) scale(.85) rotate(-8)">{andorinha(k)}</g>')
     return "".join(s)
+
+# topo do terraço da torre da ilha B: 470 - 8 - 130 - (50*.45)*.25 (o falcão pousa aqui; origem do falcão = pés)
+POLEIRO_Y = round(470 - 8 - 130 - 50*.45*.25, 1)
+POLEIRO_X = 880
 
 if __name__ == "__main__":
     W, H = 1440, 860

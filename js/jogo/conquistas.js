@@ -1,31 +1,32 @@
-// Finch.stat: insígnias. Celebram competências que o próprio jogo consegue observar (concluir um mundo,
+// Falcon.cloud: insígnias. Celebram competências que o próprio jogo consegue observar (concluir um ato,
 // prever bem com certeza, resolver casos novos sem ajuda, revisar). Não liberam nada (GDD: XP não substitui domínio).
 import { L } from './i18n.js';
 import { h } from './ui.js';
 
-const doMundo = (no, cor, icone, nome, desc) => ({
-  id: `mundo-${no}`, cor, icone, nome, desc,
+// Uma insígnia por ato: os três mundos do ato concluídos
+const doAto = (k, cor, icone, nome, desc) => ({
+  id: `ato-${k + 1}`, cor, icone, nome, desc,
   medir: (C, st) => {
-    const m = C.mundos.find(x => x.numero === no);
-    const ids = m?.missoes || [];
+    const nums = C.atos?.[k]?.mundos || [];
+    const ids = C.mundos.filter(m => nums.includes(m.numero)).flatMap(m => m.missoes);
     return { feitos: ids.filter(id => st.missoes[id]?.concluida).length, total: ids.length };
   },
 });
 const previsoes = st => Object.values(st.missoes).flatMap(r => Object.values(r.previsoes || {})).filter(p => p && typeof p === 'object');
 
 export const CONQUISTAS = [
-  doMundo('01', '#386C59', 'M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h3',
-    { pt: 'Caderno em dia', en: 'Notebook in order' },
-    { pt: 'Concluiu o Mundo 01: perguntas, variáveis e dados ausentes.', en: 'Completed World 01: questions, variables and missing data.' }),
-  doMundo('02', '#557D9B', 'M4 4h16v16H4zM4 10h16M10 4v16M14 14h2v2h-2z',
-    { pt: 'Amostragem', en: 'Sampling' },
-    { pt: 'Concluiu o Mundo 02: amostras, viés e representatividade.', en: 'Completed World 02: samples, bias and representativeness.' }),
-  doMundo('03', '#B77A40', 'M3 19h18M6 19v-5M10 19V8M14 19v-8M18 19v-3',
-    { pt: 'Forma dos dados', en: 'Shape of data' },
-    { pt: 'Concluiu o Mundo 03: centro, dispersão e boxplots.', en: 'Completed World 03: centre, spread and boxplots.' }),
-  doMundo('04', '#263B38', 'M4 20L20 4M6 15h.1M9 13h.1M12 10h.1M15 9h.1M17 6h.1',
-    { pt: 'Leitura crítica', en: 'Critical reading' },
-    { pt: 'Concluiu o Mundo 04: associação, correlação e confundimento.', en: 'Completed World 04: association, correlation and confounding.' }),
+  doAto(0, '#4d6586', 'M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5',
+    { pt: 'Ilhas do porto', en: 'Harbour islands' },
+    { pt: 'Concluiu o Ato I: quem cuida de quê, onde o código roda e onde os dados moram.', en: 'Completed Act I: who looks after what, where code runs and where data lives.' }),
+  doAto(1, '#a24a1c', 'M3 14c3-4 6-4 9 0s6 4 9 0M5 10V6M19 10V6M12 9V4',
+    { pt: 'Pontes firmes', en: 'Steady bridges' },
+    { pt: 'Concluiu o Ato II: zonas, escala, filas, partições e quórum.', en: 'Completed Act II: zones, scaling, queues, partitions and quorum.' }),
+  doAto(2, '#262a36', 'M10 21l1-12h2l1 12M8 9h8l-1-4H9zM12 5V3M16 7l4-2M16 9l4 1',
+    { pt: 'Farol aceso', en: 'Lighthouse lit' },
+    { pt: 'Concluiu o Ato III: disponibilidade, orçamento de erros, recuperação e incidentes.', en: 'Completed Act III: availability, error budgets, recovery and incidents.' }),
+  doAto(3, '#6b531a', 'M4 20h16M5 20V10M9 20V10M15 20V10M19 20V10M3 10l9-6 9 6z',
+    { pt: 'Voz no conselho', en: 'A voice on the council' },
+    { pt: 'Concluiu o Ato IV: custo, segurança e a defesa de uma arquitetura.', en: 'Completed Act IV: cost, security and defending an architecture.' }),
   {
     id: 'calibrado', cor: '#5E7FA0', icone: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
     nome: { pt: 'Olho calibrado', en: 'Calibrated eye' },
@@ -46,7 +47,7 @@ export const CONQUISTAS = [
   },
   {
     id: 'memoria', cor: '#4F8069', icone: 'M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4M12 8v4l3 2',
-    nome: { pt: 'Memória de campo', en: 'Field memory' },
+    nome: { pt: 'Memória de voo', en: 'Flight memory' },
     desc: { pt: 'Fez a revisão em 3 dias diferentes.', en: 'Did the review on 3 different days.' },
     medir: (C, st) => ({ feitos: Math.min((st.revisoes || []).length, 3), total: 3 }),
   },

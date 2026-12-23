@@ -101,9 +101,9 @@ function ilhaPapel(x, y, w, { caida = false, rotulo = '' } = {}) {
   const g = s('g', { class: `ilha${caida ? ' caida' : ''}`, transform: caida ? `translate(${x + 10} ${y + 46}) rotate(9)` : `translate(${x} ${y})` });
   const a = w / 2, p = w * 0.62;
   g.append(
-    s('path', { d: `M${-a} 0 L${-a * 0.25} ${p} L${-a * 0.05} 8 Z`, fill: tom(COR.ardosia, 1.35) }),
-    s('path', { d: `M${-a * 0.05} 8 L${-a * 0.25} ${p} L${a * 0.42} ${p * 0.55} L${a} 0 Z`, fill: COR.ardosia }),
-    s('path', { d: `M${a * 0.42} ${p * 0.55} L${-a * 0.25} ${p} L${a * 0.1} ${p * 0.82} Z`, fill: tom(COR.ardosia, 0.72) }),
+    s('path', { d: `M${-a} 0 L${-a * 0.25} ${p} L${-a * 0.05} 8 Z`, fill: tom(COR.mostarda, 1.18) }),
+    s('path', { d: `M${-a * 0.05} 8 L${-a * 0.25} ${p} L${a * 0.42} ${p * 0.55} L${a} 0 Z`, fill: tom(COR.mostarda, 0.88) }),
+    s('path', { d: `M${a * 0.42} ${p * 0.55} L${-a * 0.25} ${p} L${a * 0.1} ${p * 0.82} Z`, fill: tom(COR.mostarda, 0.66) }),
     s('path', { d: `M${-a} 0 L${-a * 0.6} -10 L${a * 0.7} -12 L${a} 0 L${-a * 0.05} 8 Z`, fill: caida ? tom(COR.papel, 0.86) : COR.papel }),
     s('path', { d: `M${-a * 0.6} -10 L${-a * 0.05} 8`, stroke: tom(COR.papel, 0.8), 'stroke-width': 1.2 }));
   if (caida) g.append(s('path', { d: `M${-a * 0.7} -4 l12 6 l-6 7 l14 4`, stroke: COR.grafite, 'stroke-width': 1.6, fill: 'none', 'stroke-dasharray': '3 3' }));
@@ -202,7 +202,7 @@ function arquipelago(def, ctx) {
   const quedas = h('div', { class: 'arq-quedas', role: 'group', 'aria-label': L('Testar a queda de uma ilha', 'Test an island going down') }, quedaBtns);
 
   function desenhar(r) {
-    const W = 640, H = 250, svg = s('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true', class: 'arq-svg' });
+    const W = 640, H = 284, svg = s('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true', class: 'arq-svg' });
     const xs = zonas.map((_, i) => 110 + i * 210);
     // passarelas entre as ilhas
     svg.append(s('path', { d: `M${xs[0] + 60} 128 Q ${(xs[0] + xs[1]) / 2} 146 ${xs[1] - 60} 128 M${xs[1] + 60} 128 Q ${(xs[1] + xs[2]) / 2} 146 ${xs[2] - 60} 128`, stroke: COR.grafite, 'stroke-width': 1.4, fill: 'none', 'stroke-dasharray': '5 4', opacity: .55 }));
@@ -275,7 +275,9 @@ function escala(def, ctx) {
   const tabelaHoras = h('details', { class: 'esc-tabela' }, h('summary', {}, L('Ver hora a hora em tabela', 'See hour by hour as a table')), h('div'));
 
   function desenhar(r) {
-    const W = 640, H = 270, x0 = 50, x1 = W - 14, y0 = H - 40, y1 = 20;
+    // no celular o gráfico é desenhado mais estreito, para o texto não encolher demais
+    const estreito = matchMedia('(max-width: 560px)').matches;
+    const W = estreito ? 360 : 640, H = estreito ? 300 : 270, x0 = 46, x1 = W - 14, y0 = H - 40, y1 = estreito ? 44 : 20;
     const maxY = Math.max(...carga, ...r.capacidade) * 1.12 || 1;
     const X = i => x0 + (x1 - x0) * i / 24, Y = v => y0 - (y0 - y1) * v / maxY;
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
@@ -297,10 +299,10 @@ function escala(def, ctx) {
       svg.append(s('path', { d: dc, stroke: COR.grafite, 'stroke-width': 2.5, fill: 'none' }));
     }
     // legenda com forma além da cor
-    const lg = s('g', { transform: `translate(${x0 + 8} ${y1 + 2})`, class: 'g-leg' });
+    const lg = s('g', { transform: `translate(${estreito ? 8 : x0 + 8} ${estreito ? 6 : y1 + 2})`, class: 'g-leg' });
     lg.append(s('rect', { width: 14, height: 10, fill: tom(COR.ardosia, 1.55), stroke: COR.ardosia }), s('text', { x: 20, y: 9 }, L('carga', 'load')));
     if (p.modo !== 'funcao') lg.append(s('line', { x1: 76, x2: 92, y1: 5, y2: 5, stroke: COR.grafite, 'stroke-width': 2.5 }), s('text', { x: 98, y: 9 }, L('capacidade', 'capacity')),
-      s('rect', { x: 186, width: 14, height: 10, fill: p.fila ? COR.mostarda : COR.laranja }), s('text', { x: 206, y: 9 }, p.fila ? L('vai para a fila', 'goes to the queue') : L('perdido', 'lost')));
+      s('rect', { x: estreito ? 0 : 186, y: estreito ? 18 : 0, width: 14, height: 10, fill: p.fila ? COR.mostarda : COR.laranja }), s('text', { x: estreito ? 20 : 206, y: estreito ? 27 : 9 }, p.fila ? L('vai para a fila', 'goes to the queue') : L('perdido', 'lost')));
     svg.append(lg);
     limpar(desenho).append(svg);
   }
@@ -535,10 +537,15 @@ function trace(def, ctx) {
   def.spans.forEach((sp, i) => { pais[sp.id] = def.spans.slice(0, i).reverse().find(o => o.ini <= sp.ini && o.ini + o.dur >= sp.ini + sp.dur)?.id; });
   const nivel = id => (pais[id] ? 1 + nivel(pais[id]) : 0);
   const lista = h('ol', { class: 'trace-lista' }, def.spans.map(sp => {
-    const b = h('button', { type: 'button', class: `trace-span${sp.erro ? ' erro' : ''}`, style: `--nivel:${nivel(sp.id)}`, 'aria-describedby': null, onclick: () => escolher(sp, b) },
+    // posições pelo CSSOM (a CSP da página não aceita atributo style)
+    const barra = h('span', { class: 'trace-barra' });
+    barra.style.left = `${sp.ini / total * 100}%`;
+    barra.style.width = `${Math.max(0.6, sp.dur / total * 100)}%`;
+    const b = h('button', { type: 'button', class: `trace-span${sp.erro ? ' erro' : ''}`, onclick: () => escolher(sp, b) },
       h('span', { class: 'trace-nome' }, sp.erro ? h('span', { class: 'trace-x', 'aria-hidden': 'true' }, '✕ ') : null, tx(sp.nome)),
-      h('span', { class: 'trace-trilho', 'aria-hidden': 'true' }, h('span', { class: 'trace-barra', style: `left:${sp.ini / total * 100}%;width:${Math.max(0.6, sp.dur / total * 100)}%` })),
+      h('span', { class: 'trace-trilho', 'aria-hidden': 'true' }, barra),
       h('span', { class: 'trace-dur' }, `${f(sp.dur, 0)} ms`, sp.erro ? h('span', { class: 'visualmente-oculto' }, L(', com erro', ', with error')) : null));
+    b.style.setProperty('--nivel', nivel(sp.id));
     return h('li', {}, b);
   }));
   function escolher(sp, b) {

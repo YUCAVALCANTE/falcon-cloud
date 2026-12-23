@@ -298,7 +298,7 @@
     "valor": 98.01,
     "tol": 0.02,
     "casas": 2,
-    "sufixo": "%",
+    "unidade": "%",
     "erros": [
      {
       "valor": 99,
@@ -424,7 +424,7 @@
    "valor": 99.99,
    "tol": 0.005,
    "casas": 2,
-   "sufixo": "%",
+   "unidade": "%",
    "erros": [
     {
      "valor": 98.01,

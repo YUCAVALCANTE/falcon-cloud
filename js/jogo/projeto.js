@@ -1,4 +1,4 @@
-// Finch.stat: projeto final "O estado da Reserva Avelã" (GDD: rubrica de 100 pontos, aprovação com 80 e sem erro crítico;
+// Falcon.cloud: projeto final "O posto de saúde flutuante" (GDD: rubrica de 100 pontos, aprovação com 80 e sem erro crítico;
 // pode revisar e reenviar). Abre depois das missões. Aprovado, entra no progresso como missoes["projeto-final"]
 // = { concluida: true, nota }, e é assim que o banco confere o certificado (mínimo = missões + 1).
 import { tx, L, t } from './i18n.js';
@@ -63,7 +63,7 @@ export function telaProjeto(C, P, raiz) {
     } else {
       const inp = h('input', { id: `pn-${q.id}`, type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'campo-num', value: resp[q.id] ?? '' });
       inp.addEventListener('input', () => { resp[q.id] = inp.value; limpar(ret); });
-      corpo = h('p', { class: 'campo' }, h('label', { for: inp.id }, t('suaResposta')), inp);
+      corpo = h('p', { class: 'campo' }, h('label', { for: inp.id }, t('suaResposta')), inp, q.resposta.unidade ? h('span', { class: 'unidade' }, tx(q.resposta.unidade)) : null);
     }
     return h('div', { class: 'proj-pergunta', 'data-q': q.id },
       h('p', { class: 'proj-pontos' }, L(`Pergunta ${n} · vale ${q.pontos} pontos`, `Question ${n} · worth ${q.pontos} points`)),
@@ -81,12 +81,12 @@ export function telaProjeto(C, P, raiz) {
     const linhas = P.criterios.map(c => h('tr', {}, h('th', { scope: 'row' }, tx(c.nome)), h('td', { class: 'num' }, `${av.porCrit[c.id]} / ${c.pontos}`)));
     const titulo = av.aprovado ? L(`Aprovado: ${av.nota} de 100`, `Passed: ${av.nota} out of 100`) : L(`Ainda não: ${av.nota} de 100`, `Not yet: ${av.nota} out of 100`);
     const motivo = av.aprovado
-      ? L('O conselho aceitou a sua recomendação. O certificado já pode ser emitido.', 'The council accepted your recommendation. The certificate can now be issued.')
+      ? L('O Capitão Brás aprovou a arquitetura do posto de saúde. O certificado já pode ser emitido.', 'Captain Brás approved the health post\'s architecture. The certificate can now be issued.')
       : av.criticos.length
         ? L('Há um erro crítico: ele reprova mesmo com nota alta. Leia o retorno nas perguntas marcadas, revise e envie de novo.', 'There\'s a critical error: it fails the report even with a high score. Read the feedback on the marked questions, revise and resubmit.')
         : L(`Para aprovar são ${P.minimo} pontos. Leia o retorno nas perguntas marcadas, revise e envie de novo.`, `You need ${P.minimo} points to pass. Read the feedback on the marked questions, revise and resubmit.`);
     limpar(resultado).append(h('section', { class: `cartao proj-nota ${av.aprovado ? 'aprovado' : 'revisar'}`, 'aria-labelledby': 'proj-nota-t' },
-      av.aprovado ? fala('atlas', h('p', {}, motivo)) : null,
+      av.aprovado ? fala('bras', h('p', {}, motivo)) : null,
       h('h2', { id: 'proj-nota-t', tabindex: '-1' }, titulo),
       av.aprovado ? null : h('p', {}, motivo),
       h('table', { class: 'tab-dados proj-rubrica' }, h('caption', {}, L('Rubrica', 'Rubric')), h('tbody', {}, linhas)),
@@ -117,18 +117,18 @@ export function telaProjeto(C, P, raiz) {
     E.registrarAtividade();
     E.salvar();
     mostrarResultado(av, true);
-  } }, reg.tentativas ? L('Enviar de novo', 'Resubmit') : L('Entregar o relatório', 'Hand in the report'));
+  } }, reg.tentativas ? L('Enviar de novo', 'Resubmit') : L('Entregar a arquitetura', 'Hand in the architecture'));
 
   limpar(raiz).append(h('article', { class: 'pagina-projeto envelope' }, voltar,
-    h('p', { class: 'sobre' }, L('Projeto final · Mirante do conselho', 'Final project · Council lookout')),
+    h('p', { class: 'sobre' }, L('Projeto final · Ilhas do conselho', 'Final project · Council islands')),
     h('h1', { tabindex: '-1' }, tx(P.titulo)),
-    fala('atlas', rico(P.abertura)),
+    fala('bras', rico(P.abertura)),
     h('section', { class: 'cartao dossie', 'aria-labelledby': 'dossie-t' },
-      h('h2', { id: 'dossie-t' }, L('Dossiê do experimento', 'Experiment dossier')),
+      h('h2', { id: 'dossie-t' }, L('Dossiê do posto de saúde', 'Health post dossier')),
       h('ul', {}, P.dossie.map(d => rico(d, 'li')))),
     h('section', { class: 'cartao proj-regras', 'aria-labelledby': 'regras-t' },
       h('h2', { id: 'regras-t' }, L('Como o relatório é avaliado', 'How the report is marked')),
-      h('p', {}, L(`São ${P.perguntas.length} perguntas em 5 critérios, somando 100 pontos. Aprovação com ${P.minimo} pontos ou mais.`, `There are ${P.perguntas.length} questions across 5 criteria, adding up to 100 points. You pass with ${P.minimo} points or more.`)),
+      h('p', {}, L(`São ${P.perguntas.length} perguntas em ${P.criterios.length} critérios, somando 100 pontos. Aprovação com ${P.minimo} pontos ou mais.`, `There are ${P.perguntas.length} questions across ${P.criterios.length} criteria, adding up to 100 points. You pass with ${P.minimo} points or more.`)),
       rico(P.criticos),
       h('p', { class: 'small' }, L('Pode revisar e enviar de novo quantas vezes quiser; vale a melhor nota.', 'You can revise and resubmit as many times as you like; the best score counts.'))),
     ...secoes,

@@ -1,4 +1,4 @@
-// Finch.stat: revisão espaçada e meta semanal.
+// Falcon.cloud: revisão espaçada e meta semanal.
 // As perguntas saem das missões já concluídas: o "Confira" da lição, as perguntas de revisão de cada missão
 // (o mesmo conceito num contexto novo, como pede o GDD) e as etapas que não dependem da bancada.
 // Caixas de Leitner: acertar empurra a pergunta para mais longe (1, 3, 7, 16 e 35 dias); errar a traz de volta.
@@ -57,7 +57,7 @@ function montarSessao(C) {
 // ---------- cartão do mapa: revisão do dia + meta semanal ----------
 const textoMeta = (meta, feitos) => meta
   ? L(`Esta semana: ${Math.min(feitos, meta)} de ${meta} dias`, `This week: ${Math.min(feitos, meta)} of ${meta} days`) + (feitos >= meta ? L(' · meta batida!', ' · goal reached!') : '')
-  : L('Sem meta. Se quiser, escolha quantos dias por semana pretende ir a campo; ninguém cobra.', 'No goal. If you like, pick how many days a week you plan to go into the field; nobody keeps score.');
+  : L('Sem meta. Se quiser, escolha quantos dias por semana pretende voar pelo arquipélago; ninguém cobra.', 'No goal. If you like, pick how many days a week you plan to fly over the archipelago; nobody keeps score.');
 
 export function cartaoRevisao(C) {
   const disp = itensDisponiveis(C);
@@ -103,7 +103,7 @@ export function telaRevisao(C, raiz) {
   const palco = h('div', { class: 'rev-palco' });
   limpar(raiz).append(h('article', { class: 'revisao envelope' },
     h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
-    h('p', { class: 'sobre' }, !total ? 'Finch.stat' : treino ? L('Treino livre', 'Free practice') : L('Revisão espaçada', 'Spaced review')),
+    h('p', { class: 'sobre' }, !total ? 'Falcon.cloud' : treino ? L('Treino livre', 'Free practice') : L('Revisão espaçada', 'Spaced review')),
     h('h1', { tabindex: '-1' }, !total ? L('Revisão espaçada', 'Spaced review') : treino ? L('Treinar o que já foi visto', 'Practise what you have seen') : L('Revisão do dia', 'Daily review')),
     h('p', { class: 'lead' }, !total
       ? L('A revisão começa depois da primeira missão. As perguntas voltam em dias espaçados, na hora em que você estaria esquecendo.', 'Review starts after your first mission. Questions come back on spaced days, right when you would start to forget.')

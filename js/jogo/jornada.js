@@ -1,15 +1,15 @@
-// Finch.stat: a jornada como nos primeiros jogos da coleção: XP, nível com nome, sequência de dias,
+// Falcon.cloud: a jornada como nos primeiros jogos da coleção: XP, nível com nome, sequência de dias,
 // missões em ordem (a próxima libera quando a anterior termina ou quando o diagnóstico mostra que você já sabe).
 import { xp } from './logica.js';
 import { L } from './i18n.js';
 
 export const NIVEIS = [
-  { xp: 0, pt: 'Ovo', en: 'Egg' },
-  { xp: 30, pt: 'Filhote', en: 'Fledgling' },
-  { xp: 80, pt: 'Primeiro voo', en: 'First flight' },
-  { xp: 150, pt: 'Olhar de campo', en: 'Field eye' },
-  { xp: 240, pt: 'Voo de pesquisa', en: 'Research flight' },
-  { xp: 340, pt: 'Naturalista', en: 'Naturalist' },
+  { xp: 0, pt: 'Ovo no penhasco', en: 'Egg on the cliff' },
+  { xp: 60, pt: 'Filhote', en: 'Fledgling' },
+  { xp: 180, pt: 'Primeiro voo', en: 'First flight' },
+  { xp: 360, pt: 'Olhar de falcão', en: 'Falcon eye' },
+  { xp: 600, pt: 'Voo entre ilhas', en: 'Island hopper' },
+  { xp: 900, pt: 'Asa de Cirrus', en: 'Wing of Cirrus' },
 ];
 
 export const xpTotal = st => Object.values(st.missoes).reduce((n, r) => n + xp(r), 0);

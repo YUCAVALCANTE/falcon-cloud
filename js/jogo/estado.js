@@ -1,5 +1,5 @@
-// Finch.stat: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
-const CHAVE = 'finch-stat:v1';
+// Falcon.cloud: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
+const CHAVE = 'falcon-cloud:v1';
 const VERSAO = 1;
 
 const novo = () => ({

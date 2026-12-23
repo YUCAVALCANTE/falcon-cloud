@@ -58,7 +58,7 @@ PERGUNTAS = [
          op("Quatro instâncias na mesma zona, para ter folga", "Four instances in the same zone, for headroom", False, "Folga não protege contra a zona cair: as quatro caem juntas.", "Headroom doesn't protect against the zone failing: all four fall together.")]}},
     {"id": "disponibilidade", "criterio": "aplicacao", "pontos": 15,
      "pergunta": P("Em série: balanceador regional (99,99%), par de instâncias (99,99%) e banco com réplica (99,99%). Qual é a disponibilidade total, em %, com duas casas?", "In series: regional load balancer (99.99%), pair of instances (99.99%) and database with replica (99.99%). What's the total availability, in %, to two decimal places?"),
-     "resposta": {"tipo": "numero", "valor": DISP, "tol": 0.01, "casas": 2, "sufixo": "%",
+     "resposta": {"tipo": "numero", "valor": DISP, "tol": 0.01, "casas": 2, "unidade": "%",
                   "erros": [{"valor": 99.99, "tol": 0.001, "fb": P("Em série as disponibilidades se multiplicam: o total fica abaixo de cada peça.", "In series availabilities multiply: the total ends up below each part.")}]},
      "fb": P(f"0,9999 × 0,9999 × 0,9999 ≈ {num(DISP, 2)}%, acima do SLO de 99,9%.", f"0.9999 × 0.9999 × 0.9999 ≈ {DISP:.2f}%, above the 99.9% SLO.")},
     # ---------------- Transferência (30)
