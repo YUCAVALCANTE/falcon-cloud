@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como documentar e defender uma arquitetura de nuvem (registro de decisão): aula grátis · Falcon.cloud</title>
+<meta name="description" content="Justifique escolhas de arquitetura com evidências, escreva um registro de decisão (contexto, decisão, alternativas, consequências) e responda às perguntas difíceis de uma revisão.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/registro-de-decisao-de-arquitetura-adr/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como documentar e defender uma arquitetura de nuvem (registro de decisão): aula grátis">
+<meta property="og:description" content="Justifique escolhas de arquitetura com evidências, escreva um registro de decisão (contexto, decisão, alternativas, consequências) e responda às perguntas difíceis de uma revisão.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/registro-de-decisao-de-arquitetura-adr/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como documentar e defender uma arquitetura de nuvem (registro de decisão): aula grátis",
+  "description": "Justifique escolhas de arquitetura com evidências, escreva um registro de decisão (contexto, decisão, alternativas, consequências) e responda às perguntas difíceis de uma revisão.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/registro-de-decisao-de-arquitetura-adr/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Registro de decisão (ADR)",
+   "Evidência",
+   "Consequência"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como documentar e defender uma arquitetura de nuvem (registro de decisão)",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/registro-de-decisao-de-arquitetura-adr/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/defender-a-arquitetura">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 12 · <span lang="en">Architect</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 12 · Trade-offs, documentação e defesa</p>
+    <h1>Como documentar e defender uma arquitetura de nuvem (registro de decisão): aula grátis</h1>
+    <p class="lead">Justifique escolhas de arquitetura com evidências, escreva um registro de decisão (contexto, decisão, alternativas, consequências) e responda às perguntas difíceis de uma revisão.</p>
+    <p><a class="cta" href="../../#/licao/defender-a-arquitetura">Praticar esta aula jogando: “Defender a arquitetura”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma arquitetura não está pronta quando funciona: está pronta quando dá para <strong>explicar por que é assim</strong>. Justificativa boa liga cada escolha a um <strong>requisito</strong> e a uma <strong>evidência</strong>: um número, um teste, uma medição. “Achamos melhor” não é justificativa.</p>
+      <p>O jeito clássico de guardar isso é o <strong>registro de decisão de arquitetura</strong>: um texto curto com <strong>contexto</strong> (o problema e os requisitos), <strong>decisão</strong>, <strong>alternativas</strong> consideradas e <strong>consequências</strong> (o que se ganha, o que se perde e o que vigiar). Quem chegar daqui a um ano entende sem precisar perguntar.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Registro de decisão (ADR)</dt><dd><p>Documento curto que registra uma decisão de arquitetura, o porquê e as alternativas.</p><p class="ex"><span>No dia a dia:</span> A ata de uma reunião de condomínio.</p><p class="ex"><span>Em Cirrus:</span> O caderno de decisões do conselho de Cirrus.</p></dd></div>
+        <div class="termo"><dt>Evidência</dt><dd><p>Um fato verificável que sustenta a escolha: número, teste, medição.</p><p class="ex"><span>No dia a dia:</span> O laudo do mecânico, não “acho que é o motor”.</p><p class="ex"><span>Em Cirrus:</span> “Restauração ensaiada em 2 h 40.”</p></dd></div>
+        <div class="termo"><dt>Consequência</dt><dd><p>O que a decisão traz de bom, de ruim e de risco a vigiar.</p><p class="ex"><span>No dia a dia:</span> Casa maior: mais espaço, mais limpeza.</p><p class="ex"><span>Em Cirrus:</span> Duas zonas: mais resiliência, conta maior.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma equipe decide usar uma fila para os e-mails de confirmação.</p>
+      <ol>
+        <li>Contexto: picos de 10 vezes o normal derrubavam o envio; o requisito é não perder e-mails.</li>
+        <li>Decisão: fila com trabalhadores. Alternativa: 10 vezes mais servidores (custo 6 vezes maior).</li>
+        <li>Consequência: e-mails podem chegar até 20 minutos depois no pico; vigiar o tamanho da fila.</li>
+      </ol>
+      <p class="conclusao">Contexto, decisão, alternativas, consequências: quatro partes, cada uma com evidência.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Justificativa = requisito + evidência (número, teste, medição). Registro de decisão: contexto, decisão, alternativas, consequências. Na revisão, responda “e o banco? quanto custa? testou a restauração?” com números, sem jogar a responsabilidade para o provedor.</p>
+      <ul>
+        <li>Justificativa = requisito + evidência. Sem os dois, é opinião.</li>
+        <li>Registro de decisão: contexto, decisão, alternativas e consequências.</li>
+        <li>Defender é responder cada pergunta com requisito e evidência, sem jogar a responsabilidade para o provedor.</li>
+        <li>Requisito, custo e teste: a mesma defesa serve para qualquer proposta.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/defender-a-arquitetura">Jogar “Defender a arquitetura”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How to document and defend a cloud architecture (decision record): free lesson</summary>
+      <div>
+        <p>Justify architecture choices with evidence, write a decision record (context, decision, alternatives, consequences) and answer the hard questions of a review.</p>
+        <p>An architecture isn&#x27;t finished when it works: it&#x27;s finished when you can <strong>explain why it&#x27;s like that</strong>. A good justification links each choice to a <strong>requirement</strong> and to <strong>evidence</strong>: a number, a test, a measurement. “We thought it was better” isn&#x27;t a justification.</p>
+        <p>The classic way to keep this is the <strong>architecture decision record</strong>: a short text with <strong>context</strong> (the problem and requirements), the <strong>decision</strong>, the <strong>alternatives</strong> considered and the <strong>consequences</strong> (what&#x27;s gained, what&#x27;s lost and what to watch). Whoever arrives a year from now understands without having to ask.</p>
+        <p class="regra">Justification = requirement + evidence (number, test, measurement). Decision record: context, decision, alternatives, consequences. In the review, answer “what about the database? how much? was the restore tested?” with numbers, without passing responsibility to the provider.</p>
+        <p><a href="../../?lang=en#/licao/defender-a-arquitetura">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li aria-current="page"><span>Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</span></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,500 @@
+{
+ "id": "a-conta-do-mes",
+ "mundo": "10",
+ "quem": "bras",
+ "titulo": {
+  "pt": "A conta do mês",
+  "en": "The monthly bill"
+ },
+ "seo": {
+  "slug": "reduzir-custos-nuvem-finops",
+  "titulo": {
+   "pt": "Como reduzir custos na nuvem (FinOps): tamanho, horário, reserva e spot · aula grátis",
+   "en": "How to cut cloud costs (FinOps): size, schedule, reservations and spot · free lesson"
+  },
+  "descricao": {
+   "pt": "Corte a conta de nuvem sem perder capacidade: máquina do tamanho certo, ligada só quando precisa, reservada para o que roda sempre e interrompível para o que pode recomeçar.",
+   "en": "Cut the cloud bill without losing capacity: the right-sized machine, on only when needed, reserved for what always runs and interruptible for what can restart."
+  }
+ },
+ "abertura": {
+  "pt": "Chegou a conta do mês e o conselho de Cirrus engasgou: 291 créditos só para o relatório noturno de visitantes, que roda oito horas por dia, de segunda a sexta. Capitão Brás joga a fatura na mesa: “quem deixou isso ligado?”.",
+  "en": "The monthly bill arrived and Cirrus's council choked: 291 credits just for the nightly visitor report, which runs eight hours a day, Monday to Friday. Captain Brás drops the invoice on the table: “who left this on?”."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Na nuvem, você paga pelo que **deixa ligado**, use ou não. Os quatro botões mais fortes da conta: **tamanho certo** (sem máquina sobrando), **horário** (desligar fora do uso), **reserva** (compromisso de um ano com desconto, para o que roda sempre) e **spot** (capacidade ociosa do provedor, muito barata, mas que pode ser **interrompida** a qualquer momento).",
+    "en": "In the cloud, you pay for what you **leave on**, used or not. The four strongest levers on the bill: **right size** (no spare machine), **schedule** (switch off outside use), **reservation** (a one-year commitment with a discount, for what always runs) and **spot** (the provider's idle capacity, very cheap, but it can be **interrupted** at any moment)."
+   },
+   {
+    "pt": "Cada botão combina com um tipo de carga. Reserva para o que fica ligado 24 horas por dia; spot só para o que pode parar e recomeçar sem prejuízo (um relatório, um processamento em lote). E nunca economize tirando a capacidade de que a carga precisa.",
+    "en": "Each lever suits a kind of workload. Reservation for what's on 24 hours a day; spot only for what can stop and restart without harm (a report, a batch job). And never save money by removing capacity the workload needs."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Dimensionamento certo",
+     "en": "Right-sizing"
+    },
+    "def": {
+     "pt": "Escolher o tamanho e a quantidade de máquinas que a carga realmente usa.",
+     "en": "Choosing the size and number of machines the workload actually uses."
+    },
+    "dia": {
+     "pt": "Alugar uma van para levar uma caixa.",
+     "en": "Renting a van to carry one box."
+    },
+    "reserva": {
+     "pt": "Uma torre do tamanho do movimento.",
+     "en": "A tower the size of the traffic."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Instância reservada",
+     "en": "Reserved instance"
+    },
+    "def": {
+     "pt": "Compromisso de uso por um período longo em troca de desconto; paga-se mesmo desligada.",
+     "en": "A long-term usage commitment in exchange for a discount; you pay even when it's off."
+    },
+    "dia": {
+     "pt": "Plano anual da academia.",
+     "en": "An annual gym membership."
+    },
+    "reserva": {
+     "pt": "A torre alugada pelo ano inteiro.",
+     "en": "A tower rented for the whole year."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Instância spot",
+     "en": "Spot instance"
+    },
+    "def": {
+     "pt": "Capacidade ociosa vendida com grande desconto, que o provedor pode tomar de volta a qualquer momento.",
+     "en": "Idle capacity sold at a big discount, which the provider can take back at any moment."
+    },
+    "dia": {
+     "pt": "Passagem de última hora em lugar vago, que pode ser cancelada.",
+     "en": "A last-minute standby ticket that can be cancelled."
+    },
+    "reserva": {
+     "pt": "Torres emprestadas enquanto ninguém usa.",
+     "en": "Towers borrowed while nobody uses them."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma startup mantém um servidor de testes grande ligado o mês inteiro; a equipe usa das 9h às 18h, em dias úteis.",
+    "en": "A startup keeps a big test server on all month; the team uses it from 9 am to 6 pm on weekdays."
+   },
+   "passos": [
+    {
+     "pt": "Ligado só no horário de uso, ele fica cerca de 195 horas por mês em vez de 730: a conta cai para um quarto.",
+     "en": "On only during working hours, it runs about 195 hours a month instead of 730: the bill drops to a quarter."
+    },
+    {
+     "pt": "O servidor usa só um quarto da CPU: o tamanho menor serve e corta mais.",
+     "en": "The server uses only a quarter of its CPU: the smaller size works and cuts more."
+    },
+    {
+     "pt": "Os testes automáticos da noite podem rodar em spot: se forem interrompidos, recomeçam.",
+     "en": "Nightly automated tests can run on spot: if interrupted, they restart."
+    }
+   ],
+   "conclusao": {
+    "pt": "Primeiro corte o que sobra (tamanho e horário); depois escolha a forma de pagar.",
+    "en": "First cut what's spare (size and schedule); then choose how to pay."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Para que tipo de carga uma instância spot é boa escolha?",
+    "en": "What kind of workload is a spot instance a good choice for?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um processamento em lote que pode recomeçar se parar",
+      "en": "A batch job that can restart if it stops"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: interrupção só atrasa.",
+      "en": "Right: an interruption only delays it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O banco de dados das reservas",
+      "en": "The bookings database"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma interrupção derrubaria as reservas.",
+      "en": "An interruption would take bookings down."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "O relatório noturno precisa de **8 vCPUs** e roda **8 horas por dia, 5 dias por semana**. Hoje são duas máquinas grandes ligadas o mês inteiro.",
+     "en": "The nightly report needs **8 vCPUs** and runs **8 hours a day, 5 days a week**. Today it's two large machines on all month."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual corte você acha que pesa mais?",
+     "en": "Which cut do you think matters most?"
+    },
+    "opcoes": [
+     {
+      "pt": "Trocar o tamanho das máquinas",
+      "en": "Changing the machine size"
+     },
+     {
+      "pt": "Ligar só no horário do relatório",
+      "en": "Switching on only during the report"
+     },
+     {
+      "pt": "Os dois pesam, e juntos cortam quase tudo",
+      "en": "Both matter, and together they cut almost everything"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Duas máquinas de 8 vCPUs dão o dobro do necessário (metade da conta), e 40 horas por semana são menos de um quarto do mês. Juntos, cortam cerca de 88%.",
+     "en": "Two 8-vCPU machines give double what's needed (half the bill), and 40 hours a week is under a quarter of the month. Together they cut about 88%."
+    }
+   },
+   "bancada": {
+    "tipo": "custo",
+    "titulo": {
+     "pt": "Relatório noturno",
+     "en": "Nightly report"
+    },
+    "precisaVcpu": 8,
+    "trabalho": {
+     "horasDia": 8,
+     "diasSemana": 5
+    },
+    "interrompivel": true,
+    "opcoes": [
+     "tamanho",
+     "n",
+     "agenda"
+    ],
+    "inicial": {
+     "tamanho": "g",
+     "n": 2,
+     "pagamento": "demanda",
+     "agenda": false
+    },
+    "instrucao": {
+     "pt": "Ajuste tamanho, quantidade e horário. Meta: as 8 vCPUs garantidas, gastando no máximo 40 créditos por mês.",
+     "en": "Adjust size, number and schedule. Goal: the 8 vCPUs guaranteed, spending at most 40 credits a month."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "capacidade",
+       "op": "=",
+       "valor": 1
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 40
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quantas vCPUs as duas máquinas grandes somam? Quantas o relatório precisa?",
+     "en": "How many vCPUs do the two large machines add up to? How many does the report need?"
+    },
+    {
+     "pt": "Ligar só no horário do relatório: 8 horas × 5 dias.",
+     "en": "Switch on only during the report: 8 hours × 5 days."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 máquina grande (8 vCPUs) ligada só no horário: cerca de 35 créditos por mês.",
+     "en": "Worked example: 1 large machine (8 vCPUs) on only during the report: about 35 credits a month."
+    }
+   ],
+   "regra": {
+    "pt": "Primeiro tire o que sobra: tamanho certo e desligado quando não usa.",
+    "en": "First remove what's spare: the right size and off when unused."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "O relatório pode parar no meio e **recomeçar** do zero sem prejuízo: se atrasar uma hora, ninguém nota. Agora mexa na forma de pagar.",
+     "en": "The report can stop halfway and **restart** from scratch without harm: if it's an hour late, nobody notices. Now change how you pay."
+    }
+   ],
+   "bancada": {
+    "tipo": "custo",
+    "titulo": {
+     "pt": "Relatório noturno",
+     "en": "Nightly report"
+    },
+    "precisaVcpu": 8,
+    "trabalho": {
+     "horasDia": 8,
+     "diasSemana": 5
+    },
+    "interrompivel": true,
+    "opcoes": [
+     "tamanho",
+     "n",
+     "agenda",
+     "pagamento"
+    ],
+    "inicial": {
+     "tamanho": "g",
+     "n": 1,
+     "pagamento": "demanda",
+     "agenda": true
+    },
+    "instrucao": {
+     "pt": "Meta: as 8 vCPUs garantidas, sem risco para o serviço, gastando no máximo 15 créditos por mês.",
+     "en": "Goal: the 8 vCPUs guaranteed, with no risk to the service, spending at most 15 credits a month."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "capacidade",
+       "op": "=",
+       "valor": 1
+      },
+      {
+       "stat": "risco",
+       "op": "=",
+       "valor": 0
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 15
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "A reserva paga o mês inteiro, mesmo desligada. Vale para algo que roda 40 horas por semana?",
+     "en": "A reservation pays for the whole month, even when off. Is it worth it for something running 40 hours a week?"
+    },
+    {
+     "pt": "O relatório pode ser interrompido sem prejuízo: qual forma de pagar aproveita isso?",
+     "en": "The report can be interrupted without harm: which payment option takes advantage of that?"
+    },
+    {
+     "pt": "Exemplo resolvido: 1 máquina grande em spot, só no horário: cerca de 10 créditos por mês.",
+     "en": "Worked example: 1 large spot machine, only during the report: about 10 credits a month."
+    }
+   ],
+   "regra": {
+    "pt": "Carga que pode recomeçar vai para spot; reserva só para o que fica ligado sempre.",
+    "en": "Workloads that can restart go on spot; reservations only for what's always on."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Outro caso: o site de reservas precisa de **4 vCPUs, 24 horas por dia**, e **não pode** ser interrompido.",
+     "en": "Another case: the booking site needs **4 vCPUs, 24 hours a day**, and **can't** be interrupted."
+    }
+   ],
+   "bancada": {
+    "tipo": "custo",
+    "titulo": {
+     "pt": "Site de reservas",
+     "en": "Booking site"
+    },
+    "precisaVcpu": 4,
+    "trabalho": {
+     "horasDia": 24,
+     "diasSemana": 7
+    },
+    "interrompivel": false,
+    "opcoes": [
+     "tamanho",
+     "n",
+     "pagamento"
+    ],
+    "inicial": {
+     "tamanho": "m",
+     "n": 1,
+     "pagamento": "spot",
+     "agenda": false
+    },
+    "instrucao": {
+     "pt": "Meta: 4 vCPUs garantidas, sem risco de interrupção, gastando no máximo 50 créditos por mês.",
+     "en": "Goal: 4 vCPUs guaranteed, with no risk of interruption, spending at most 50 credits a month."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "capacidade",
+       "op": "=",
+       "valor": 1
+      },
+      {
+       "stat": "risco",
+       "op": "=",
+       "valor": 0
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 50
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Spot é barato, mas o site não pode parar.",
+     "en": "Spot is cheap, but the site can't stop."
+    },
+    {
+     "pt": "Algo ligado 24 horas por dia, o ano inteiro: qual desconto combina?",
+     "en": "Something on 24 hours a day, all year: which discount fits?"
+    },
+    {
+     "pt": "Exemplo resolvido: 1 máquina média reservada: cerca de 44 créditos por mês, contra 73 sob demanda.",
+     "en": "Worked example: 1 medium reserved machine: about 44 credits a month, against 73 on demand."
+    }
+   ],
+   "regra": {
+    "pt": "Ligado sempre e sem poder parar: reserva. Barato que pode parar não serve para o essencial.",
+    "en": "Always on and unable to stop: reservation. Cheap-but-interruptible doesn't suit the essential."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Uma pessoa vai à academia três vezes por semana o ano todo. Outra vai só em janeiro, por causa da promessa de ano novo.",
+    "en": "One person goes to the gym three times a week all year. Another only goes in January, because of a New Year's resolution."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual forma de pagar combina com cada uma, pensando como na nuvem?",
+    "en": "Which payment suits each one, thinking like the cloud?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A primeira, plano anual (reserva); a segunda, avulso por mês (sob demanda)",
+      "en": "The first, an annual plan (reservation); the second, pay monthly (on demand)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: compromisso longo só compensa para uso constante.",
+      "en": "Right: a long commitment only pays off with constant use."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As duas, plano anual, que é mais barato por mês",
+      "en": "Both, the annual plan, since it's cheaper per month"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A segunda pagaria onze meses sem usar.",
+      "en": "The second would pay for eleven months without using it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As duas, avulso, para não se comprometer",
+      "en": "Both, pay-as-you-go, to avoid commitment"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A primeira pagaria mais caro por um uso que ela sabe que vai ter.",
+      "en": "The first would pay more for usage she knows she'll have."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quem usa o ano inteiro?",
+    "en": "Who uses it all year?"
+   },
+   {
+    "pt": "Reserva paga mesmo sem uso.",
+    "en": "A reservation pays even without use."
+   },
+   {
+    "pt": "Exemplo resolvido: uso constante → anual; uso curto → avulso.",
+    "en": "Worked example: constant use → annual; short use → pay-as-you-go."
+   }
+  ],
+  "regra": {
+   "pt": "Compromisso longo só para uso constante: vale na nuvem e fora dela.",
+   "en": "Long commitments only for constant use: in the cloud and outside it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "Um banco de dados ligado 24 horas por dia, o ano todo, que não pode parar. Como pagar?",
+    "en": "A database on 24 hours a day, all year, that can't stop. How to pay?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Reservado",
+       "en": "Reserved"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: uso constante e sem interrupção.",
+       "en": "Right: constant use and no interruptions."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Spot",
+       "en": "Spot"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pode ser interrompido a qualquer momento.",
+       "en": "It can be interrupted at any moment."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Paga-se o que fica ligado. Primeiro tamanho certo e horário; depois a forma de pagar: reserva para o que roda sempre, spot para o que pode recomeçar, sob demanda para o resto. Nunca economize tirando capacidade necessária.",
+  "en": "You pay for what stays on. First right-size and schedule; then choose how to pay: reservations for what always runs, spot for what can restart, on demand for the rest. Never save by removing needed capacity."
+ }
+}

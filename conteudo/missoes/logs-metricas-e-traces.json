@@ -1,0 +1,527 @@
+{
+ "id": "logs-metricas-e-traces",
+ "mundo": "09",
+ "quem": "lina",
+ "titulo": {
+  "pt": "Logs, métricas e traces",
+  "en": "Logs, metrics and traces"
+ },
+ "seo": {
+  "slug": "logs-metricas-traces-alertas",
+  "titulo": {
+   "pt": "Logs, métricas e traces: observabilidade e alertas na nuvem (aula grátis)",
+   "en": "Logs, metrics and traces: cloud observability and alerts (free lesson)"
+  },
+  "descricao": {
+   "pt": "Saiba o que cada sinal responde, por que percentis importam mais que médias e como escrever alertas pelo que o usuário sente, sem fadiga de alertas.",
+   "en": "Learn what each signal answers, why percentiles matter more than averages and how to write alerts based on what users feel, without alert fatigue."
+  }
+ },
+ "abertura": {
+  "pt": "O telefone de plantão de Cirrus tocou 140 vezes na última semana. Em 138 delas, nada estava errado para os visitantes. Nas outras duas, ninguém atendeu: já tinham desligado o som. Lina quer entender o que observar e quando acordar alguém.",
+  "en": "Cirrus's on-call phone rang 140 times last week. In 138 of them, nothing was wrong for visitors. In the other two, nobody answered: they'd already muted it. Lina wants to understand what to watch and when to wake someone up."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Há três sinais básicos para entender um sistema. **Logs** são registros de eventos (“reserva 812 recusada: cartão inválido”). **Métricas** são números ao longo do tempo (pedidos por segundo, erros, latência). **Traces** seguem um pedido pelas várias peças e mostram onde o tempo foi gasto.",
+    "en": "There are three basic signals for understanding a system. **Logs** are records of events (“booking 812 refused: invalid card”). **Metrics** are numbers over time (requests per second, errors, latency). **Traces** follow a request through the various parts and show where the time went."
+   },
+   {
+    "pt": "Para latência, a média engana: use **percentis**. O p99 é o tempo que 99% dos pedidos não passam; ele mostra os visitantes que sofrem. E um **alerta** deve tocar pelo que o **usuário sente** (erros, lentidão), não por qualquer número interno alto. Alerta demais vira ruído, e ruído é ignorado.",
+    "en": "For latency, the average misleads: use **percentiles**. The p99 is the time that 99% of requests don't exceed; it shows the visitors who suffer. And an **alert** should fire on what the **user feels** (errors, slowness), not on any high internal number. Too many alerts become noise, and noise gets ignored."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Log",
+     "en": "Log"
+    },
+    "def": {
+     "pt": "Registro de um evento, com hora e detalhes.",
+     "en": "A record of an event, with time and details."
+    },
+    "dia": {
+     "pt": "O diário de bordo de um navio.",
+     "en": "A ship's logbook."
+    },
+    "reserva": {
+     "pt": "O caderno de ocorrências de cada torre.",
+     "en": "Each tower's incident notebook."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Métrica",
+     "en": "Metric"
+    },
+    "def": {
+     "pt": "Um número medido de tempos em tempos, que vira gráfico.",
+     "en": "A number measured at intervals, which becomes a chart."
+    },
+    "dia": {
+     "pt": "A temperatura medida a cada hora.",
+     "en": "The temperature taken every hour."
+    },
+    "reserva": {
+     "pt": "Pedidos por segundo em cada ilha.",
+     "en": "Requests per second on each island."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Trace",
+     "en": "Trace"
+    },
+    "def": {
+     "pt": "O caminho de um pedido pelas peças do sistema, com o tempo de cada trecho.",
+     "en": "A request's path through the system's parts, with the time of each leg."
+    },
+    "dia": {
+     "pt": "O rastreio de uma encomenda pelos centros de distribuição.",
+     "en": "Tracking a parcel through the sorting centres."
+    },
+    "reserva": {
+     "pt": "O voo de um pedido entre as ilhas.",
+     "en": "A request's flight between islands."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Percentil (p99)",
+     "en": "Percentile (p99)"
+    },
+    "def": {
+     "pt": "O valor que 99% das medidas não ultrapassam.",
+     "en": "The value that 99% of measurements don't exceed."
+    },
+    "dia": {
+     "pt": "O tempo de espera que só 1 em cada 100 clientes passa.",
+     "en": "The wait time only 1 in 100 customers exceeds."
+    },
+    "reserva": {
+     "pt": "Os visitantes mais azarados da fila.",
+     "en": "The unluckiest visitors in the queue."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um site tem tempo médio de resposta de 200 ms, e mesmo assim chegam reclamações de lentidão.",
+    "en": "A site has an average response time of 200 ms, and still complaints about slowness arrive."
+   },
+   "passos": [
+    {
+     "pt": "O p50 é 120 ms: metade dos pedidos é rápida.",
+     "en": "The p50 is 120 ms: half of requests are fast."
+    },
+    {
+     "pt": "O p99 é 4 segundos: 1 em cada 100 visitantes espera muito.",
+     "en": "The p99 is 4 seconds: 1 in every 100 visitors waits a long time."
+    },
+    {
+     "pt": "Um trace de um pedido lento mostra que o tempo foi todo numa consulta ao banco.",
+     "en": "A trace of a slow request shows all the time went on one database query."
+    }
+   ],
+   "conclusao": {
+    "pt": "Métrica avisa que algo está ruim; trace mostra onde; log conta o que aconteceu.",
+    "en": "A metric warns that something is wrong; a trace shows where; a log tells what happened."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual sinal mostra em qual peça um pedido lento gastou o tempo?",
+    "en": "Which signal shows which part a slow request spent its time in?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Trace",
+      "en": "Trace"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ele segue o pedido trecho por trecho.",
+      "en": "Right: it follows the request leg by leg."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Média de latência",
+      "en": "Average latency"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A média mistura todos os pedidos e não diz onde.",
+      "en": "The average mixes all requests and doesn't say where."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Separe o que chegou no painel de Cirrus: cada coisa é um log, uma métrica ou um trace?",
+     "en": "Sort what arrived on Cirrus's panel: is each one a log, a metric or a trace?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Sinais de Cirrus",
+     "en": "Cirrus signals"
+    },
+    "categorias": [
+     {
+      "id": "log",
+      "texto": {
+       "pt": "Log",
+       "en": "Log"
+      }
+     },
+     {
+      "id": "met",
+      "texto": {
+       "pt": "Métrica",
+       "en": "Metric"
+      }
+     },
+     {
+      "id": "trc",
+      "texto": {
+       "pt": "Trace",
+       "en": "Trace"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "“15:02:11 reserva 812 recusada: cartão inválido”",
+       "en": "“15:02:11 booking 812 refused: invalid card”"
+      },
+      "certa": "log",
+      "fb": {
+       "pt": "Um evento com hora e detalhe: log.",
+       "en": "An event with time and detail: a log."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pedidos por segundo na ilha B, a cada minuto",
+       "en": "Requests per second on island B, every minute"
+      },
+      "certa": "met",
+      "fb": {
+       "pt": "Um número medido ao longo do tempo: métrica.",
+       "en": "A number measured over time: a metric."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pedido 812: farol 4 ms → reservas 30 ms → banco 2.100 ms",
+       "en": "Request 812: lighthouse 4 ms → bookings 30 ms → database 2,100 ms"
+      },
+      "certa": "trc",
+      "fb": {
+       "pt": "O caminho de um pedido pelas peças, com o tempo de cada trecho: trace.",
+       "en": "One request's path through the parts, with each leg's time: a trace."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porcentagem de reservas com erro nos últimos 5 minutos",
+       "en": "Percentage of bookings with errors in the last 5 minutes"
+      },
+      "certa": "met",
+      "fb": {
+       "pt": "Taxa calculada continuamente: métrica.",
+       "en": "A continuously calculated rate: a metric."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“15:03:40 réplica da ilha C promovida a principal”",
+       "en": "“15:03:40 island C replica promoted to primary”"
+      },
+      "certa": "log",
+      "fb": {
+       "pt": "Um evento registrado: log.",
+       "en": "A recorded event: a log."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "É um acontecimento, um número no tempo, ou o caminho de um pedido?",
+     "en": "Is it an event, a number over time, or a request's path?"
+    },
+    {
+     "pt": "Setas entre peças com tempos são o sinal de um trace.",
+     "en": "Arrows between parts with times are the sign of a trace."
+    },
+    {
+     "pt": "Exemplo resolvido: mensagens com hora → log; números por minuto → métrica; caminho farol → reservas → banco → trace.",
+     "en": "Worked example: messages with a time → log; numbers per minute → metric; path lighthouse → bookings → database → trace."
+    }
+   ],
+   "regra": {
+    "pt": "Métrica avisa, trace localiza, log explica.",
+    "en": "Metrics warn, traces locate, logs explain."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "A latência das reservas: média de **180 ms**, p50 de **110 ms**, p99 de **3.900 ms**. O conselho diz que está tudo ótimo.",
+     "en": "Booking latency: average **180 ms**, p50 **110 ms**, p99 **3,900 ms**. The council says everything's great."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que esses números contam?",
+     "en": "What do these numbers tell us?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Está ótimo: a média é 180 ms, bem abaixo da meta de 1 segundo",
+       "en": "It's great: the average is 180 ms, well under the 1 second target"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A média dilui os casos ruins entre muitos bons.",
+       "en": "The average dilutes the bad cases among many good ones."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O p99 deve ser erro de medição: se a média está boa, quase ninguém espera tanto",
+       "en": "The p99 must be a measurement error: if the average is good, hardly anyone waits that long"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem investigar, não dá para descartar. Um trace de um pedido lento mostraria onde.",
+       "en": "Without investigating, you can't dismiss it. A trace of a slow request would show where."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A maioria é rápida, mas 1 em cada 100 visitantes espera quase 4 segundos: há um problema escondido pela média",
+       "en": "Most are fast, but 1 in every 100 visitors waits almost 4 seconds: there's a problem hidden by the average"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: em mil reservas por hora, dez pessoas sofrem toda hora.",
+       "en": "Right: with a thousand bookings an hour, ten people suffer every hour."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que o p99 significa?",
+     "en": "What does the p99 mean?"
+    },
+    {
+     "pt": "1% dos pedidos passa de 3,9 segundos.",
+     "en": "1% of requests take over 3.9 seconds."
+    },
+    {
+     "pt": "Exemplo resolvido: média boa, p99 ruim → um grupo de visitantes sofre; investigar com traces.",
+     "en": "Worked example: good average, bad p99 → a group of visitors suffers; investigate with traces."
+    }
+   ],
+   "regra": {
+    "pt": "Latência se lê em percentis: a média esconde quem sofre.",
+    "en": "Latency is read in percentiles: the average hides who suffers."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Hoje o telefone de plantão toca quando a **CPU passa de 70%** em qualquer máquina. Toca o dia inteiro.",
+     "en": "Today the on-call phone rings when **CPU goes over 70%** on any machine. It rings all day."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual alerta deve acordar alguém de madrugada?",
+     "en": "Which alert should wake someone up at night?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "CPU acima de 50% em qualquer instância, para avisar bem antes de o problema chegar",
+       "en": "CPU above 50% on any instance, to warn well before the problem arrives"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais alertas sobre um número interno: mais ruído.",
+       "en": "More alerts on an internal number: more noise."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Qualquer linha de log com a palavra “erro”, para nenhum problema passar despercebido",
+       "en": "Any log line with the word “error”, so no problem goes unnoticed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Logs de erro acontecem o tempo todo (cartão recusado é normal). Viraria um telefone que nunca para.",
+       "en": "Error logs happen all the time (a declined card is normal). It would become a phone that never stops."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mais de 1% das reservas com erro, ou p99 acima de 2 segundos, por 5 minutos seguidos",
+       "en": "More than 1% of bookings failing, or p99 above 2 seconds, for 5 minutes in a row"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: toca pelo que o visitante sente, e só quando dura. CPU alta sem sintoma vai para um painel, não para o telefone.",
+       "en": "Right: it fires on what the visitor feels, and only when it lasts. High CPU without a symptom goes on a dashboard, not the phone."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O visitante sente CPU alta?",
+     "en": "Does the visitor feel high CPU?"
+    },
+    {
+     "pt": "Alerta bom: sintoma do usuário, com duração mínima.",
+     "en": "A good alert: a user symptom, with a minimum duration."
+    },
+    {
+     "pt": "Exemplo resolvido: alertar por taxa de erro e p99 sustentados; CPU fica no painel.",
+     "en": "Worked example: alert on sustained error rate and p99; CPU stays on the dashboard."
+    }
+   ],
+   "regra": {
+    "pt": "Alerte pelo sintoma que o usuário sente e que dura; o resto vai para o painel.",
+    "en": "Alert on symptoms users feel that last; the rest goes on the dashboard."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Um alarme de carro dispara toda vez que passa um caminhão. Depois de uma semana, os vizinhos nem olham mais pela janela.",
+    "en": "A car alarm goes off every time a lorry passes. After a week, the neighbours don't even look out of the window."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Que problema de observabilidade é esse?",
+    "en": "What observability problem is this?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Falta de alertas: o painel precisa de mais avisos para ninguém perder nada",
+      "en": "Too few alerts: the dashboard needs more warnings so nobody misses anything"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema é o contrário: alerta demais, sem sentido.",
+      "en": "The problem is the opposite: too many meaningless alerts."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Alarme sem log: o aviso toca, mas não diz onde procurar a causa",
+      "en": "Alarm without a log: the warning rings but doesn't say where to look"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mesmo com registro, quem precisa reagir já parou de reagir.",
+      "en": "Even with a record, whoever needs to react has stopped reacting."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fadiga de alertas: alarme que toca sem problema real ensina a ignorar",
+      "en": "Alert fatigue: an alarm that rings without a real problem teaches people to ignore it"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: no dia do roubo de verdade, ninguém vai olhar.",
+      "en": "Right: on the day of a real theft, nobody will look."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Por que os vizinhos pararam de olhar?",
+    "en": "Why did the neighbours stop looking?"
+   },
+   {
+    "pt": "O alarme toca por algo que não é roubo.",
+    "en": "The alarm rings for something that isn't theft."
+   },
+   {
+    "pt": "Exemplo resolvido: fadiga de alertas; ajustar o sensor para o que importa.",
+    "en": "Worked example: alert fatigue; tune the sensor to what matters."
+   }
+  ],
+  "regra": {
+   "pt": "Alerta que toca à toa ensina a ignorar todos os alertas.",
+   "en": "An alert that fires for nothing teaches people to ignore every alert."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "lina",
+   "pergunta": {
+    "pt": "Média de latência ótima e p99 de 4 segundos. Está tudo bem?",
+    "en": "Great average latency and a 4-second p99. Is everything fine?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: 1% dos visitantes espera muito",
+       "en": "No: 1% of visitors wait a long time"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: a média é o que importa",
+       "en": "Yes: the average is what matters"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A média esconde quem sofre.",
+       "en": "The average hides who suffers."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Logs contam eventos, métricas mostram números no tempo, traces seguem um pedido pelas peças. Latência em percentis (p99), não em média. Alerte pelo sintoma do usuário que dura; o resto vai para o painel. Alerta à toa gera fadiga.",
+  "en": "Logs record events, metrics show numbers over time, traces follow a request through the parts. Latency in percentiles (p99), not averages. Alert on lasting user symptoms; the rest goes on the dashboard. Pointless alerts cause fatigue."
+ }
+}

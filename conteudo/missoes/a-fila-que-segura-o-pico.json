@@ -1,0 +1,524 @@
+{
+ "id": "a-fila-que-segura-o-pico",
+ "mundo": "05",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "A fila que segura o pico",
+  "en": "The queue that holds the peak"
+ },
+ "seo": {
+  "slug": "fila-de-mensagens-processamento-assincrono",
+  "titulo": {
+   "pt": "Fila de mensagens e processamento assíncrono na nuvem: aula grátis",
+   "en": "Message queues and asynchronous processing in the cloud: free lesson"
+  },
+  "descricao": {
+   "pt": "Use uma fila para absorver picos sem perder pedidos: o que pode esperar, o tamanho da fila, o tempo de espera e o custo comparado a escalar para o pico.",
+   "en": "Use a queue to absorb peaks without losing requests: what can wait, queue size, waiting time and cost compared with scaling for the peak."
+  }
+ },
+ "abertura": {
+  "pt": "Cada ingresso vendido na Feira gera um comprovante em PDF, e gerar PDF é trabalhoso. No pico, o gerador engasga e os comprovantes se perdem. Falcon tem uma ideia antiga e muito boa: deixar o trabalho esperar a vez.",
+  "en": "Every ticket sold at the Fair generates a PDF receipt, and generating PDFs is hard work. At the peak, the generator chokes and receipts get lost. Falcon has an old and very good idea: let the work wait its turn."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Nem todo trabalho precisa acontecer no mesmo segundo em que é pedido. Numa **fila de mensagens**, quem pede deixa um recado (“gere o comprovante do ingresso 123”) e segue a vida; **trabalhadores** pegam os recados no ritmo que conseguem. Isso é **processamento assíncrono**.",
+    "en": "Not all work has to happen in the same second it's requested. In a **message queue**, the requester leaves a note (“generate the receipt for ticket 123”) and moves on; **workers** pick up notes at the pace they can manage. That's **asynchronous processing**."
+   },
+   {
+    "pt": "A fila **absorve o pico**: em vez de perder pedidos, eles esperam. O preço é a **espera**, e a fila tem tamanho limitado. Por isso só vai para a fila o que **pode esperar**: comprovante, e-mail, relatório. Pagar, entrar na conta e ver o estoque precisam de resposta na hora.",
+    "en": "The queue **absorbs the peak**: instead of losing requests, they wait. The price is the **wait**, and the queue has a limited size. That's why only what **can wait** goes in the queue: receipts, emails, reports. Paying, logging in and checking stock need an answer right away."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Fila de mensagens",
+     "en": "Message queue"
+    },
+    "def": {
+     "pt": "Um serviço que guarda pedidos de trabalho em ordem até um trabalhador pegar.",
+     "en": "A service that holds work requests in order until a worker picks them up."
+    },
+    "dia": {
+     "pt": "A comanda no balcão da cozinha de um restaurante.",
+     "en": "The order slip on a restaurant's kitchen counter."
+    },
+    "reserva": {
+     "pt": "O varal de recados entre as ilhas.",
+     "en": "The washing line of notes between islands."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Processamento assíncrono",
+     "en": "Asynchronous processing"
+    },
+    "def": {
+     "pt": "Pedir um trabalho sem esperar ele terminar para seguir.",
+     "en": "Asking for work without waiting for it to finish before moving on."
+    },
+    "dia": {
+     "pt": "Deixar a roupa na lavanderia e buscar à tarde.",
+     "en": "Dropping laundry off and collecting it in the afternoon."
+    },
+    "reserva": {
+     "pt": "Lina deixa o recado e volta a voar.",
+     "en": "Lina leaves the note and flies off again."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Trabalhador",
+     "en": "Worker"
+    },
+    "def": {
+     "pt": "O processo que pega mensagens da fila e faz o trabalho.",
+     "en": "The process that takes messages off the queue and does the work."
+    },
+    "dia": {
+     "pt": "O cozinheiro que pega a próxima comanda.",
+     "en": "The cook who takes the next order slip."
+    },
+    "reserva": {
+     "pt": "A torre que imprime os comprovantes.",
+     "en": "The tower that prints the receipts."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma escola manda boletins por e-mail para 3.000 famílias às 18h; o servidor de e-mail aguenta 10 por segundo.",
+    "en": "A school emails report cards to 3,000 families at 6 pm; the mail server handles 10 per second."
+   },
+   "passos": [
+    {
+     "pt": "Sem fila, mandar tudo de uma vez derruba o servidor e muitos e-mails se perdem.",
+     "en": "Without a queue, sending everything at once knocks the server over and many emails are lost."
+    },
+    {
+     "pt": "Com fila, os 3.000 entram na fila e saem 10 por segundo.",
+     "en": "With a queue, all 3,000 go in and come out 10 per second."
+    },
+    {
+     "pt": "Em 5 minutos, todos foram enviados. Ninguém perdeu nada; o último esperou 5 minutos.",
+     "en": "In 5 minutes, all have been sent. Nobody lost anything; the last one waited 5 minutes."
+    }
+   ],
+   "conclusao": {
+    "pt": "A fila troca perda por espera. Só serve para o que pode esperar.",
+    "en": "The queue trades loss for waiting. It's only for what can wait."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O que vai bem para uma fila?",
+    "en": "What fits a queue well?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Mandar o e-mail de confirmação do pedido",
+      "en": "Sending the order confirmation email"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: alguns minutos de espera não fazem mal.",
+      "en": "Right: a few minutes' wait does no harm."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Confirmar se o cartão do cliente tem saldo antes de vender",
+      "en": "Checking the customer's card has funds before selling"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A venda depende dessa resposta agora.",
+      "en": "The sale depends on that answer now."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Separe o que acontece numa compra de ingresso.",
+     "en": "Sort what happens in a ticket purchase."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Compra de um ingresso",
+     "en": "Buying a ticket"
+    },
+    "categorias": [
+     {
+      "id": "agora",
+      "texto": {
+       "pt": "Precisa responder na hora",
+       "en": "Must respond right away"
+      }
+     },
+     {
+      "id": "fila",
+      "texto": {
+       "pt": "Pode esperar numa fila",
+       "en": "Can wait in a queue"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Conferir se ainda há ingressos para o horário",
+       "en": "Check there are still tickets for the time slot"
+      },
+      "certa": "agora",
+      "fb": {
+       "pt": "O visitante não pode comprar algo que acabou: a resposta tem que ser imediata.",
+       "en": "The visitor can't buy something that's sold out: the answer has to be immediate."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cobrar o pagamento",
+       "en": "Charge the payment"
+      },
+      "certa": "agora",
+      "fb": {
+       "pt": "A compra só termina com o pagamento confirmado.",
+       "en": "The purchase only completes with the payment confirmed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Gerar o comprovante em PDF",
+       "en": "Generate the PDF receipt"
+      },
+      "certa": "fila",
+      "fb": {
+       "pt": "Pode chegar alguns minutos depois sem prejuízo.",
+       "en": "It can arrive a few minutes later without harm."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mandar o e-mail com o comprovante",
+       "en": "Email the receipt"
+      },
+      "certa": "fila",
+      "fb": {
+       "pt": "E-mail alguns minutos depois é normal.",
+       "en": "An email a few minutes later is normal."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Atualizar o relatório de vendas do conselho",
+       "en": "Update the council's sales report"
+      },
+      "certa": "fila",
+      "fb": {
+       "pt": "Relatório pode ser atualizado depois.",
+       "en": "A report can be updated later."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: se isso demorar 10 minutos, o visitante perde algo?",
+     "en": "Ask: if this takes 10 minutes, does the visitor lose anything?"
+    },
+    {
+     "pt": "O que decide se a compra aconteceu precisa ser na hora.",
+     "en": "Whatever decides whether the purchase happened has to be immediate."
+    },
+    {
+     "pt": "Exemplo resolvido: estoque e pagamento → na hora; PDF, e-mail e relatório → fila.",
+     "en": "Worked example: stock and payment → right away; PDF, email and report → queue."
+    }
+   ],
+   "regra": {
+    "pt": "Vai para a fila o que pode esperar; fica na hora o que decide o resultado.",
+    "en": "What can wait goes in the queue; what decides the outcome stays immediate."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Este é o gerador de comprovantes num dia de Feira. A fila guarda até **3 milhões** de pedidos. Cada trabalhador gera 100 por segundo e custa 0,4 crédito por hora.",
+     "en": "This is the receipt generator on a Fair day. The queue holds up to **3 million** requests. Each worker generates 100 per second and costs 0.4 credit an hour."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com fila, quantos trabalhadores fixos você acha que bastam para não perder nada?",
+     "en": "With a queue, how many fixed workers do you think are enough to lose nothing?"
+    },
+    "opcoes": [
+     {
+      "pt": "9, como no pico",
+      "en": "9, like the peak"
+     },
+     {
+      "pt": "Bem menos que 9: a fila guarda o excesso para depois",
+      "en": "Far fewer than 9: the queue holds the excess for later"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O pico dura pouco. Com a fila guardando o excesso, os trabalhadores continuam depois que o pico passa.",
+     "en": "The peak is short. With the queue holding the excess, the workers carry on after the peak passes."
+    }
+   },
+   "bancada": {
+    "tipo": "escala",
+    "titulo": {
+     "pt": "Gerador de comprovantes",
+     "en": "Receipt generator"
+    },
+    "curva": "feira",
+    "cap": 100,
+    "preco": 0.4,
+    "modos": [
+     "fixo"
+    ],
+    "inicial": {
+     "modo": "fixo",
+     "n": 3,
+     "fila": true
+    },
+    "filaOpcao": true,
+    "filaMax": 3000000,
+    "instrucao": {
+     "pt": "Ajuste os trabalhadores e use a fila. Meta: nada perdido, espera de no máximo 90 minutos e até 50 créditos.",
+     "en": "Adjust the workers and use the queue. Goal: nothing lost, a wait of at most 90 minutes and up to 50 credits."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "perdidas",
+       "op": "<=",
+       "valor": 0
+      },
+      {
+       "stat": "espera",
+       "op": "<=",
+       "valor": 90
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 50
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Com 3 trabalhadores, a fila enche e transborda. Some um de cada vez.",
+     "en": "With 3 workers, the queue fills and overflows. Add one at a time."
+    },
+    {
+     "pt": "Olhe a espera máxima: ela cai conforme os trabalhadores aumentam.",
+     "en": "Watch the maximum wait: it drops as workers increase."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 trabalhadores, fila ligada: nada perdido, espera de cerca de 72 minutos, 48 créditos.",
+     "en": "Worked example: 5 workers, queue on: nothing lost, a wait of about 72 minutes, 48 credits."
+    }
+   ],
+   "regra": {
+    "pt": "A fila troca perda por espera: menos máquinas no pico, mais tempo até o último trabalho sair.",
+    "en": "The queue trades loss for waiting: fewer machines at the peak, more time until the last job is done."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Lina quer pôr também o **pagamento** na fila, para economizar ainda mais.",
+     "en": "Lina wants to put the **payment** in the queue too, to save even more."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que acontece se o pagamento for para a fila?",
+     "en": "What happens if the payment goes in the queue?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada grave: o pagamento só demora um pouco mais e o visitante tenta de novo depois",
+       "en": "Nothing serious: payment just takes a bit longer and the visitor tries again later"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem a confirmação, a venda fica em aberto: ingresso reservado e talvez não pago.",
+       "en": "Without confirmation, the sale is left open: a ticket reserved and perhaps unpaid."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fica mais seguro, porque o banco fica esperando a resposta do pagamento antes de seguir",
+       "en": "It gets safer, because the database waits for the payment's answer before moving on"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não muda a segurança; muda quando a resposta chega.",
+       "en": "It doesn't change security; it changes when the answer arrives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O visitante sai sem saber se comprou, e o ingresso pode ser vendido duas vezes",
+       "en": "The visitor leaves without knowing whether they bought it, and the ticket could be sold twice"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o que decide o resultado não pode esperar.",
+       "en": "Right: whatever decides the outcome can't wait."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O visitante precisa saber o quê, antes de sair da tela?",
+     "en": "What does the visitor need to know before leaving the screen?"
+    },
+    {
+     "pt": "Pagamento decide se a compra aconteceu.",
+     "en": "Payment decides whether the purchase happened."
+    },
+    {
+     "pt": "Exemplo resolvido: pagamento na hora; comprovante e e-mail na fila.",
+     "en": "Worked example: payment right away; receipt and email in the queue."
+    }
+   ],
+   "regra": {
+    "pt": "Fila não é economia para tudo: o que decide o resultado responde na hora.",
+    "en": "A queue isn't a saving for everything: whatever decides the outcome answers right away."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "falcon",
+  "pergunta": [
+   {
+    "pt": "Um posto de saúde distribui senhas de manhã: quem chega pega uma senha e espera ser chamado, em vez de todos se amontoarem no balcão.",
+    "en": "A health clinic hands out numbered tickets in the morning: whoever arrives takes a number and waits to be called, instead of everyone crowding the desk."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que a senha faz, em termos desta missão?",
+    "en": "What does the ticket number do, in this mission's terms?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "É uma fila: troca empurra-empurra (perda) por espera organizada",
+      "en": "It's a queue: it trades pushing and shoving (loss) for an orderly wait"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: os atendentes trabalham no ritmo deles e ninguém é esquecido.",
+      "en": "Right: staff work at their own pace and nobody is forgotten."
+     }
+    },
+    {
+     "texto": {
+      "pt": "É um autoscaling: chama mais médicos",
+      "en": "It's autoscaling: it calls more doctors"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A senha não aumenta a capacidade; ela organiza a espera.",
+      "en": "The ticket doesn't increase capacity; it organises the wait."
+     }
+    },
+    {
+     "texto": {
+      "pt": "É um balanceador: manda cada pessoa para outro posto",
+      "en": "It's a load balancer: it sends each person to another clinic"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Todos continuam no mesmo posto, esperando a vez.",
+      "en": "Everyone stays at the same clinic, waiting their turn."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "A senha aumenta o número de médicos?",
+    "en": "Does the ticket increase the number of doctors?"
+   },
+   {
+    "pt": "Ela organiza quem é atendido e quando.",
+    "en": "It organises who is seen and when."
+   },
+   {
+    "pt": "Exemplo resolvido: senha = fila; atendentes = trabalhadores.",
+    "en": "Worked example: ticket = queue; staff = workers."
+   }
+  ],
+  "regra": {
+   "pt": "Fila é uma ideia antiga: organizar a espera em vez de perder gente.",
+   "en": "A queue is an old idea: organise the wait instead of losing people."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Qual é o preço de usar uma fila para absorver um pico?",
+    "en": "What's the price of using a queue to absorb a peak?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Espera: o trabalho termina depois",
+       "en": "Waiting: the work finishes later"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Perder pedidos",
+       "en": "Losing requests"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É justamente o que a fila evita, até o limite dela.",
+       "en": "That's exactly what the queue prevents, up to its limit."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Fila de mensagens: quem pede deixa o recado, trabalhadores processam no ritmo deles. Absorve picos trocando perda por espera, até o limite da fila. Só vai para a fila o que pode esperar (comprovante, e-mail, relatório); o que decide o resultado (pagamento, estoque) responde na hora.",
+  "en": "Message queue: the requester leaves a note, workers process at their own pace. It absorbs peaks by trading loss for waiting, up to the queue's limit. Only what can wait goes in (receipts, emails, reports); whatever decides the outcome (payment, stock) answers right away."
+ }
+}

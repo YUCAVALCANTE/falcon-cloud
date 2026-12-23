@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Diagnosticar um incidente com tracing distribuído: aula grátis · Falcon.cloud</title>
+<meta name="description" content="Leia traces de pedidos lentos e com erro, encontre o trecho culpado, separe causa de sintoma e entenda como novas tentativas podem piorar uma falha.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/diagnosticar-incidente-com-tracing-distribuido/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Diagnosticar um incidente com tracing distribuído: aula grátis">
+<meta property="og:description" content="Leia traces de pedidos lentos e com erro, encontre o trecho culpado, separe causa de sintoma e entenda como novas tentativas podem piorar uma falha.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/diagnosticar-incidente-com-tracing-distribuido/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Diagnosticar um incidente com tracing distribuído: aula grátis",
+  "description": "Leia traces de pedidos lentos e com erro, encontre o trecho culpado, separe causa de sintoma e entenda como novas tentativas podem piorar uma falha.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/diagnosticar-incidente-com-tracing-distribuido/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Span",
+   "Causa raiz",
+   "Nova tentativa (retry)"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Diagnosticar um incidente com tracing distribuído",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/diagnosticar-incidente-com-tracing-distribuido/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-incidente-da-terca">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Observe</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Logs, métricas, traces e alertas</p>
+    <h1>Diagnosticar um incidente com tracing distribuído: aula grátis</h1>
+    <p class="lead">Leia traces de pedidos lentos e com erro, encontre o trecho culpado, separe causa de sintoma e entenda como novas tentativas podem piorar uma falha.</p>
+    <p><a class="cta" href="../../#/licao/o-incidente-da-terca">Praticar esta aula jogando: “O incidente da terça”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Um trace é feito de <strong>spans</strong>: cada trecho do caminho (o farol recebeu, as reservas processaram, o banco consultou), com início e duração. Spans aparecem aninhados: o pai só termina quando os filhos terminam. Por isso o pai <strong>parece</strong> lento sempre que um filho é lento.</p>
+      <p>Para achar a <strong>causa</strong>, desça até o span mais fundo que concentra o tempo ou o erro, e leia os <strong>atributos</strong> dele (a consulta usada, o servidor chamado). E cuidado com <strong>novas tentativas</strong> (retries): repetir pedidos para um serviço que já está sofrendo pode multiplicar a carga e transformar lentidão em queda.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Span</dt><dd><p>Um trecho de um trace: uma operação com início, duração e atributos.</p><p class="ex"><span>No dia a dia:</span> Cada etapa do rastreio de uma encomenda.</p><p class="ex"><span>Em Cirrus:</span> Cada voo do pedido entre duas torres.</p></dd></div>
+        <div class="termo"><dt>Causa raiz</dt><dd><p>O que originou o problema, e não apenas onde ele apareceu.</p><p class="ex"><span>No dia a dia:</span> O cano furado, não a mancha no teto.</p><p class="ex"><span>Em Cirrus:</span> A consulta sem índice, não o farol lento.</p></dd></div>
+        <div class="termo"><dt>Nova tentativa (retry)</dt><dd><p>Repetir um pedido que falhou ou demorou.</p><p class="ex"><span>No dia a dia:</span> Ligar de novo quando a linha está ocupada.</p><p class="ex"><span>Em Cirrus:</span> Lina reenviando o recado.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um pedido de checkout levou 3 segundos. O trace mostra: site 3.000 ms → carrinho 2.950 ms → frete 2.900 ms → transportadora 2.880 ms.</p>
+      <ol>
+        <li>Site, carrinho e frete parecem lentos, mas só porque esperam o filho.</li>
+        <li>O span mais fundo, a chamada à transportadora, concentra quase todo o tempo.</li>
+        <li>Os atributos mostram o servidor da transportadora que respondeu devagar.</li>
+      </ol>
+      <p class="conclusao">Desça até o span mais fundo que concentra o tempo: ali está a pista da causa.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Trace = spans aninhados; o pai espera os filhos. A causa está no span mais fundo que concentra o tempo ou o erro; leia os atributos. Tentativas imediatas multiplicam a carga de quem sofre: espera crescente e disjuntor. Relatório pós-incidente sem culpados.</p>
+      <ul>
+        <li>A causa está no span mais fundo que concentra o tempo; os pais só esperam.</li>
+        <li>Erro também desce: a causa é o span mais fundo que falhou primeiro. Tentativas imediatas multiplicam a carga de quem já sofre.</li>
+        <li>Relatório pós-incidente sem culpados: linha do tempo, causa, impacto e ações.</li>
+        <li>Desça até o trecho mais fundo que concentra o tempo, em qualquer processo.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-incidente-da-terca">Jogar “O incidente da terça”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Diagnosing an incident with distributed tracing: free lesson</summary>
+      <div>
+        <p>Read traces of slow and failing requests, find the guilty leg, separate cause from symptom and understand how retries can make a failure worse.</p>
+        <p>A trace is made of <strong>spans</strong>: each leg of the path (the lighthouse received, bookings processed, the database queried), with a start and a duration. Spans appear nested: the parent only finishes when its children finish. That&#x27;s why the parent <strong>looks</strong> slow whenever a child is slow.</p>
+        <p>To find the <strong>cause</strong>, go down to the deepest span holding the time or the error, and read its <strong>attributes</strong> (the query used, the server called). And beware of <strong>retries</strong>: repeating requests to a service that&#x27;s already struggling can multiply the load and turn slowness into an outage.</p>
+        <p class="regra">Trace = nested spans; the parent waits for its children. The cause lies in the deepest span holding the time or the error; read its attributes. Immediate retries multiply the load on whoever is struggling: increasing waits and a circuit breaker. Blameless post-incident report.</p>
+        <p><a href="../../?lang=en#/licao/o-incidente-da-terca">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li aria-current="page"><span>Mundo 09 · Diagnosticar um incidente com tracing distribuído</span></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

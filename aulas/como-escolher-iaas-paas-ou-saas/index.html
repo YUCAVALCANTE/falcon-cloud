@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como escolher entre IaaS, PaaS e SaaS: aula grátis com casos · Falcon.cloud</title>
+<meta name="description" content="Pratique a escolha do modelo de serviço de nuvem para cada caso: controle, trabalho da equipe, tempo até publicar e limites. Aula grátis de computação em nuvem.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/como-escolher-iaas-paas-ou-saas/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como escolher entre IaaS, PaaS e SaaS: aula grátis com casos">
+<meta property="og:description" content="Pratique a escolha do modelo de serviço de nuvem para cada caso: controle, trabalho da equipe, tempo até publicar e limites. Aula grátis de computação em nuvem.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/como-escolher-iaas-paas-ou-saas/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como escolher entre IaaS, PaaS e SaaS: aula grátis com casos",
+  "description": "Pratique a escolha do modelo de serviço de nuvem para cada caso: controle, trabalho da equipe, tempo até publicar e limites. Aula grátis de computação em nuvem.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/como-escolher-iaas-paas-ou-saas/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Controle",
+   "Carga operacional",
+   "Aprisionamento"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como escolher entre IaaS, PaaS e SaaS",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/como-escolher-iaas-paas-ou-saas/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/escolher-o-modelo">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Cloud</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · IaaS, PaaS, SaaS e responsabilidade compartilhada</p>
+    <h1>Como escolher entre IaaS, PaaS e SaaS: aula grátis com casos</h1>
+    <p class="lead">Pratique a escolha do modelo de serviço de nuvem para cada caso: controle, trabalho da equipe, tempo até publicar e limites. Aula grátis de computação em nuvem.</p>
+    <p><a class="cta" href="../../#/licao/escolher-o-modelo">Praticar esta aula jogando: “Escolher o modelo de serviço”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Escolher o modelo é trocar <strong>controle</strong> por <strong>trabalho</strong>. IaaS dá liberdade total e exige uma equipe que cuide de sistema, atualizações e segurança. SaaS quase não dá trabalho, mas você aceita o programa como ele é.</p>
+      <p>Uma boa pergunta é: <strong>existe pronto?</strong> Se sim, SaaS. Se o código é seu mas o ambiente é comum, PaaS. Se você precisa de algo que a plataforma não oferece (um sistema específico, um programa antigo), IaaS.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Controle</dt><dd><p>O quanto você pode escolher e mudar: sistema, versões, configurações finas.</p><p class="ex"><span>No dia a dia:</span> Cozinhar em casa: você escolhe cada ingrediente.</p><p class="ex"><span>Em Cirrus:</span> Erguer a própria torre numa ilha vazia.</p></dd></div>
+        <div class="termo"><dt>Carga operacional</dt><dd><p>O trabalho contínuo de manter o serviço: atualizar, vigiar, corrigir, fazer cópias.</p><p class="ex"><span>No dia a dia:</span> Lavar a louça depois de cozinhar.</p><p class="ex"><span>Em Cirrus:</span> Quem acorda quando a torre apita às 3h.</p></dd></div>
+        <div class="termo"><dt>Aprisionamento</dt><dd><p>A dificuldade de trocar de provedor depois, porque você usou recursos que só ele tem.</p><p class="ex"><span>No dia a dia:</span> Um carregador que só serve numa marca de celular.</p><p class="ex"><span>Em Cirrus:</span> Uma ponte que só encaixa nas ilhas de um construtor.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um clube de leitura quer: um formulário de inscrição, um site com o próprio código e um programa antigo de sorteio que só roda num sistema específico.</p>
+      <ol>
+        <li>Formulário de inscrição existe pronto: <strong>SaaS</strong>.</li>
+        <li>O site tem código próprio, mas roda num ambiente comum: <strong>PaaS</strong>.</li>
+        <li>O programa antigo precisa de um sistema que a plataforma não oferece: <strong>IaaS</strong>.</li>
+      </ol>
+      <p class="conclusao">Comece pelo modelo mais pronto que resolve o problema e só desça quando precisar de controle.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Escolher o modelo é trocar controle por trabalho. Comece pelo mais pronto que resolve (SaaS → PaaS → IaaS) e só desça quando houver uma necessidade concreta. Recursos exclusivos de um provedor aceleram, mas prendem: anote o custo de saída.</p>
+      <ul>
+        <li>Existe pronto → SaaS. Código seu em ambiente comum → PaaS. Precisa escolher o sistema → IaaS.</li>
+        <li>Não pague hoje por um controle que só talvez vá usar: cada camada sua é uma tarefa contínua.</li>
+        <li>Recurso exclusivo acelera hoje e prende amanhã: anote o custo de saída.</li>
+        <li>Misturar modelos é normal: cada peça no modelo mais pronto que a resolve.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/escolher-o-modelo">Jogar “Escolher o modelo de serviço”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How to choose between IaaS, PaaS and SaaS: free lesson with cases</summary>
+      <div>
+        <p>Practise choosing the cloud service model for each case: control, team workload, time to launch and limits. Free cloud computing lesson.</p>
+        <p>Choosing the model means trading <strong>control</strong> for <strong>work</strong>. IaaS gives total freedom and needs a team to look after the system, updates and security. SaaS is almost no work, but you accept the program as it is.</p>
+        <p>A good question is: <strong>does it exist ready-made?</strong> If so, SaaS. If the code is yours but the environment is ordinary, PaaS. If you need something the platform doesn&#x27;t offer (a specific system, an old program), IaaS.</p>
+        <p class="regra">Choosing the model means trading control for work. Start with the most ready-made option that solves it (SaaS → PaaS → IaaS) and only go lower when there&#x27;s a concrete need. A provider&#x27;s exclusive features speed you up but tie you down: write down the exit cost.</p>
+        <p><a href="../../?lang=en#/licao/escolher-o-modelo">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li aria-current="page"><span>Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</span></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

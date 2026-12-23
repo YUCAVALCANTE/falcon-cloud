@@ -1,0 +1,491 @@
+{
+ "id": "a-rede-das-ilhas",
+ "mundo": "04",
+ "quem": "lina",
+ "titulo": {
+  "pt": "A rede das ilhas",
+  "en": "The islands' network"
+ },
+ "seo": {
+  "slug": "rede-virtual-sub-rede-publica-privada",
+  "titulo": {
+   "pt": "Rede virtual na nuvem: sub-rede pública e privada, firewall e regiões (aula grátis)",
+   "en": "Cloud virtual network: public and private subnets, firewalls and regions (free lesson)"
+  },
+  "descricao": {
+   "pt": "Monte uma topologia segura: o que fica na sub-rede pública, o que fica escondido na privada, regras de firewall por origem e quando escolher outra região.",
+   "en": "Build a secure topology: what goes in the public subnet, what stays hidden in the private one, firewall rules by source and when to pick another region."
+  }
+ },
+ "abertura": {
+  "pt": "Um visitante curioso conseguiu abrir a tela de login do banco de dados de Cirrus direto da internet. Não entrou, mas chegou perto demais. Lina quer saber como uma coisa dessas fica “na rua”.",
+  "en": "A curious visitor managed to open the login screen of Cirrus's database straight from the internet. They didn't get in, but they got far too close. Lina wants to know how something like that ends up “out on the street”."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Na nuvem, você desenha a sua própria **rede virtual** e a divide em **sub-redes**. Numa **sub-rede pública**, as máquinas podem receber pedidos da internet. Numa **sub-rede privada**, não: só outras máquinas da sua rede falam com elas.",
+    "en": "In the cloud, you draw your own **virtual network** and divide it into **subnets**. In a **public subnet**, machines can receive requests from the internet. In a **private subnet**, they can't: only other machines on your network talk to them."
+   },
+   {
+    "pt": "A regra de ouro: na pública fica só a **porta de entrada** (o balanceador). Aplicação e banco ficam na privada. E cada porta aberta tem um **firewall** dizendo de onde aceita conexão: “só das instâncias da aplicação” é muito melhor que “de qualquer lugar”.",
+    "en": "The golden rule: only the **front door** (the load balancer) goes in the public subnet. Application and database stay private. And every open port has a **firewall** saying where it accepts connections from: “only from the application instances” is far better than “from anywhere”."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Rede virtual",
+     "en": "Virtual network"
+    },
+    "def": {
+     "pt": "Uma rede privada sua, desenhada dentro da nuvem do provedor.",
+     "en": "A private network of your own, drawn inside the provider's cloud."
+    },
+    "dia": {
+     "pt": "O terreno murado de um condomínio.",
+     "en": "A gated estate's walled grounds."
+    },
+    "reserva": {
+     "pt": "As pontes internas entre as torres de Cirrus.",
+     "en": "The inner bridges between Cirrus's towers."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Sub-rede pública e privada",
+     "en": "Public and private subnet"
+    },
+    "def": {
+     "pt": "Pública: alcançável da internet. Privada: só da sua própria rede.",
+     "en": "Public: reachable from the internet. Private: only from your own network."
+    },
+    "dia": {
+     "pt": "A recepção do prédio e os andares com crachá.",
+     "en": "The building's lobby and the badge-only floors."
+    },
+    "reserva": {
+     "pt": "O cais de visitantes e as torres internas.",
+     "en": "The visitors' dock and the inner towers."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Firewall (grupo de segurança)",
+     "en": "Firewall (security group)"
+    },
+    "def": {
+     "pt": "Regras que dizem quais conexões entram e saem, por porta e por origem.",
+     "en": "Rules that say which connections come in and go out, by port and by source."
+    },
+    "dia": {
+     "pt": "O porteiro com a lista de quem pode subir.",
+     "en": "The doorman with the list of who may go up."
+    },
+    "reserva": {
+     "pt": "Os guardas de cada passarela.",
+     "en": "The guards on each skybridge."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um aplicativo de delivery tem balanceador, servidores da aplicação e banco.",
+    "en": "A delivery app has a load balancer, application servers and a database."
+   },
+   "passos": [
+    {
+     "pt": "Balanceador na sub-rede pública, aceitando a porta do site (443) de qualquer lugar.",
+     "en": "Load balancer in the public subnet, accepting the website port (443) from anywhere."
+    },
+    {
+     "pt": "Servidores na privada, aceitando conexões só do balanceador.",
+     "en": "Servers in the private subnet, accepting connections only from the load balancer."
+    },
+    {
+     "pt": "Banco na privada, aceitando a porta do banco só dos servidores.",
+     "en": "Database in the private subnet, accepting the database port only from the servers."
+    }
+   ],
+   "conclusao": {
+    "pt": "Cada camada só fala com a vizinha. Da internet, só se enxerga a porta de entrada.",
+    "en": "Each layer only talks to its neighbour. From the internet, only the front door is visible."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Onde deve ficar o banco de dados?",
+    "en": "Where should the database go?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Na sub-rede pública, com uma senha forte",
+      "en": "In the public subnet, with a strong password"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Senha forte ajuda, mas deixar a porta na rua convida tentativas sem fim.",
+      "en": "A strong password helps, but leaving the door on the street invites endless attempts."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na sub-rede privada, aceitando só a aplicação",
+      "en": "In the private subnet, accepting only the application"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ninguém da internet sequer vê a porta dele.",
+      "en": "Right: nobody on the internet even sees its port."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Vamos redesenhar a rede de Cirrus. Ponha cada peça na sub-rede certa.",
+     "en": "Let's redraw Cirrus's network. Put each piece in the right subnet."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Rede de Cirrus",
+     "en": "Cirrus network"
+    },
+    "categorias": [
+     {
+      "id": "pub",
+      "texto": {
+       "pt": "Sub-rede pública",
+       "en": "Public subnet"
+      }
+     },
+     {
+      "id": "priv",
+      "texto": {
+       "pt": "Sub-rede privada",
+       "en": "Private subnet"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Balanceador que recebe os visitantes",
+       "en": "Load balancer that receives visitors"
+      },
+      "certa": "pub",
+      "fb": {
+       "pt": "É a porta de entrada: precisa ser alcançável da internet.",
+       "en": "It's the front door: it must be reachable from the internet."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Instâncias do sistema de reservas",
+       "en": "Booking system instances"
+      },
+      "certa": "priv",
+      "fb": {
+       "pt": "Recebem pedidos do balanceador, não da internet.",
+       "en": "They receive requests from the load balancer, not the internet."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Banco de dados das reservas",
+       "en": "Bookings database"
+      },
+      "certa": "priv",
+      "fb": {
+       "pt": "Só a aplicação fala com o banco.",
+       "en": "Only the application talks to the database."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Painel de administração interno",
+       "en": "Internal admin panel"
+      },
+      "certa": "priv",
+      "fb": {
+       "pt": "Ferramenta interna: acesso só por dentro da rede (por uma VPN, por exemplo).",
+       "en": "An internal tool: access only from inside the network (through a VPN, for example)."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem precisa ser encontrado por um visitante da internet?",
+     "en": "Who needs to be found by a visitor from the internet?"
+    },
+    {
+     "pt": "Só a porta de entrada.",
+     "en": "Only the front door."
+    },
+    {
+     "pt": "Exemplo resolvido: balanceador → pública; instâncias, banco e painel interno → privada.",
+     "en": "Worked example: load balancer → public; instances, database and internal panel → private."
+    }
+   ],
+   "regra": {
+    "pt": "Na pública, só a porta de entrada; todo o resto na privada.",
+    "en": "Only the front door in public; everything else private."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "O banco já está na sub-rede privada. Falta a regra do firewall da porta do banco.",
+     "en": "The database is already in the private subnet. The firewall rule for the database port is still missing."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual regra escolher?",
+     "en": "Which rule should we choose?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Aceitar a porta do banco só do grupo das instâncias da aplicação",
+       "en": "Accept the database port only from the application instances' group"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a regra diz exatamente quem precisa falar com o banco, e mais ninguém.",
+       "en": "Right: the rule says exactly who needs to talk to the database, and nobody else."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aceitar a porta do banco de qualquer endereço (0.0.0.0/0)",
+       "en": "Accept the database port from any address (0.0.0.0/0)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se um dia alguém mudar a sub-rede, a porta fica aberta para o mundo. Regra larga demais.",
+       "en": "If someone changes the subnet one day, the port is open to the world. Rule too broad."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aceitar todas as portas da rede interna, para não dar problema",
+       "en": "Accept every port from the internal network, to avoid trouble"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Qualquer máquina invadida na rede chegaria ao banco. Abra só o necessário.",
+       "en": "Any compromised machine on the network would reach the database. Open only what's needed."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem, exatamente, precisa falar com o banco?",
+     "en": "Who, exactly, needs to talk to the database?"
+    },
+    {
+     "pt": "Camadas de proteção somam: sub-rede privada e firewall estreito.",
+     "en": "Layers of protection add up: private subnet and a narrow firewall."
+    },
+    {
+     "pt": "Exemplo resolvido: porta do banco aberta só para o grupo das instâncias da aplicação.",
+     "en": "Worked example: database port open only to the application instances' group."
+    }
+   ],
+   "regra": {
+    "pt": "Firewall por origem: abra cada porta só para quem precisa dela.",
+    "en": "Firewall by source: open each port only to whoever needs it."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Uma lei do arquipélago exige que os dados dos visitantes **fiquem dentro de Cirrus**. Lina sugere copiar o banco para a região de Nimbo, do outro lado do oceano, “para o caso de Cirrus inteira cair”.",
+     "en": "An archipelago law requires visitors' data to **stay inside Cirrus**. Lina suggests copying the database to the Nimbo region, across the ocean, “in case all of Cirrus goes down”."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que o Capitão Brás responde?",
+     "en": "What does Captain Brás answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ótimo plano: outra região, em outro país, é sempre mais segura contra desastres",
+       "en": "Great plan: another region, in another country, is always safer against disasters"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais resiliente, talvez, mas viola a lei. Requisito legal vem antes.",
+       "en": "More resilient, maybe, but it breaks the law. Legal requirements come first."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não fazer réplica nenhuma, para não arriscar levar os dados para fora de Cirrus",
+       "en": "Make no replica at all, to avoid any risk of taking the data out of Cirrus"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dá para ter resiliência dentro das regras: zonas diferentes na mesma região.",
+       "en": "You can have resilience within the rules: different zones in the same region."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Usar as várias zonas da região de Cirrus; se precisar de outra região, só uma que também esteja dentro de Cirrus",
+       "en": "Use the several zones of the Cirrus region; if another region is needed, only one that is also inside Cirrus"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a escolha de região depende de lei, latência e custo, não só de resiliência.",
+       "en": "Right: choosing a region depends on law, latency and cost, not just resilience."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde a lei diz que os dados podem morar?",
+     "en": "Where does the law say the data may live?"
+    },
+    {
+     "pt": "Uma região tem várias zonas independentes.",
+     "en": "A region has several independent zones."
+    },
+    {
+     "pt": "Exemplo resolvido: réplicas em zonas diferentes da região de Cirrus; nada em Nimbo.",
+     "en": "Worked example: replicas in different zones of the Cirrus region; nothing in Nimbo."
+    }
+   ],
+   "regra": {
+    "pt": "Região se escolhe por lei, latência e custo; zonas dão resiliência sem sair da região.",
+    "en": "Choose regions by law, latency and cost; zones give resilience without leaving the region."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Em casa: uma família abriu uma porta no roteador para ver a câmera de segurança pela internet. Semanas depois, descobriu que gente estranha também estava vendo.",
+    "en": "At home: a family opened a port on the router to watch the security camera over the internet. Weeks later, they found strangers were watching too."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a correção que segue a mesma ideia da rede de Cirrus?",
+    "en": "Which fix follows the same idea as Cirrus's network?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Manter a porta aberta para a internet e trocar a senha da câmera toda semana",
+      "en": "Keep the port open to the internet and change the camera's password every week"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Senha ajuda, mas a porta continua exposta a qualquer um tentando.",
+      "en": "The password helps, but the port stays exposed to anyone trying."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fechar a porta e acessar a câmera por dentro: pelo aplicativo oficial do fabricante ou por uma VPN da casa",
+      "en": "Close the port and reach the camera from the inside: through the manufacturer's official app or a home VPN"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a câmera sai “da rua” e só quem está dentro chega a ela.",
+      "en": "Right: the camera comes off “the street” and only those inside can reach it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar por uma câmera mais cara, de uma marca com fama de segura, e manter a porta",
+      "en": "Swap for a pricier camera from a brand known for security, and keep the port"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema é a porta exposta, não a câmera.",
+      "en": "The problem is the exposed port, not the camera."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "A câmera estava na “sub-rede pública” ou na “privada”?",
+    "en": "Was the camera in the “public subnet” or the “private” one?"
+   },
+   {
+    "pt": "Como chegar a algo privado sem deixá-lo exposto?",
+    "en": "How do you reach something private without exposing it?"
+   },
+   {
+    "pt": "Exemplo resolvido: fechar a porta do roteador e usar o aplicativo oficial ou uma VPN.",
+    "en": "Worked example: close the router port and use the official app or a VPN."
+   }
+  ],
+  "regra": {
+   "pt": "Não exponha o que só você usa: entre por dentro.",
+   "en": "Don't expose what only you use: come in from the inside."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "lina",
+   "pergunta": {
+    "pt": "O que fica na sub-rede pública?",
+    "en": "What goes in the public subnet?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Só a porta de entrada, como o balanceador",
+       "en": "Only the front door, such as the load balancer"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O banco, para a aplicação achar fácil",
+       "en": "The database, so the application finds it easily"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A aplicação acha o banco pela rede privada.",
+       "en": "The application finds the database over the private network."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Rede virtual dividida em sub-redes: na pública, só a porta de entrada; aplicação e banco na privada. Firewall por origem: cada porta aberta só para quem precisa. Região se escolhe por lei, latência e custo; zonas dão resiliência dentro da região.",
+  "en": "A virtual network split into subnets: only the front door in public; application and database in private. Firewall by source: each port open only to whoever needs it. Choose regions by law, latency and cost; zones give resilience inside the region."
+ }
+}

@@ -1,0 +1,488 @@
+{
+ "id": "rpo-e-rto",
+ "mundo": "08",
+ "quem": "bras",
+ "titulo": {
+  "pt": "Quanto perder, quanto esperar",
+  "en": "How much to lose, how long to wait"
+ },
+ "seo": {
+  "slug": "rpo-rto-recuperacao-de-desastres",
+  "titulo": {
+   "pt": "RPO e RTO na recuperação de desastres: aula grátis com simulação",
+   "en": "RPO and RTO in disaster recovery: free lesson with simulation"
+  },
+  "descricao": {
+   "pt": "Entenda RPO (quanto dado se perde) e RTO (quanto tempo até voltar) comparando backup periódico, restauração testada e réplica em outra zona, com custos.",
+   "en": "Understand RPO (how much data is lost) and RTO (how long until you're back) by comparing periodic backups, tested restores and a replica in another zone, with costs."
+  }
+ },
+ "abertura": {
+  "pt": "Às 20h, a ilha B, onde mora o banco de dados de reservas, desaba. O último backup foi feito à meia-noite. Capitão Brás faz duas perguntas que ninguém sabe responder: quantas reservas perdemos, e quando voltamos?",
+  "en": "At 8 pm, island B, home of the bookings database, collapses. The last backup was taken at midnight. Captain Brás asks two questions nobody can answer: how many bookings did we lose, and when are we back?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Toda estratégia de recuperação responde a duas perguntas. **RPO** (objetivo de ponto de recuperação): quanto dado, medido em tempo, você aceita perder. **RTO** (objetivo de tempo de recuperação): quanto tempo o serviço pode ficar fora até voltar.",
+    "en": "Every recovery strategy answers two questions. **RPO** (recovery point objective): how much data, measured in time, you accept losing. **RTO** (recovery time objective): how long the service can be down until it's back."
+   },
+   {
+    "pt": "Com backup diário, você pode perder até um dia (RPO de 24 h) e precisa copiar tudo de volta (RTO de horas). Backup mais frequente baixa o RPO. Uma **réplica** em outra zona baixa os dois para minutos, e custa bem mais. E uma restauração **nunca testada** costuma demorar o dobro, quando funciona.",
+    "en": "With a daily backup, you can lose up to a day (24 h RPO) and must copy everything back (RTO of hours). More frequent backups lower the RPO. A **replica** in another zone lowers both to minutes, and costs much more. And a restore that's **never been tested** usually takes twice as long, when it works at all."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "RPO",
+     "en": "RPO"
+    },
+    "def": {
+     "pt": "Objetivo de ponto de recuperação: a perda de dados máxima aceitável, medida em tempo.",
+     "en": "Recovery point objective: the maximum acceptable data loss, measured in time."
+    },
+    "dia": {
+     "pt": "Até quando voltar o texto que você estava escrevendo.",
+     "en": "How far back the text you were writing goes."
+    },
+    "reserva": {
+     "pt": "Quantas horas de reservas podem sumir.",
+     "en": "How many hours of bookings can vanish."
+    }
+   },
+   {
+    "termo": {
+     "pt": "RTO",
+     "en": "RTO"
+    },
+    "def": {
+     "pt": "Objetivo de tempo de recuperação: quanto tempo até o serviço voltar.",
+     "en": "Recovery time objective: how long until the service is back."
+    },
+    "dia": {
+     "pt": "Quanto tempo a loja fica fechada depois de um alagamento.",
+     "en": "How long the shop is closed after a flood."
+    },
+    "reserva": {
+     "pt": "Quanto tempo até a ilha voltar a atender.",
+     "en": "How long until the island serves again."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Restauração",
+     "en": "Restore"
+    },
+    "def": {
+     "pt": "Copiar os dados de um backup de volta para um banco funcionando.",
+     "en": "Copying data from a backup back into a working database."
+    },
+    "dia": {
+     "pt": "Reinstalar as fotos do celular a partir da nuvem.",
+     "en": "Reloading your phone's photos from the cloud."
+    },
+    "reserva": {
+     "pt": "Levar a cópia da ilha-cofre de volta.",
+     "en": "Bringing the vault island's copy back."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma clínica faz backup às 2h. O servidor queima às 17h. Restaurar leva 2 horas.",
+    "en": "A clinic backs up at 2 am. The server burns out at 5 pm. Restoring takes 2 hours."
+   },
+   "passos": [
+    {
+     "pt": "Perderam-se as marcações das 2h às 17h: RPO real de 15 horas.",
+     "en": "Appointments from 2 am to 5 pm are lost: an actual RPO of 15 hours."
+    },
+    {
+     "pt": "A clínica volta às 19h: RTO real de 2 horas.",
+     "en": "The clinic is back at 7 pm: an actual RTO of 2 hours."
+    },
+    {
+     "pt": "Se ela aceita perder no máximo 1 hora, precisa de backup de hora em hora ou de réplica.",
+     "en": "If it accepts losing at most 1 hour, it needs hourly backups or a replica."
+    }
+   ],
+   "conclusao": {
+    "pt": "RPO depende de quão recente é a última cópia; RTO, de quão rápido ela volta a atender.",
+    "en": "RPO depends on how recent the last copy is; RTO, on how fast it serves again."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Backup a cada 6 horas. Qual é o pior RPO possível?",
+    "en": "A backup every 6 hours. What's the worst possible RPO?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O tempo da restauração",
+      "en": "The restore time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o RTO.",
+      "en": "That's the RTO."
+     }
+    },
+    {
+     "texto": {
+      "pt": "6 horas",
+      "en": "6 hours"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: se a falha acontecer logo antes do próximo backup.",
+      "en": "Right: if the failure happens just before the next backup."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "A ilha B caiu 20 horas depois do último backup diário. O banco tem **200 GB**. A restauração nunca foi testada.",
+     "en": "Island B went down 20 hours after the last daily backup. The database is **200 GB**. The restore has never been tested."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com o plano atual, quantas horas de reservas se perdem?",
+     "en": "With the current plan, how many hours of bookings are lost?"
+    },
+    "opcoes": [
+     {
+      "pt": "Nenhuma: tem backup",
+      "en": "None: there's a backup"
+     },
+     {
+      "pt": "20 horas: tudo depois do último backup",
+      "en": "20 hours: everything after the last backup"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O backup só tem o que existia à meia-noite. Tudo o que entrou depois some com a ilha.",
+     "en": "The backup only has what existed at midnight. Everything since then disappears with the island."
+    }
+   },
+   "bancada": {
+    "tipo": "recuperacao",
+    "titulo": {
+     "pt": "Plano de recuperação das reservas",
+     "en": "Bookings recovery plan"
+    },
+    "incidente": "zona",
+    "hora": 20,
+    "tamanhoGB": 200,
+    "opcoes": [
+     "backup",
+     "testado"
+    ],
+    "inicial": {
+     "backup": 24,
+     "pitr": false,
+     "replica": "nenhuma",
+     "testado": false
+    },
+    "instrucao": {
+     "pt": "Ajuste o plano só com backups. Meta: perder no máximo 6 horas, voltar em até 3 horas, gastando até 30 créditos por mês.",
+     "en": "Adjust the plan with backups only. Goal: lose at most 6 hours, be back within 3 hours, spending up to 30 credits a month."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "rpo",
+       "op": "<=",
+       "valor": 360
+      },
+      {
+       "stat": "rto",
+       "op": "<=",
+       "valor": 180
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 30
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Backup mais frequente diminui quanto se perde.",
+     "en": "More frequent backups reduce how much is lost."
+    },
+    {
+     "pt": "A restauração não testada demora o dobro. Testar não custa crédito, custa disciplina.",
+     "en": "The untested restore takes twice as long. Testing costs no credits, it costs discipline."
+    },
+    {
+     "pt": "Exemplo resolvido: backup a cada 6 horas e restauração testada: perde até 6 h, volta em 2 h 30, 24 créditos.",
+     "en": "Worked example: backup every 6 hours and a tested restore: lose up to 6 h, back in 2 h 30, 24 credits."
+    }
+   ],
+   "regra": {
+    "pt": "Frequência do backup define o RPO; restauração testada encurta o RTO.",
+    "en": "Backup frequency sets the RPO; a tested restore shortens the RTO."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "O conselho decidiu: reservas são o coração de Cirrus. Perder **no máximo 5 minutos** e voltar em **até 10 minutos**, gastando até 300 créditos por mês.",
+     "en": "The council decided: bookings are the heart of Cirrus. Lose **at most 5 minutes** and be back **within 10 minutes**, spending up to 300 credits a month."
+    }
+   ],
+   "bancada": {
+    "tipo": "recuperacao",
+    "titulo": {
+     "pt": "Plano de recuperação das reservas",
+     "en": "Bookings recovery plan"
+    },
+    "incidente": "zona",
+    "hora": 20,
+    "tamanhoGB": 200,
+    "opcoes": [
+     "backup",
+     "testado",
+     "replica"
+    ],
+    "inicial": {
+     "backup": 6,
+     "pitr": false,
+     "replica": "nenhuma",
+     "testado": true
+    },
+    "instrucao": {
+     "pt": "Meta: RPO de até 5 minutos e RTO de até 10 minutos, com até 300 créditos.",
+     "en": "Goal: RPO up to 5 minutes and RTO up to 10 minutes, with up to 300 credits."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "rpo",
+       "op": "<=",
+       "valor": 5
+      },
+      {
+       "stat": "rto",
+       "op": "<=",
+       "valor": 10
+      },
+      {
+       "stat": "custo",
+       "op": "<=",
+       "valor": 300
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Nenhum backup chega a 10 minutos de RTO: copiar 200 GB leva mais de 2 horas.",
+     "en": "No backup gets to a 10-minute RTO: copying 200 GB takes over 2 hours."
+    },
+    {
+     "pt": "Uma réplica em outra zona já está pronta para assumir. Síncrona ou assíncrona: qual cabe no orçamento?",
+     "en": "A replica in another zone is ready to take over. Synchronous or asynchronous: which fits the budget?"
+    },
+    {
+     "pt": "Exemplo resolvido: réplica assíncrona em outra zona: perde cerca de 1 minuto, volta em 5, 284 créditos com o backup.",
+     "en": "Worked example: an asynchronous replica in another zone: lose about 1 minute, back in 5, 284 credits with the backup."
+    }
+   ],
+   "regra": {
+    "pt": "RPO e RTO de minutos pedem réplica pronta em outra zona; backup sozinho fica em horas.",
+    "en": "Minute-level RPO and RTO call for a ready replica in another zone; a backup alone stays at hours."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Com a réplica funcionando, Lina sugere desligar os backups: “a réplica já é uma cópia”.",
+     "en": "With the replica working, Lina suggests switching off backups: “the replica is already a copy”."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que manter os backups?",
+     "en": "Why keep the backups?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não precisa manter os backups: com a réplica atualizada em segundos, eles são desperdício",
+       "en": "No need to keep backups: with a replica updated in seconds, they're waste"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ficaria sem volta contra erro humano ou dado corrompido.",
+       "en": "You'd have no way back from human error or corrupted data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A réplica copia tudo, inclusive um erro: se alguém apagar uma tabela, ela apaga junto em segundos",
+       "en": "The replica copies everything, mistakes included: if someone deletes a table, it deletes it too within seconds"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: réplica protege contra perder a zona; backup protege contra perder o dado certo.",
+       "en": "Right: a replica protects against losing the zone; a backup protects against losing the right data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a réplica fica em outra zona e demora mais para responder às consultas",
+       "en": "Because the replica sits in another zone and takes longer to answer queries"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela é mais rápida para assumir. O problema é que copia o erro.",
+       "en": "It's faster to take over. The problem is it copies the mistake."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que a réplica faz quando alguém apaga uma tabela?",
+     "en": "What does the replica do when someone deletes a table?"
+    },
+    {
+     "pt": "Réplica = cópia ao vivo. Backup = foto do passado.",
+     "en": "Replica = live copy. Backup = snapshot of the past."
+    },
+    {
+     "pt": "Exemplo resolvido: réplica para queda de zona, backup para voltar no tempo.",
+     "en": "Worked example: replica for a zone outage, backup to go back in time."
+    }
+   ],
+   "regra": {
+    "pt": "Réplica não substitui backup: uma cobre a zona, a outra cobre o erro.",
+    "en": "A replica doesn't replace a backup: one covers the zone, the other covers the mistake."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Uma estudante escreve o TCC num editor que salva sozinho a cada 10 minutos. O notebook trava e ela leva 30 minutos para abrir o arquivo em outro computador.",
+    "en": "A student writes her thesis in an editor that autosaves every 10 minutes. The laptop freezes and it takes her 30 minutes to open the file on another computer."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quais são o RPO e o RTO dela?",
+    "en": "What are her RPO and RTO?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "RPO de 30 minutos; RTO de 10 minutos",
+      "en": "RPO of 30 minutes; RTO of 10 minutes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Trocou: o salvamento define a perda, a troca de computador define o tempo.",
+      "en": "Swapped: saving sets the loss, switching computers sets the time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os dois zero, porque salvou na nuvem",
+      "en": "Both zero, because it saved to the cloud"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Salvar a cada 10 minutos ainda pode perder até 10 minutos.",
+      "en": "Saving every 10 minutes can still lose up to 10 minutes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "RPO de até 10 minutos; RTO de 30 minutos",
+      "en": "RPO of up to 10 minutes; RTO of 30 minutes"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ela perde no máximo o que escreveu desde o último salvamento e volta em meia hora.",
+      "en": "Right: she loses at most what she wrote since the last save and is back in half an hour."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quanto do texto ela pode perder?",
+    "en": "How much of the text can she lose?"
+   },
+   {
+    "pt": "Quanto tempo até ela voltar a escrever?",
+    "en": "How long until she's writing again?"
+   },
+   {
+    "pt": "Exemplo resolvido: perda ≤ 10 min (RPO), volta em 30 min (RTO).",
+    "en": "Worked example: loss ≤ 10 min (RPO), back in 30 min (RTO)."
+   }
+  ],
+  "regra": {
+   "pt": "RPO é perda; RTO é espera. Vale para qualquer coisa que guarda trabalho.",
+   "en": "RPO is loss; RTO is waiting. It applies to anything that stores work."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "O que define o RPO de um plano só com backups?",
+    "en": "What sets the RPO of a backup-only plan?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "De quanto em quanto tempo o backup é feito",
+       "en": "How often the backup is taken"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O tamanho do banco",
+       "en": "The database size"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tamanho mexe no RTO (tempo de copiar de volta).",
+       "en": "Size affects the RTO (time to copy back)."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "RPO: quanto dado se perde (depende de quão recente é a cópia). RTO: quanto tempo até voltar (depende de quão rápido a cópia atende). Backup: horas. Réplica em outra zona: minutos, mais cara. Restauração não testada demora mais e pode falhar. Réplica copia o erro: mantenha backups.",
+  "en": "RPO: how much data is lost (depends on how recent the copy is). RTO: how long until you're back (depends on how fast the copy serves). Backup: hours. A replica in another zone: minutes, and pricier. An untested restore takes longer and may fail. A replica copies mistakes: keep backups."
+ }
+}

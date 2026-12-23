@@ -1,0 +1,516 @@
+{
+ "id": "durabilidade-nao-e-backup",
+ "mundo": "03",
+ "quem": "bras",
+ "titulo": {
+  "pt": "Durabilidade não é backup",
+  "en": "Durability is not a backup"
+ },
+ "seo": {
+  "slug": "durabilidade-disponibilidade-backup",
+  "titulo": {
+   "pt": "Durabilidade, disponibilidade e backup no armazenamento em nuvem: aula grátis",
+   "en": "Durability, availability and backup in cloud storage: free lesson"
+  },
+  "descricao": {
+   "pt": "Entenda a diferença entre durabilidade (não perder o dado), disponibilidade (conseguir ler agora) e backup (voltar no tempo), e por que versionamento protege contra apagar sem querer.",
+   "en": "Understand the difference between durability (not losing data), availability (being able to read it now) and backup (going back in time), and why versioning protects against accidental deletes."
+  }
+ },
+ "abertura": {
+  "pt": "Lina leu no folheto do provedor: “11 noves de durabilidade”. Concluiu que Cirrus não precisa mais de cópias de segurança. Na mesma tarde, alguém apagou a pasta de contratos sem querer.",
+  "en": "Lina read in the provider's leaflet: “11 nines of durability”. She concluded Cirrus no longer needs backups. That same afternoon, someone deleted the contracts folder by accident."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Durabilidade** é a chance de o provedor não perder o seu dado por falha dele (disco queimado, prédio em pane): ele guarda várias cópias em lugares diferentes. **Disponibilidade** é conseguir ler o dado agora.",
+    "en": "**Durability** is the chance the provider won't lose your data through its own failure (a burnt-out disk, a building outage): it keeps several copies in different places. **Availability** is being able to read the data right now."
+   },
+   {
+    "pt": "Nenhuma das duas protege contra **você mesmo**: se alguém apaga ou estraga um arquivo, o provedor apaga ou estraga todas as cópias, com perfeição. Para voltar no tempo, é preciso **versionamento** ou **backup**, de preferência num lugar separado.",
+    "en": "Neither protects you against **yourself**: if someone deletes or damages a file, the provider deletes or damages every copy, perfectly. To go back in time, you need **versioning** or a **backup**, ideally somewhere separate."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Durabilidade",
+     "en": "Durability"
+    },
+    "def": {
+     "pt": "A garantia de que o provedor não vai perder o dado por falha da infraestrutura dele.",
+     "en": "The guarantee that the provider won't lose the data through a failure of its own infrastructure."
+    },
+    "dia": {
+     "pt": "Um cofre de banco à prova de incêndio.",
+     "en": "A fireproof bank vault."
+    },
+    "reserva": {
+     "pt": "Cirrus guarda cada foto em três ilhas.",
+     "en": "Cirrus keeps each photo on three islands."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Disponibilidade",
+     "en": "Availability"
+    },
+    "def": {
+     "pt": "A parte do tempo em que o dado ou serviço responde quando você pede.",
+     "en": "The share of time the data or service responds when you ask."
+    },
+    "dia": {
+     "pt": "O horário em que o banco está aberto.",
+     "en": "The hours the bank is open."
+    },
+    "reserva": {
+     "pt": "A ilha estar no ar quando você chama.",
+     "en": "The island being up when you call."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Versionamento",
+     "en": "Versioning"
+    },
+    "def": {
+     "pt": "Guardar as versões anteriores de cada arquivo, inclusive depois de apagado, por um tempo.",
+     "en": "Keeping previous versions of each file, even after it's deleted, for a while."
+    },
+    "dia": {
+     "pt": "O histórico de versões de um documento online.",
+     "en": "An online document's version history."
+    },
+    "reserva": {
+     "pt": "A gaveta de rascunhos de Cirrus.",
+     "en": "Cirrus's drawer of drafts."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Backup",
+     "en": "Backup"
+    },
+    "def": {
+     "pt": "Uma cópia separada, feita em um momento, para recuperar o estado anterior.",
+     "en": "A separate copy, taken at a point in time, to recover an earlier state."
+    },
+    "dia": {
+     "pt": "Fotocopiar um contrato e guardar em outra casa.",
+     "en": "Photocopying a contract and keeping it in another house."
+    },
+    "reserva": {
+     "pt": "A cópia mensal guardada na ilha-cofre.",
+     "en": "The monthly copy kept on the vault island."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma loja guarda as notas fiscais num armazenamento com altíssima durabilidade. Um programa com defeito sobrescreve as notas de março com zeros.",
+    "en": "A shop keeps its invoices in storage with very high durability. A buggy program overwrites March's invoices with zeros."
+   },
+   "passos": [
+    {
+     "pt": "A durabilidade garante que os zeros não serão perdidos: foram guardados em três lugares.",
+     "en": "Durability guarantees the zeros won't be lost: they were stored in three places."
+    },
+    {
+     "pt": "Sem versionamento, as notas originais sumiram.",
+     "en": "Without versioning, the original invoices are gone."
+    },
+    {
+     "pt": "Com versionamento, basta voltar cada arquivo para a versão anterior.",
+     "en": "With versioning, you just roll each file back to its previous version."
+    }
+   ],
+   "conclusao": {
+    "pt": "Durabilidade protege contra o provedor falhar. Versão e backup protegem contra o erro do cliente.",
+    "en": "Durability protects against the provider failing. Versions and backups protect against customer mistakes."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Alguém apagou um arquivo sem querer. O que ajuda a recuperar?",
+    "en": "Someone deleted a file by accident. What helps recover it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Versionamento ou backup",
+      "en": "Versioning or a backup"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: só eles voltam no tempo.",
+      "en": "Right: only they go back in time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os 11 noves de durabilidade",
+      "en": "The 11 nines of durability"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Durabilidade guardou a exclusão com perfeição.",
+      "en": "Durability stored the deletion perfectly."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "A pasta de contratos foi apagada às 15h. O armazenamento tem durabilidade de 11 noves.",
+     "en": "The contracts folder was deleted at 3 pm. The storage has 11 nines of durability."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O provedor vai conseguir devolver os contratos?",
+     "en": "Will the provider be able to return the contracts?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, com 11 noves ele nunca perde nada",
+      "en": "Yes, with 11 nines it never loses anything"
+     },
+     {
+      "pt": "Só se houver versionamento ou backup",
+      "en": "Only if there's versioning or a backup"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A exclusão foi um pedido legítimo de uma conta de Cirrus. O provedor cumpriu em todas as cópias.",
+     "en": "The deletion was a legitimate request from a Cirrus account. The provider carried it out on every copy."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "O que protege contra o quê",
+     "en": "What protects against what"
+    },
+    "categorias": [
+     {
+      "id": "dur",
+      "texto": {
+       "pt": "Durabilidade do provedor",
+       "en": "Provider's durability"
+      }
+     },
+     {
+      "id": "ver",
+      "texto": {
+       "pt": "Versionamento ou backup",
+       "en": "Versioning or backup"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Um disco queima no centro de dados",
+       "en": "A disk burns out in the data centre"
+      },
+      "certa": "dur",
+      "fb": {
+       "pt": "Falha do provedor: as outras cópias dele cobrem.",
+       "en": "The provider's failure: its other copies cover it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Alguém apaga a pasta de contratos sem querer",
+       "en": "Someone deletes the contracts folder by accident"
+      },
+      "certa": "ver",
+      "fb": {
+       "pt": "Erro do cliente: o provedor apaga todas as cópias. Só versão ou backup devolvem.",
+       "en": "Customer mistake: the provider deletes every copy. Only a version or backup brings it back."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um programa com defeito grava dados errados por cima dos certos",
+       "en": "A buggy program writes wrong data over the right data"
+      },
+      "certa": "ver",
+      "fb": {
+       "pt": "O dado errado é guardado com a mesma perfeição. Volta-se à versão anterior.",
+       "en": "The wrong data is stored just as perfectly. You roll back to the previous version."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma ilha inteira do provedor fica sem energia",
+       "en": "One of the provider's islands loses power"
+      },
+      "certa": "dur",
+      "fb": {
+       "pt": "As cópias em outras ilhas seguram: é para isso que a durabilidade existe.",
+       "en": "The copies on other islands hold: that's what durability is for."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem causou o problema: o provedor ou o cliente?",
+     "en": "Who caused the problem: the provider or the customer?"
+    },
+    {
+     "pt": "Erro do cliente é copiado para todas as cópias do provedor.",
+     "en": "A customer mistake is copied to every one of the provider's copies."
+    },
+    {
+     "pt": "Exemplo resolvido: disco e energia → durabilidade; apagar e sobrescrever → versionamento ou backup.",
+     "en": "Worked example: disk and power → durability; deleting and overwriting → versioning or backup."
+    }
+   ],
+   "regra": {
+    "pt": "Durabilidade cobre falhas do provedor; versões e backups cobrem erros de quem usa.",
+    "en": "Durability covers provider failures; versions and backups cover users' mistakes."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Para não depender de sorte, Falcon propõe ligar o versionamento e fazer um backup semanal. Onde guardar o backup?",
+     "en": "To stop relying on luck, Falcon suggests turning on versioning and taking a weekly backup. Where should the backup go?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual lugar protege mais?",
+     "en": "Which location protects best?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Numa conta separada, com outra senha, de preferência em outra região",
+       "en": "In a separate account, with another password, ideally in another region"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o backup não pode cair junto com o original.",
+       "en": "Right: the backup mustn't go down with the original."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na mesma pasta dos originais, para achar fácil",
+       "en": "In the same folder as the originals, to find it easily"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem apagar a pasta (ou um invasor com a mesma senha) apaga o backup junto.",
+       "en": "Whoever deletes the folder (or an intruder with the same password) deletes the backup too."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No computador da Lina",
+       "en": "On Lina's computer"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um computador pessoal se perde, quebra e não tem controle de acesso da equipe.",
+       "en": "A personal computer gets lost, breaks and has no team access control."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que derruba os originais não pode derrubar o backup.",
+     "en": "Whatever takes down the originals mustn't take down the backup."
+    },
+    {
+     "pt": "Pense em: exclusão, senha roubada, região inteira fora do ar.",
+     "en": "Think about: deletion, a stolen password, a whole region down."
+    },
+    {
+     "pt": "Exemplo resolvido: conta separada (outra senha) e outra região (outro lugar).",
+     "en": "Worked example: a separate account (another password) and another region (another place)."
+    }
+   ],
+   "regra": {
+    "pt": "Backup bom fica separado: outra conta, outra senha, outro lugar.",
+    "en": "A good backup lives apart: another account, another password, another place."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Um mês de **30 dias** tem **43.200 minutos**. O provedor promete **99,9%** de disponibilidade para o armazenamento.",
+     "en": "A **30-day** month has **43,200 minutes**. The provider promises **99.9%** availability for the storage."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos minutos por mês o armazenamento pode ficar sem responder sem quebrar a promessa?",
+     "en": "How many minutes a month can the storage be unresponsive without breaking the promise?"
+    },
+    "valor": 43.2,
+    "tol": 0.1,
+    "casas": 1,
+    "erros": [
+     {
+      "valor": 432,
+      "tol": 0.5,
+      "fb": {
+       "pt": "432 seria para 99%. Em 99,9%, sobra 0,1%.",
+       "en": "432 would be for 99%. At 99.9%, 0.1% is left."
+      }
+     },
+     {
+      "valor": 4.32,
+      "tol": 0.05,
+      "fb": {
+       "pt": "4,32 seria para 99,99%. Aqui sobra 0,1%.",
+       "en": "4.32 would be for 99.99%. Here 0.1% is left."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Se 99,9% do tempo funciona, quanto do tempo pode falhar?",
+     "en": "If it works 99.9% of the time, how much of the time can it fail?"
+    },
+    {
+     "pt": "0,1% de 43.200 = 43.200 × 0,001.",
+     "en": "0.1% of 43,200 = 43,200 × 0.001."
+    },
+    {
+     "pt": "Exemplo resolvido: 43.200 × 0,001 = 43,2 minutos por mês.",
+     "en": "Worked example: 43,200 × 0.001 = 43.2 minutes a month."
+    }
+   ],
+   "regra": {
+    "pt": "Disponibilidade vira tempo: (100% − promessa) × minutos do mês.",
+    "en": "Availability turns into time: (100% − promise) × minutes in the month."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Uma fotógrafa guarda tudo num serviço de nuvem que sincroniza com o notebook. Um vírus criptografa as fotos no notebook, e a sincronização envia as versões estragadas para a nuvem.",
+    "en": "A photographer keeps everything in a cloud service that syncs with her laptop. A virus encrypts the photos on the laptop, and syncing sends the damaged versions to the cloud."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que teria salvado as fotos?",
+    "en": "What would have saved the photos?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um serviço com ainda mais durabilidade, de 12 noves em vez de 11",
+      "en": "A service with even more durability, 12 nines instead of 11"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A durabilidade guardou fielmente as fotos estragadas.",
+      "en": "Durability faithfully kept the damaged photos."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Versionamento com histórico, ou um backup separado que não sincroniza sozinho",
+      "en": "Versioning with history, or a separate backup that doesn't sync on its own"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: dá para voltar à versão de antes do vírus.",
+      "en": "Right: you can go back to the version from before the virus."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sincronizar mais vezes por dia, para a cópia nunca ficar atrasada",
+      "en": "Syncing more times a day, so the copy is never behind"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso só espalharia o estrago mais rápido.",
+      "en": "That would only spread the damage faster."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Sincronização copia o estado atual, bom ou ruim.",
+    "en": "Syncing copies the current state, good or bad."
+   },
+   {
+    "pt": "O que guarda o estado de antes?",
+    "en": "What keeps the earlier state?"
+   },
+   {
+    "pt": "Exemplo resolvido: histórico de versões ou backup desconectado.",
+    "en": "Worked example: version history or a disconnected backup."
+   }
+  ],
+  "regra": {
+   "pt": "Sincronizar não é fazer backup: o estrago também é sincronizado.",
+   "en": "Syncing isn't backing up: the damage gets synced too."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "Quantos minutos por mês de 30 dias cabem em 99,9% de disponibilidade?",
+    "en": "How many minutes in a 30-day month fit in 99.9% availability?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Cerca de 43 minutos fora do ar",
+       "en": "About 43 minutes down"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: 0,1% de 43.200.",
+       "en": "Right: 0.1% of 43,200."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cerca de 7 horas fora do ar",
+       "en": "About 7 hours down"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "7 horas é perto de 99%.",
+       "en": "7 hours is about 99%."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Durabilidade: o provedor não perde o dado por falha dele. Disponibilidade: o dado responde agora. Nenhuma protege contra apagar ou estragar sem querer: para isso, versionamento e backup separado (outra conta, outro lugar). Sincronizar não é backup.",
+  "en": "Durability: the provider won't lose the data through its own failure. Availability: the data responds now. Neither protects against deleting or damaging by accident: for that, versioning and a separate backup (another account, another place). Syncing isn't a backup."
+ }
+}

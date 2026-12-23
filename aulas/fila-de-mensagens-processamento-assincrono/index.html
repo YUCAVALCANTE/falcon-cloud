@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Fila de mensagens e processamento assíncrono na nuvem: aula grátis · Falcon.cloud</title>
+<meta name="description" content="Use uma fila para absorver picos sem perder pedidos: o que pode esperar, o tamanho da fila, o tempo de espera e o custo comparado a escalar para o pico.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/fila-de-mensagens-processamento-assincrono/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fila de mensagens e processamento assíncrono na nuvem: aula grátis">
+<meta property="og:description" content="Use uma fila para absorver picos sem perder pedidos: o que pode esperar, o tamanho da fila, o tempo de espera e o custo comparado a escalar para o pico.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/fila-de-mensagens-processamento-assincrono/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Fila de mensagens e processamento assíncrono na nuvem: aula grátis",
+  "description": "Use uma fila para absorver picos sem perder pedidos: o que pode esperar, o tamanho da fila, o tempo de espera e o custo comparado a escalar para o pico.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/fila-de-mensagens-processamento-assincrono/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Fila de mensagens",
+   "Processamento assíncrono",
+   "Trabalhador"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Fila de mensagens e processamento assíncrono na nuvem",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/fila-de-mensagens-processamento-assincrono/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-fila-que-segura-o-pico">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 05 · <span lang="en">Scale</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Balanceamento, autoscaling e filas</p>
+    <h1>Fila de mensagens e processamento assíncrono na nuvem: aula grátis</h1>
+    <p class="lead">Use uma fila para absorver picos sem perder pedidos: o que pode esperar, o tamanho da fila, o tempo de espera e o custo comparado a escalar para o pico.</p>
+    <p><a class="cta" href="../../#/licao/a-fila-que-segura-o-pico">Praticar esta aula jogando: “A fila que segura o pico”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Nem todo trabalho precisa acontecer no mesmo segundo em que é pedido. Numa <strong>fila de mensagens</strong>, quem pede deixa um recado (“gere o comprovante do ingresso 123”) e segue a vida; <strong>trabalhadores</strong> pegam os recados no ritmo que conseguem. Isso é <strong>processamento assíncrono</strong>.</p>
+      <p>A fila <strong>absorve o pico</strong>: em vez de perder pedidos, eles esperam. O preço é a <strong>espera</strong>, e a fila tem tamanho limitado. Por isso só vai para a fila o que <strong>pode esperar</strong>: comprovante, e-mail, relatório. Pagar, entrar na conta e ver o estoque precisam de resposta na hora.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Fila de mensagens</dt><dd><p>Um serviço que guarda pedidos de trabalho em ordem até um trabalhador pegar.</p><p class="ex"><span>No dia a dia:</span> A comanda no balcão da cozinha de um restaurante.</p><p class="ex"><span>Em Cirrus:</span> O varal de recados entre as ilhas.</p></dd></div>
+        <div class="termo"><dt>Processamento assíncrono</dt><dd><p>Pedir um trabalho sem esperar ele terminar para seguir.</p><p class="ex"><span>No dia a dia:</span> Deixar a roupa na lavanderia e buscar à tarde.</p><p class="ex"><span>Em Cirrus:</span> Lina deixa o recado e volta a voar.</p></dd></div>
+        <div class="termo"><dt>Trabalhador</dt><dd><p>O processo que pega mensagens da fila e faz o trabalho.</p><p class="ex"><span>No dia a dia:</span> O cozinheiro que pega a próxima comanda.</p><p class="ex"><span>Em Cirrus:</span> A torre que imprime os comprovantes.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma escola manda boletins por e-mail para 3.000 famílias às 18h; o servidor de e-mail aguenta 10 por segundo.</p>
+      <ol>
+        <li>Sem fila, mandar tudo de uma vez derruba o servidor e muitos e-mails se perdem.</li>
+        <li>Com fila, os 3.000 entram na fila e saem 10 por segundo.</li>
+        <li>Em 5 minutos, todos foram enviados. Ninguém perdeu nada; o último esperou 5 minutos.</li>
+      </ol>
+      <p class="conclusao">A fila troca perda por espera. Só serve para o que pode esperar.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Fila de mensagens: quem pede deixa o recado, trabalhadores processam no ritmo deles. Absorve picos trocando perda por espera, até o limite da fila. Só vai para a fila o que pode esperar (comprovante, e-mail, relatório); o que decide o resultado (pagamento, estoque) responde na hora.</p>
+      <ul>
+        <li>Vai para a fila o que pode esperar; fica na hora o que decide o resultado.</li>
+        <li>A fila troca perda por espera: menos máquinas no pico, mais tempo até o último trabalho sair.</li>
+        <li>Fila não é economia para tudo: o que decide o resultado responde na hora.</li>
+        <li>Fila é uma ideia antiga: organizar a espera em vez de perder gente.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-fila-que-segura-o-pico">Jogar “A fila que segura o pico”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Message queues and asynchronous processing in the cloud: free lesson</summary>
+      <div>
+        <p>Use a queue to absorb peaks without losing requests: what can wait, queue size, waiting time and cost compared with scaling for the peak.</p>
+        <p>Not all work has to happen in the same second it&#x27;s requested. In a <strong>message queue</strong>, the requester leaves a note (“generate the receipt for ticket 123”) and moves on; <strong>workers</strong> pick up notes at the pace they can manage. That&#x27;s <strong>asynchronous processing</strong>.</p>
+        <p>The queue <strong>absorbs the peak</strong>: instead of losing requests, they wait. The price is the <strong>wait</strong>, and the queue has a limited size. That&#x27;s why only what <strong>can wait</strong> goes in the queue: receipts, emails, reports. Paying, logging in and checking stock need an answer right away.</p>
+        <p class="regra">Message queue: the requester leaves a note, workers process at their own pace. It absorbs peaks by trading loss for waiting, up to the queue&#x27;s limit. Only what can wait goes in (receipts, emails, reports); whatever decides the outcome (payment, stock) answers right away.</p>
+        <p><a href="../../?lang=en#/licao/a-fila-que-segura-o-pico">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li aria-current="page"><span>Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</span></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

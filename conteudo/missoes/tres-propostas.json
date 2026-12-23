@@ -1,0 +1,642 @@
+{
+ "id": "tres-propostas",
+ "mundo": "12",
+ "quem": "bras",
+ "titulo": {
+  "pt": "Três propostas",
+  "en": "Three proposals"
+ },
+ "seo": {
+  "slug": "trade-offs-arquitetura-de-nuvem",
+  "titulo": {
+   "pt": "Trade-offs de arquitetura de nuvem: disponibilidade, recuperação e custo (aula grátis)",
+   "en": "Cloud architecture trade-offs: availability, recovery and cost (free lesson)"
+  },
+  "descricao": {
+   "pt": "Escolha entre três arquiteturas para serviços com exigências diferentes, compare minutos fora do ar com custo e aprenda a escolher a mais simples que atende.",
+   "en": "Choose between three architectures for services with different requirements, compare minutes of downtime with cost and learn to pick the simplest one that meets the need."
+  }
+ },
+ "abertura": {
+  "pt": "Três serviços novos de Cirrus precisam de arquitetura, e as equipes trouxeram as mesmas três propostas: Vela, Asa e Ciclone. Lina quer Ciclone para todos: “é a melhor”. Capitão Brás pergunta: melhor para quê?",
+  "en": "Three new Cirrus services need an architecture, and the teams brought the same three proposals: Sail, Wing and Cyclone. Lina wants Cyclone for all of them: “it's the best”. Captain Brás asks: best for what?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Não existe arquitetura “melhor” sem um **requisito**. Cada escolha troca uma coisa por outra (**trade-off**): mais zonas dão mais disponibilidade e custam mais; duas regiões ativas quase não param, mas custam muito e complicam a consistência dos dados.",
+    "en": "There's no “best” architecture without a **requirement**. Every choice trades one thing for another (a **trade-off**): more zones give more availability and cost more; two active regions hardly ever stop, but cost a lot and complicate data consistency."
+   },
+   {
+    "pt": "O caminho: escreva os requisitos (SLO, RPO, RTO, orçamento, leis) e escolha a **mais simples que atende todos**. Gastar com noves que ninguém precisa é tão erro quanto economizar onde o serviço precisa.",
+    "en": "The path: write down the requirements (SLO, RPO, RTO, budget, laws) and pick the **simplest one that meets them all**. Spending on nines nobody needs is as much a mistake as saving where the service needs it."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Trade-off",
+     "en": "Trade-off"
+    },
+    "def": {
+     "pt": "Uma escolha em que ganhar numa coisa significa perder em outra.",
+     "en": "A choice where gaining in one thing means losing in another."
+    },
+    "dia": {
+     "pt": "Carro mais potente, consumo maior.",
+     "en": "A more powerful car, higher fuel use."
+    },
+    "reserva": {
+     "pt": "Mais ilhas, conta maior.",
+     "en": "More islands, bigger bill."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Requisito",
+     "en": "Requirement"
+    },
+    "def": {
+     "pt": "O que o serviço precisa cumprir: metas, limites e regras.",
+     "en": "What the service must meet: targets, limits and rules."
+    },
+    "dia": {
+     "pt": "“Caber 5 pessoas e custar até 80 mil.”",
+     "en": "“Seat 5 people and cost up to 80 thousand.”"
+    },
+    "reserva": {
+     "pt": "SLO, RPO, RTO e teto de créditos.",
+     "en": "SLO, RPO, RTO and a credit ceiling."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Ativo-ativo",
+     "en": "Active-active"
+    },
+    "def": {
+     "pt": "Duas regiões atendendo ao mesmo tempo; se uma cai, a outra já está atendendo.",
+     "en": "Two regions serving at the same time; if one falls, the other is already serving."
+    },
+    "dia": {
+     "pt": "Duas filiais abertas que atendem os mesmos clientes.",
+     "en": "Two open branches serving the same customers."
+    },
+    "reserva": {
+     "pt": "Cirrus e outro arquipélago juntos.",
+     "en": "Cirrus and another archipelago together."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma escola precisa de um site de avisos: pode ficar fora algumas horas por mês, e o orçamento é pequeno.",
+    "en": "A school needs a notices website: it can be down a few hours a month, and the budget is small."
+   },
+   "passos": [
+    {
+     "pt": "Requisitos: SLO de 99%, perder um dia de avisos é aceitável, orçamento baixo.",
+     "en": "Requirements: 99% SLO, losing a day of notices is acceptable, low budget."
+    },
+    {
+     "pt": "Uma zona com backup diário atende tudo.",
+     "en": "One zone with a daily backup meets everything."
+    },
+    {
+     "pt": "Duas regiões ativas atenderiam também, por seis vezes o preço, sem ninguém notar a diferença.",
+     "en": "Two active regions would too, at six times the price, without anyone noticing the difference."
+    }
+   ],
+   "conclusao": {
+    "pt": "Escolha a mais simples que atende todos os requisitos.",
+    "en": "Pick the simplest option that meets every requirement."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Duas propostas atendem todos os requisitos. Qual escolher?",
+    "en": "Two proposals meet every requirement. Which to choose?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A mais robusta, por garantia",
+      "en": "The more robust one, to be safe"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Robustez além do requisito é gasto sem necessidade.",
+      "en": "Robustness beyond the requirement is unneeded spending."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A mais simples e barata",
+      "en": "The simpler, cheaper one"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o resto é custo e complexidade sem retorno.",
+      "en": "Right: the rest is cost and complexity without return."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Serviço 1: o **mural de avisos da Feira**. Requisitos: SLO de 99%, pode perder um dia de avisos, voltar em até 8 horas, orçamento de 500 créditos.",
+     "en": "Service 1: the **Fair's noticeboard**. Requirements: 99% SLO, can lose a day of notices, back within 8 hours, a 500-credit budget."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Três propostas para um serviço de Cirrus · números fictícios, por mês",
+     "en": "Three proposals for a Cirrus service · fictional figures, per month"
+    },
+    "colunas": [
+     {
+      "pt": "proposta",
+      "en": "proposal"
+     },
+     {
+      "pt": "como é",
+      "en": "what it is"
+     },
+     {
+      "pt": "disponibilidade",
+      "en": "availability"
+     },
+     {
+      "pt": "RPO",
+      "en": "RPO"
+     },
+     {
+      "pt": "RTO",
+      "en": "RTO"
+     },
+     {
+      "pt": "custo",
+      "en": "cost"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Vela",
+       "en": "Sail"
+      },
+      {
+       "pt": "uma zona, backup diário",
+       "en": "one zone, daily backup"
+      },
+      "99,5%",
+      {
+       "pt": "24 h",
+       "en": "24 h"
+      },
+      {
+       "pt": "5 h",
+       "en": "5 h"
+      },
+      400
+     ],
+     [
+      {
+       "pt": "Asa",
+       "en": "Wing"
+      },
+      {
+       "pt": "duas zonas, réplica com failover",
+       "en": "two zones, replica with failover"
+      },
+      "99,95%",
+      {
+       "pt": "1 min",
+       "en": "1 min"
+      },
+      {
+       "pt": "5 min",
+       "en": "5 min"
+      },
+      1000
+     ],
+     [
+      {
+       "pt": "Ciclone",
+       "en": "Cyclone"
+      },
+      {
+       "pt": "duas regiões ativas ao mesmo tempo",
+       "en": "two regions active at once"
+      },
+      "99,99%",
+      {
+       "pt": "≈ 0",
+       "en": "≈ 0"
+      },
+      {
+       "pt": "≈ 0",
+       "en": "≈ 0"
+      },
+      2600
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual proposta?",
+     "en": "Which proposal?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Vela",
+       "en": "Sail"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: atende SLO, RPO, RTO e orçamento. Mais que isso é desperdício.",
+       "en": "Right: it meets the SLO, RPO, RTO and budget. More than that is waste."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Asa",
+       "en": "Wing"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Atende, mas estoura o orçamento de 500.",
+       "en": "It meets the need, but breaks the 500 budget."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ciclone",
+       "en": "Cyclone"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Atende com sobra, por mais de cinco vezes o orçamento.",
+       "en": "It meets it with room to spare, at more than five times the budget."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Confira cada requisito em cada proposta.",
+     "en": "Check each requirement against each proposal."
+    },
+    {
+     "pt": "Quais cabem em 500 créditos?",
+     "en": "Which fit within 500 credits?"
+    },
+    {
+     "pt": "Exemplo resolvido: Vela tem 99,5% ≥ 99%, RPO 24 h, RTO 5 h ≤ 8 h, 400 ≤ 500.",
+     "en": "Worked example: Sail has 99.5% ≥ 99%, RPO 24 h, RTO 5 h ≤ 8 h, 400 ≤ 500."
+    }
+   ],
+   "regra": {
+    "pt": "Confira requisito por requisito e fique com a mais simples que atende.",
+    "en": "Check requirement by requirement and keep the simplest that meets them."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Serviço 2: as **reservas de passeios**. Requisitos: SLO de 99,9%, perder no máximo 5 minutos, voltar em até 15 minutos, orçamento de 1.200 créditos.",
+     "en": "Service 2: **tour bookings**. Requirements: 99.9% SLO, lose at most 5 minutes, back within 15 minutes, a 1,200-credit budget."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Três propostas para um serviço de Cirrus · números fictícios, por mês",
+     "en": "Three proposals for a Cirrus service · fictional figures, per month"
+    },
+    "colunas": [
+     {
+      "pt": "proposta",
+      "en": "proposal"
+     },
+     {
+      "pt": "como é",
+      "en": "what it is"
+     },
+     {
+      "pt": "disponibilidade",
+      "en": "availability"
+     },
+     {
+      "pt": "RPO",
+      "en": "RPO"
+     },
+     {
+      "pt": "RTO",
+      "en": "RTO"
+     },
+     {
+      "pt": "custo",
+      "en": "cost"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Vela",
+       "en": "Sail"
+      },
+      {
+       "pt": "uma zona, backup diário",
+       "en": "one zone, daily backup"
+      },
+      "99,5%",
+      {
+       "pt": "24 h",
+       "en": "24 h"
+      },
+      {
+       "pt": "5 h",
+       "en": "5 h"
+      },
+      400
+     ],
+     [
+      {
+       "pt": "Asa",
+       "en": "Wing"
+      },
+      {
+       "pt": "duas zonas, réplica com failover",
+       "en": "two zones, replica with failover"
+      },
+      "99,95%",
+      {
+       "pt": "1 min",
+       "en": "1 min"
+      },
+      {
+       "pt": "5 min",
+       "en": "5 min"
+      },
+      1000
+     ],
+     [
+      {
+       "pt": "Ciclone",
+       "en": "Cyclone"
+      },
+      {
+       "pt": "duas regiões ativas ao mesmo tempo",
+       "en": "two regions active at once"
+      },
+      "99,99%",
+      {
+       "pt": "≈ 0",
+       "en": "≈ 0"
+      },
+      {
+       "pt": "≈ 0",
+       "en": "≈ 0"
+      },
+      2600
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual proposta?",
+     "en": "Which proposal?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Vela",
+       "en": "Sail"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "99,5% fica abaixo do SLO, e perder 24 h de reservas não serve.",
+       "en": "99.5% falls short of the SLO, and losing 24 h of bookings won't do."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ciclone",
+       "en": "Cyclone"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Atende o técnico, mas custa mais que o dobro do orçamento.",
+       "en": "It meets the technical side, but costs more than double the budget."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Asa",
+       "en": "Wing"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: 99,95%, RPO de 1 min, RTO de 5 min, 1.000 créditos. Todos os requisitos.",
+       "en": "Right: 99.95%, 1 min RPO, 5 min RTO, 1,000 credits. Every requirement."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quais propostas têm RPO de até 5 minutos?",
+     "en": "Which proposals have an RPO of up to 5 minutes?"
+    },
+    {
+     "pt": "Dessas, qual cabe em 1.200?",
+     "en": "Of those, which fits within 1,200?"
+    },
+    {
+     "pt": "Exemplo resolvido: Asa atende tudo; Ciclone estoura o orçamento; Vela não atende o SLO nem o RPO.",
+     "en": "Worked example: Wing meets everything; Cyclone breaks the budget; Sail misses the SLO and the RPO."
+    }
+   ],
+   "regra": {
+    "pt": "Requisito técnico e orçamento valem juntos: a proposta precisa passar nos dois.",
+    "en": "Technical requirements and budget count together: the proposal must pass both."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "A equipe de pagamentos quer trocar Asa por Ciclone. Num mês de 43.200 minutos, Asa (99,95%) pode ficar 21,6 minutos fora; Ciclone (99,99%), 4,32.",
+     "en": "The payments team wants to swap Wing for Cyclone. In a 43,200-minute month, Wing (99.95%) may be down 21.6 minutes; Cyclone (99.99%), 4.32."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos créditos por mês a mais Ciclone custa para cada minuto a menos fora do ar? (Arredonde para inteiro.)",
+     "en": "How many extra credits a month does Cyclone cost for each minute less of downtime? (Round to a whole number.)"
+    },
+    "valor": 93,
+    "tol": 1,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 1600,
+      "tol": 1,
+      "fb": {
+       "pt": "1.600 é a diferença de custo. Falta dividir pelos minutos ganhos.",
+       "en": "1,600 is the cost difference. You still need to divide by the minutes gained."
+      }
+     },
+     {
+      "valor": 17.28,
+      "tol": 0.1,
+      "fb": {
+       "pt": "17,28 são os minutos ganhos. Divida a diferença de custo por eles.",
+       "en": "17.28 is the minutes gained. Divide the cost difference by them."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Diferença de custo: 2.600 − 1.000.",
+     "en": "Cost difference: 2,600 − 1,000."
+    },
+    {
+     "pt": "Minutos a menos: 21,6 − 4,32.",
+     "en": "Minutes fewer: 21.6 − 4.32."
+    },
+    {
+     "pt": "Exemplo resolvido: 1.600 ÷ 17,28 ≈ 92,6, ou cerca de 93 créditos por minuto.",
+     "en": "Worked example: 1,600 ÷ 17.28 ≈ 92.6, or about 93 credits per minute."
+    }
+   ],
+   "concluir": {
+    "pt": "Agora a equipe pode perguntar a pergunta certa: um minuto de pagamentos fora do ar custa mais que 93 créditos para Cirrus? Se sim, Ciclone se paga; se não, Asa basta.",
+    "en": "Now the team can ask the right question: does a minute of payments downtime cost Cirrus more than 93 credits? If so, Cyclone pays for itself; if not, Wing is enough."
+   },
+   "regra": {
+    "pt": "Traduza o trade-off numa conta: quanto custa cada minuto ganho, comparado ao prejuízo de um minuto fora.",
+    "en": "Turn the trade-off into a sum: what each minute gained costs, compared with the harm of a minute down."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Uma família escolhe onde morar: perto do trabalho (aluguel caro, 10 minutos de trajeto) ou longe (aluguel barato, 1 hora e meia de trajeto por dia).",
+    "en": "A family chooses where to live: near work (expensive rent, a 10-minute commute) or far away (cheap rent, an hour and a half of commuting a day)."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Como decidir do jeito desta missão?",
+    "en": "How to decide the way this mission does?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Escolher o aluguel mais barato e usar a diferença para pagar o transporte",
+      "en": "Choose the cheapest rent and use the difference to pay for transport"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Barato que não atende o requisito (tempo, escola) não é escolha.",
+      "en": "Cheap that doesn't meet the requirement (time, school) isn't a choice."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Escrever os requisitos (orçamento, tempo com os filhos, escola) e comparar quanto custa cada hora de trajeto economizada",
+      "en": "Write down the requirements (budget, time with the children, school) and compare what each hour of commuting saved costs"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: requisitos primeiro, trade-off em número depois.",
+      "en": "Right: requirements first, trade-off in numbers after."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Escolher o mais perto do trabalho, porque tempo de trajeto é sempre o que mais pesa",
+      "en": "Choose the one nearest work, because commuting time always matters most"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Perto que estoura o orçamento também não atende.",
+      "en": "Near that breaks the budget doesn't meet it either."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que a família precisa, além do preço?",
+    "en": "What does the family need, besides price?"
+   },
+   {
+    "pt": "Quanto vale cada hora economizada?",
+    "en": "What's each hour saved worth?"
+   },
+   {
+    "pt": "Exemplo resolvido: listar requisitos, eliminar quem não atende, comparar o custo por hora ganha.",
+    "en": "Worked example: list requirements, eliminate what doesn't meet them, compare the cost per hour gained."
+   }
+  ],
+  "regra": {
+   "pt": "Requisitos primeiro; trade-off em número; a mais simples que atende.",
+   "en": "Requirements first; trade-off in numbers; the simplest that meets them."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "Uma arquitetura atende com sobra e custa o triplo da outra, que também atende. Qual escolher?",
+    "en": "One architecture meets the need with room to spare and costs triple the other, which also meets it. Which to choose?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A que atende pelo menor custo",
+       "en": "The one that meets it at the lower cost"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A que sobra, por garantia",
+       "en": "The one with room to spare, to be safe"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sobra sem requisito é gasto.",
+       "en": "Spare capacity without a requirement is spending."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Não existe arquitetura melhor sem requisito. Escreva SLO, RPO, RTO, orçamento e leis; elimine o que não atende; fique com a mais simples que atende. Trade-off em número: quanto custa cada minuto ganho comparado ao prejuízo de um minuto fora.",
+  "en": "There's no best architecture without a requirement. Write down the SLO, RPO, RTO, budget and laws; eliminate what doesn't meet them; keep the simplest that does. Trade-offs in numbers: what each minute gained costs compared with the harm of a minute down."
+ }
+}

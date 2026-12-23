@@ -1,0 +1,613 @@
+{
+ "id": "quem-cuida-de-que",
+ "mundo": "01",
+ "quem": "lina",
+ "titulo": {
+  "pt": "Quem cuida de quê",
+  "en": "Who looks after what"
+ },
+ "seo": {
+  "slug": "iaas-paas-saas-responsabilidade-compartilhada",
+  "titulo": {
+   "pt": "IaaS, PaaS e SaaS e a responsabilidade compartilhada: aula grátis",
+   "en": "IaaS, PaaS and SaaS and the shared responsibility model: free lesson"
+  },
+  "descricao": {
+   "pt": "Entenda a diferença entre IaaS, PaaS e SaaS separando o que fica com o provedor de nuvem e o que continua sendo seu: sistema, aplicação, dados e acessos. Aula grátis com exercícios.",
+   "en": "Understand the difference between IaaS, PaaS and SaaS by sorting what the cloud provider handles and what stays yours: system, application, data and access. Free lesson with exercises."
+  }
+ },
+ "abertura": {
+  "pt": "Lina, a andorinha, acabou de chegar à equipe de Cirrus. Ela está animada: “Agora que tudo vai para a nuvem, o provedor cuida de tudo, né?”. Falcon pousa ao lado dela e abre o caderno. Antes de mudar qualquer serviço de ilha, é preciso saber quem cuida de cada peça.",
+  "en": "Lina the swallow has just joined the Cirrus team. She's excited: “Now that everything is moving to the cloud, the provider takes care of everything, right?”. Falcon lands next to her and opens the notebook. Before moving any service between islands, you need to know who looks after each piece."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Nuvem é usar computadores de outra empresa (o **provedor**) pela rede, pagando pelo que usa. Mas o provedor não assume tudo: o que ele cuida depende do **modelo de serviço** que você contrata.",
+    "en": "The cloud means using another company's computers (the **provider**) over the network, paying for what you use. But the provider doesn't take on everything: what it looks after depends on the **service model** you choose."
+   },
+   {
+    "pt": "No **IaaS** você recebe máquinas e rede, e cuida do sistema operacional para cima. No **PaaS** você entrega só o seu código e o provedor cuida do sistema e do ambiente. No **SaaS** você usa um programa pronto. Em todos, os **seus dados** e **quem tem acesso** continuam sendo responsabilidade sua: é a **responsabilidade compartilhada**.",
+    "en": "With **IaaS** you get machines and networking, and you look after the operating system upwards. With **PaaS** you hand over just your code and the provider looks after the system and environment. With **SaaS** you use a ready-made program. In all of them, **your data** and **who has access** remain your responsibility: that's **shared responsibility**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "IaaS",
+     "en": "IaaS"
+    },
+    "def": {
+     "pt": "Infraestrutura como serviço: máquinas virtuais, discos e rede alugados. Você instala e atualiza o sistema e tudo o que roda nele.",
+     "en": "Infrastructure as a service: rented virtual machines, disks and networking. You install and update the system and everything running on it."
+    },
+    "dia": {
+     "pt": "Alugar um apartamento vazio: você mobilia e conserta o que é seu.",
+     "en": "Renting an empty flat: you furnish it and fix what's yours."
+    },
+    "reserva": {
+     "pt": "Uma ilha só com terreno e energia: as torres você ergue.",
+     "en": "An island with just land and power: you build the towers."
+    }
+   },
+   {
+    "termo": {
+     "pt": "PaaS",
+     "en": "PaaS"
+    },
+    "def": {
+     "pt": "Plataforma como serviço: você envia o código e o provedor cuida do sistema operacional, das atualizações e do ambiente de execução.",
+     "en": "Platform as a service: you send the code and the provider looks after the operating system, updates and runtime environment."
+    },
+    "dia": {
+     "pt": "Alugar uma cozinha montada para fazer a sua receita.",
+     "en": "Renting a fitted kitchen to cook your own recipe."
+    },
+    "reserva": {
+     "pt": "A ilha-oficina de Cirrus: você só traz o projeto.",
+     "en": "The Cirrus workshop island: you just bring the design."
+    }
+   },
+   {
+    "termo": {
+     "pt": "SaaS",
+     "en": "SaaS"
+    },
+    "def": {
+     "pt": "Software como serviço: um programa pronto usado pelo navegador. Você configura, cuida dos dados que coloca lá e de quem entra.",
+     "en": "Software as a service: a ready-made program used in the browser. You configure it and look after the data you put in and who gets in."
+    },
+    "dia": {
+     "pt": "E-mail na web, planilhas online, videochamada.",
+     "en": "Webmail, online spreadsheets, video calls."
+    },
+    "reserva": {
+     "pt": "O correio das ilhas, que todos usam pronto.",
+     "en": "The islands' mail service, which everyone uses ready-made."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Responsabilidade compartilhada",
+     "en": "Shared responsibility"
+    },
+    "def": {
+     "pt": "A divisão do que o provedor protege e mantém e do que continua com o cliente. Dados e acessos ficam sempre com o cliente.",
+     "en": "The split between what the provider protects and maintains and what stays with the customer. Data and access always stay with the customer."
+    },
+    "dia": {
+     "pt": "O condomínio cuida do portão; a chave do seu apartamento é sua.",
+     "en": "The building looks after the gate; your flat's key is yours."
+    },
+    "reserva": {
+     "pt": "Cirrus mantém as ilhas no ar; quem entra no seu serviço é decisão sua.",
+     "en": "Cirrus keeps the islands aloft; who gets into your service is your call."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma loja de bairro usa três coisas na nuvem: um site feito em PaaS, um sistema antigo de estoque numa máquina virtual (IaaS) e o e-mail da equipe (SaaS).",
+    "en": "A local shop uses three things in the cloud: a website on PaaS, an old stock system on a virtual machine (IaaS) and the team's email (SaaS)."
+   },
+   "passos": [
+    {
+     "pt": "Na máquina virtual, quem atualiza o sistema operacional é a loja. Se ninguém atualizar, a falha é da loja.",
+     "en": "On the virtual machine, the shop updates the operating system. If nobody does, that's on the shop."
+    },
+    {
+     "pt": "No site em PaaS, o provedor atualiza o sistema. A loja cuida do código do site e dos dados dos clientes.",
+     "en": "On the PaaS site, the provider updates the system. The shop looks after the site's code and customer data."
+    },
+    {
+     "pt": "No e-mail (SaaS), o provedor cuida de tudo do programa. Mas se a senha de alguém vazar, trocar a senha e ligar a verificação em duas etapas é com a loja.",
+     "en": "In email (SaaS), the provider looks after the whole program. But if someone's password leaks, changing it and turning on two-step verification is up to the shop."
+    }
+   ],
+   "conclusao": {
+    "pt": "Quanto mais pronto o serviço, menos peças são suas. Dados e acessos nunca saem da sua lista.",
+    "en": "The more ready-made the service, the fewer pieces are yours. Data and access never leave your list."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Em qual modelo o provedor cuida do sistema operacional, mas o código da aplicação é seu?",
+    "en": "In which model does the provider look after the operating system, while the application code is yours?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "IaaS",
+      "en": "IaaS"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "No IaaS o sistema operacional ainda é seu.",
+      "en": "With IaaS the operating system is still yours."
+     }
+    },
+    {
+     "texto": {
+      "pt": "SaaS",
+      "en": "SaaS"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "No SaaS nem o código é seu: o programa já vem pronto.",
+      "en": "With SaaS not even the code is yours: the program comes ready-made."
+     }
+    },
+    {
+     "texto": {
+      "pt": "PaaS",
+      "en": "PaaS"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: você entrega o código, o provedor cuida da plataforma.",
+      "en": "Right: you hand over the code, the provider looks after the platform."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Vamos subir o sistema de reservas da Ilha do Farol numa **máquina virtual (IaaS)**. Separe as tarefas: quem faz cada uma?",
+     "en": "We're putting the Lighthouse Island booking system on a **virtual machine (IaaS)**. Sort the tasks: who does each one?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Antes de separar: no IaaS, quem atualiza o sistema operacional da máquina?",
+     "en": "Before sorting: with IaaS, who updates the machine's operating system?"
+    },
+    "opcoes": [
+     {
+      "pt": "O provedor",
+      "en": "The provider"
+     },
+     {
+      "pt": "Nós, a equipe de Cirrus",
+      "en": "Us, the Cirrus team"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "No IaaS o provedor entrega a máquina ligada. Do sistema operacional para cima, inclusive as atualizações de segurança, é com quem contratou.",
+     "en": "With IaaS the provider hands over a running machine. From the operating system upwards, security updates included, it's on the customer."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Tarefas no IaaS",
+     "en": "Tasks on IaaS"
+    },
+    "categorias": [
+     {
+      "id": "prov",
+      "texto": {
+       "pt": "Provedor",
+       "en": "Provider"
+      }
+     },
+     {
+      "id": "voce",
+      "texto": {
+       "pt": "Você",
+       "en": "You"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Trocar um disco quebrado no centro de dados",
+       "en": "Replace a broken disk in the data centre"
+      },
+      "certa": "prov",
+      "fb": {
+       "pt": "O prédio, os discos e os servidores físicos são sempre do provedor.",
+       "en": "The building, disks and physical servers always belong to the provider."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Instalar as atualizações de segurança do sistema operacional",
+       "en": "Install the operating system's security updates"
+      },
+      "certa": "voce",
+      "fb": {
+       "pt": "No IaaS, o sistema operacional é seu. Ninguém vai atualizar por você.",
+       "en": "With IaaS, the operating system is yours. Nobody will update it for you."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Corrigir um erro no código do sistema de reservas",
+       "en": "Fix a bug in the booking system's code"
+      },
+      "certa": "voce",
+      "fb": {
+       "pt": "A aplicação é sempre de quem a escreveu.",
+       "en": "The application always belongs to whoever wrote it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fazer cópia de segurança das reservas dos clientes",
+       "en": "Back up the customers' bookings"
+      },
+      "certa": "voce",
+      "fb": {
+       "pt": "Os dados são sempre seus. O provedor oferece ferramentas, mas ligar e testar é com você.",
+       "en": "The data is always yours. The provider offers tools, but turning them on and testing them is up to you."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Manter a energia e a refrigeração das salas de servidores",
+       "en": "Keep the server rooms powered and cooled"
+      },
+      "certa": "prov",
+      "fb": {
+       "pt": "Infraestrutura física é a parte que o provedor sempre cuida.",
+       "en": "Physical infrastructure is the part the provider always handles."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: isso é físico (prédio, disco, energia) ou é algo instalado na máquina?",
+     "en": "Ask: is this physical (building, disk, power) or something installed on the machine?"
+    },
+    {
+     "pt": "No IaaS, a linha passa logo acima da máquina virtual: o sistema operacional já é seu.",
+     "en": "With IaaS, the line sits just above the virtual machine: the operating system is already yours."
+    },
+    {
+     "pt": "Exemplo resolvido: disco e energia → provedor. Atualizações, código e cópias dos dados → você.",
+     "en": "Worked example: disk and power → provider. Updates, code and data backups → you."
+    }
+   ],
+   "regra": {
+    "pt": "IaaS: o provedor cuida do físico e da virtualização; do sistema operacional para cima, é seu.",
+    "en": "IaaS: the provider handles the physical and virtualisation layers; from the operating system up, it's yours."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Agora o mesmo sistema numa **plataforma (PaaS)**: a equipe só envia o código. O que muda de mão?",
+     "en": "Now the same system on a **platform (PaaS)**: the team only sends the code. What changes hands?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Tarefas no PaaS",
+     "en": "Tasks on PaaS"
+    },
+    "categorias": [
+     {
+      "id": "prov",
+      "texto": {
+       "pt": "Provedor",
+       "en": "Provider"
+      }
+     },
+     {
+      "id": "voce",
+      "texto": {
+       "pt": "Você",
+       "en": "You"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Instalar as atualizações de segurança do sistema operacional",
+       "en": "Install the operating system's security updates"
+      },
+      "certa": "prov",
+      "fb": {
+       "pt": "No PaaS o sistema operacional sai da sua lista: o provedor atualiza.",
+       "en": "With PaaS the operating system leaves your list: the provider updates it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Instalar a versão da linguagem que o código usa",
+       "en": "Install the language version the code uses"
+      },
+      "certa": "prov",
+      "fb": {
+       "pt": "O ambiente de execução faz parte da plataforma. Você escolhe a versão; o provedor instala e mantém.",
+       "en": "The runtime is part of the platform. You pick the version; the provider installs and maintains it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Corrigir um erro no código do sistema de reservas",
+       "en": "Fix a bug in the booking system's code"
+      },
+      "certa": "voce",
+      "fb": {
+       "pt": "O código continua seu em qualquer modelo em que você o escreve.",
+       "en": "The code stays yours in any model where you write it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Decidir quem da equipe pode publicar novas versões",
+       "en": "Decide who on the team can publish new versions"
+      },
+      "certa": "voce",
+      "fb": {
+       "pt": "Acesso é sempre seu: a plataforma só obedece ao que você configurar.",
+       "en": "Access is always yours: the platform only follows what you configure."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que a frase “só envia o código” tira da sua lista?",
+     "en": "What does “only sends the code” take off your list?"
+    },
+    {
+     "pt": "Sistema operacional e ambiente de execução vão para o provedor. Código e acessos ficam.",
+     "en": "Operating system and runtime go to the provider. Code and access stay."
+    },
+    {
+     "pt": "Exemplo resolvido: atualizações e versão da linguagem → provedor; código e quem publica → você.",
+     "en": "Worked example: updates and language version → provider; code and who publishes → you."
+    }
+   ],
+   "regra": {
+    "pt": "PaaS: você entrega código e configuração; sistema e ambiente de execução ficam com o provedor.",
+    "en": "PaaS: you hand over code and configuration; system and runtime stay with the provider."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "O correio das ilhas é um **SaaS**: ninguém de Cirrus mexe no código dele. Ontem, a senha de um funcionário vazou e alguém leu mensagens de clientes.",
+     "en": "The islands' mail is **SaaS**: nobody in Cirrus touches its code. Yesterday an employee's password leaked and someone read customer messages."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Capitão Brás pergunta: de quem era a responsabilidade de evitar isso?",
+     "en": "Captain Brás asks: whose responsibility was it to prevent this?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Do provedor do correio, porque o programa é dele",
+       "en": "The mail provider's, because the program is theirs"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O programa é dele, mas a senha e quem tem acesso continuam sendo nossos.",
+       "en": "The program is theirs, but the password and who has access are still ours."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nossa: senhas, verificação em duas etapas e quem acessa são sempre do cliente",
+       "en": "Ours: passwords, two-step verification and who has access always belong to the customer"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Mesmo no SaaS, contas e acessos são do cliente. Ligar a verificação em duas etapas teria segurado o estrago.",
+       "en": "Right. Even with SaaS, accounts and access belong to the customer. Turning on two-step verification would have contained the damage."
+      }
+     },
+     {
+      "texto": {
+       "pt": "De ninguém: em nuvem isso não tem dono",
+       "en": "Nobody's: in the cloud this has no owner"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sempre tem dono. Se ninguém assume, ninguém protege.",
+       "en": "It always has an owner. If nobody takes it on, nobody protects it."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que nunca sai da sua lista, em nenhum modelo?",
+     "en": "What never leaves your list, in any model?"
+    },
+    {
+     "pt": "Dados e acessos.",
+     "en": "Data and access."
+    },
+    {
+     "pt": "Exemplo resolvido: senha vazada é falha de acesso. O cliente cuida de senhas e da verificação em duas etapas.",
+     "en": "Worked example: a leaked password is an access failure. The customer looks after passwords and two-step verification."
+    }
+   ],
+   "regra": {
+    "pt": "Em todo modelo, dados e acessos são do cliente.",
+    "en": "In every model, data and access belong to the customer."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Fora de Cirrus: uma escola guarda as notas dos alunos numa planilha online (SaaS). Um professor compartilhou o link como “qualquer pessoa com o link pode ver”, e o link foi parar num grupo de mensagens.",
+    "en": "Outside Cirrus: a school keeps students' grades in an online spreadsheet (SaaS). A teacher shared the link as “anyone with the link can view”, and the link ended up in a messaging group."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que a escola deve fazer primeiro?",
+    "en": "What should the school do first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Esperar o provedor da planilha resolver",
+      "en": "Wait for the spreadsheet provider to fix it"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O provedor fez o que foi pedido: compartilhar com quem tem o link. Quem configurou foi a escola.",
+      "en": "The provider did what it was asked: share with anyone holding the link. The school configured that."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar a planilha por um servidor próprio, que é mais seguro",
+      "en": "Swap the spreadsheet for its own server, which is safer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um servidor próprio dá mais trabalho e não resolve o erro de configuração: o mesmo link aberto seria um problema lá também.",
+      "en": "Your own server is more work and doesn't fix the configuration mistake: the same open link would be a problem there too."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Restringir o compartilhamento a contas da escola e revisar quem tem acesso",
+      "en": "Restrict sharing to school accounts and review who has access"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a configuração de acesso é do cliente, então a correção também é.",
+      "en": "Right: access configuration is the customer's, so the fix is too."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quem escolheu “qualquer pessoa com o link”?",
+    "en": "Who chose “anyone with the link”?"
+   },
+   {
+    "pt": "Configuração de compartilhamento é acesso. Acesso é do cliente.",
+    "en": "Sharing settings are access. Access is the customer's."
+   },
+   {
+    "pt": "Exemplo resolvido: a escola fecha o link, revisa os acessos e explica ao professor como compartilhar só com contas da escola.",
+    "en": "Worked example: the school closes the link, reviews access and shows the teacher how to share only with school accounts."
+   }
+  ],
+  "regra": {
+   "pt": "Configuração errada num SaaS é responsabilidade de quem configurou.",
+   "en": "A wrong setting in SaaS is the responsibility of whoever configured it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Num PaaS, quem atualiza o sistema operacional?",
+    "en": "On PaaS, who updates the operating system?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O provedor",
+       "en": "The provider"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: no PaaS o sistema e o ambiente são da plataforma.",
+       "en": "Right: on PaaS the system and environment belong to the platform."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O cliente",
+       "en": "The customer"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso vale para o IaaS. No PaaS, o cliente cuida do código.",
+       "en": "That's true for IaaS. On PaaS, the customer looks after the code."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "O que continua com o cliente em IaaS, PaaS e SaaS?",
+    "en": "What stays with the customer in IaaS, PaaS and SaaS?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os dados e quem tem acesso",
+       "en": "The data and who has access"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: essa parte nunca muda de mão.",
+       "en": "Right: that part never changes hands."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O hardware",
+       "en": "The hardware"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O hardware é sempre do provedor.",
+       "en": "Hardware always belongs to the provider."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "IaaS: do sistema operacional para cima é seu. PaaS: você entrega código e configuração. SaaS: você usa pronto e configura. Em todos, dados e acessos são do cliente: o provedor não protege o que você deixou aberto.",
+  "en": "IaaS: from the operating system up is yours. PaaS: you hand over code and configuration. SaaS: you use it ready-made and configure it. In all of them, data and access belong to the customer: the provider doesn't protect what you left open."
+ }
+}

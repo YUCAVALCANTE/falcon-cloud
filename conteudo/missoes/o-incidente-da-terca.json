@@ -1,0 +1,686 @@
+{
+ "id": "o-incidente-da-terca",
+ "mundo": "09",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "O incidente da terça",
+  "en": "Tuesday's incident"
+ },
+ "seo": {
+  "slug": "diagnosticar-incidente-com-tracing-distribuido",
+  "titulo": {
+   "pt": "Diagnosticar um incidente com tracing distribuído: aula grátis",
+   "en": "Diagnosing an incident with distributed tracing: free lesson"
+  },
+  "descricao": {
+   "pt": "Leia traces de pedidos lentos e com erro, encontre o trecho culpado, separe causa de sintoma e entenda como novas tentativas podem piorar uma falha.",
+   "en": "Read traces of slow and failing requests, find the guilty leg, separate cause from symptom and understand how retries can make a failure worse."
+  }
+ },
+ "abertura": {
+  "pt": "Terça, 15h: as reservas ficaram lentas e depois começaram a falhar. Cada equipe jura que o problema está na peça da outra. Falcon pede uma coisa só: o trace de um pedido lento.",
+  "en": "Tuesday, 3 pm: bookings got slow and then started failing. Every team swears the problem is in the other's part. Falcon asks for one thing only: the trace of a slow request."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um trace é feito de **spans**: cada trecho do caminho (o farol recebeu, as reservas processaram, o banco consultou), com início e duração. Spans aparecem aninhados: o pai só termina quando os filhos terminam. Por isso o pai **parece** lento sempre que um filho é lento.",
+    "en": "A trace is made of **spans**: each leg of the path (the lighthouse received, bookings processed, the database queried), with a start and a duration. Spans appear nested: the parent only finishes when its children finish. That's why the parent **looks** slow whenever a child is slow."
+   },
+   {
+    "pt": "Para achar a **causa**, desça até o span mais fundo que concentra o tempo ou o erro, e leia os **atributos** dele (a consulta usada, o servidor chamado). E cuidado com **novas tentativas** (retries): repetir pedidos para um serviço que já está sofrendo pode multiplicar a carga e transformar lentidão em queda.",
+    "en": "To find the **cause**, go down to the deepest span holding the time or the error, and read its **attributes** (the query used, the server called). And beware of **retries**: repeating requests to a service that's already struggling can multiply the load and turn slowness into an outage."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Span",
+     "en": "Span"
+    },
+    "def": {
+     "pt": "Um trecho de um trace: uma operação com início, duração e atributos.",
+     "en": "One leg of a trace: an operation with a start, duration and attributes."
+    },
+    "dia": {
+     "pt": "Cada etapa do rastreio de uma encomenda.",
+     "en": "Each step in a parcel's tracking."
+    },
+    "reserva": {
+     "pt": "Cada voo do pedido entre duas torres.",
+     "en": "Each flight of the request between two towers."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Causa raiz",
+     "en": "Root cause"
+    },
+    "def": {
+     "pt": "O que originou o problema, e não apenas onde ele apareceu.",
+     "en": "What started the problem, not just where it showed up."
+    },
+    "dia": {
+     "pt": "O cano furado, não a mancha no teto.",
+     "en": "The leaking pipe, not the stain on the ceiling."
+    },
+    "reserva": {
+     "pt": "A consulta sem índice, não o farol lento.",
+     "en": "The unindexed query, not the slow lighthouse."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Nova tentativa (retry)",
+     "en": "Retry"
+    },
+    "def": {
+     "pt": "Repetir um pedido que falhou ou demorou.",
+     "en": "Repeating a request that failed or took too long."
+    },
+    "dia": {
+     "pt": "Ligar de novo quando a linha está ocupada.",
+     "en": "Calling again when the line is busy."
+    },
+    "reserva": {
+     "pt": "Lina reenviando o recado.",
+     "en": "Lina resending the note."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um pedido de checkout levou 3 segundos. O trace mostra: site 3.000 ms → carrinho 2.950 ms → frete 2.900 ms → transportadora 2.880 ms.",
+    "en": "A checkout request took 3 seconds. The trace shows: site 3,000 ms → cart 2,950 ms → shipping 2,900 ms → carrier 2,880 ms."
+   },
+   "passos": [
+    {
+     "pt": "Site, carrinho e frete parecem lentos, mas só porque esperam o filho.",
+     "en": "Site, cart and shipping look slow, but only because they wait for their child."
+    },
+    {
+     "pt": "O span mais fundo, a chamada à transportadora, concentra quase todo o tempo.",
+     "en": "The deepest span, the call to the carrier, holds almost all the time."
+    },
+    {
+     "pt": "Os atributos mostram o servidor da transportadora que respondeu devagar.",
+     "en": "Its attributes show the carrier's server that answered slowly."
+    }
+   ],
+   "conclusao": {
+    "pt": "Desça até o span mais fundo que concentra o tempo: ali está a pista da causa.",
+    "en": "Go down to the deepest span holding the time: that's where the clue to the cause is."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Num trace, o span pai tem 2 s e o único filho tem 1,9 s. Onde está o tempo?",
+    "en": "In a trace, the parent span takes 2 s and its only child 1.9 s. Where is the time?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "No pai",
+      "en": "In the parent"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O pai tem só 0,1 s próprio.",
+      "en": "The parent has only 0.1 s of its own."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No filho",
+      "en": "In the child"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o pai só esperou.",
+      "en": "Right: the parent just waited."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Este é o trace de uma reserva que levou **2,4 segundos**. Toque no trecho que é a causa da lentidão.",
+     "en": "This is the trace of a booking that took **2.4 seconds**. Tap the leg that causes the slowness."
+    }
+   ],
+   "bancada": {
+    "tipo": "trace",
+    "titulo": {
+     "pt": "Reserva 4417 · terça, 15h03",
+     "en": "Booking 4417 · Tuesday, 3:03 pm"
+    },
+    "total": 2400,
+    "spans": [
+     {
+      "id": "farol",
+      "nome": {
+       "pt": "farol: receber pedido",
+       "en": "lighthouse: receive request"
+      },
+      "servico": "farol",
+      "ini": 0,
+      "dur": 2400,
+      "fb": {
+       "pt": "O farol só espera as reservas responderem: o tempo dele é quase todo dos filhos.",
+       "en": "The lighthouse just waits for bookings to answer: almost all its time belongs to its children."
+      }
+     },
+     {
+      "id": "reservas",
+      "nome": {
+       "pt": "reservas: criar reserva",
+       "en": "bookings: create booking"
+      },
+      "servico": "reservas",
+      "ini": 10,
+      "dur": 2380,
+      "fb": {
+       "pt": "As reservas esperam o banco. Desça mais.",
+       "en": "Bookings wait for the database. Go deeper."
+      }
+     },
+     {
+      "id": "auth",
+      "nome": {
+       "pt": "identidade: conferir visitante",
+       "en": "identity: check visitor"
+      },
+      "servico": "identidade",
+      "ini": 20,
+      "dur": 45,
+      "fb": {
+       "pt": "Rápido: 45 ms.",
+       "en": "Fast: 45 ms."
+      }
+     },
+     {
+      "id": "banco",
+      "nome": {
+       "pt": "banco: buscar passeios livres",
+       "en": "database: find free tours"
+      },
+      "servico": "banco",
+      "ini": 70,
+      "dur": 2250,
+      "fb": {
+       "pt": "Isso: 2,25 s numa consulta só.",
+       "en": "Right: 2.25 s in a single query."
+      },
+      "attrs": {
+       "consulta": "SELECT … WHERE data = ? AND ilha = ?",
+       "linhas lidas": "4.200.000",
+       "índice": "nenhum"
+      }
+     },
+     {
+      "id": "fila",
+      "nome": {
+       "pt": "fila: pedir comprovante",
+       "en": "queue: request receipt"
+      },
+      "servico": "fila",
+      "ini": 2330,
+      "dur": 12,
+      "fb": {
+       "pt": "Rápido, e é assíncrono.",
+       "en": "Fast, and it's asynchronous."
+      }
+     }
+    ],
+    "alvo": "banco",
+    "instrucao": {
+     "pt": "Toque nos trechos para ver os detalhes. Meta: achar o trecho que causa a lentidão.",
+     "en": "Tap the legs to see their details. Goal: find the leg causing the slowness."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "achou",
+       "op": "=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O farol e as reservas parecem lentos porque esperam os filhos.",
+     "en": "The lighthouse and bookings look slow because they wait for their children."
+    },
+    {
+     "pt": "Qual é o trecho mais fundo que concentra o tempo? Leia os atributos dele.",
+     "en": "What's the deepest leg holding the time? Read its attributes."
+    },
+    {
+     "pt": "Exemplo resolvido: a consulta ao banco lê 4,2 milhões de linhas sem índice e leva 2,25 s.",
+     "en": "Worked example: the database query reads 4.2 million rows without an index and takes 2.25 s."
+    }
+   ],
+   "regra": {
+    "pt": "A causa está no span mais fundo que concentra o tempo; os pais só esperam.",
+    "en": "The cause lies in the deepest span holding the time; parents just wait."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Às 15h20 as reservas começaram a **falhar**. Este é o trace de uma falha.",
+     "en": "At 3:20 pm bookings started to **fail**. This is the trace of a failure."
+    }
+   ],
+   "bancada": {
+    "tipo": "trace",
+    "titulo": {
+     "pt": "Reserva 4502 · terça, 15h21 · erro",
+     "en": "Booking 4502 · Tuesday, 3:21 pm · error"
+    },
+    "total": 6200,
+    "spans": [
+     {
+      "id": "farol",
+      "nome": {
+       "pt": "farol: receber pedido",
+       "en": "lighthouse: receive request"
+      },
+      "servico": "farol",
+      "ini": 0,
+      "dur": 6200,
+      "fb": {
+       "pt": "O farol devolveu o erro que recebeu.",
+       "en": "The lighthouse returned the error it got."
+      },
+      "erro": true
+     },
+     {
+      "id": "reservas",
+      "nome": {
+       "pt": "reservas: criar reserva",
+       "en": "bookings: create booking"
+      },
+      "servico": "reservas",
+      "ini": 10,
+      "dur": 6180,
+      "fb": {
+       "pt": "As reservas falharam porque o pagamento falhou. Desça mais.",
+       "en": "Bookings failed because payment failed. Go deeper."
+      },
+      "erro": true
+     },
+     {
+      "id": "pag",
+      "nome": {
+       "pt": "pagamento: cobrar",
+       "en": "payment: charge"
+      },
+      "servico": "pagamento",
+      "ini": 60,
+      "dur": 6100,
+      "fb": {
+       "pt": "O pagamento repetiu a chamada três vezes. Quem não respondeu?",
+       "en": "Payment repeated the call three times. Who didn't answer?"
+      },
+      "erro": true
+     },
+     {
+      "id": "ext1",
+      "nome": {
+       "pt": "operadora: autorizar (tentativa 1)",
+       "en": "card processor: authorise (attempt 1)"
+      },
+      "servico": "operadora",
+      "ini": 80,
+      "dur": 2000,
+      "fb": {
+       "pt": "Isso: a operadora externa não respondeu em 2 s, e o pagamento repetiu mais duas vezes.",
+       "en": "Right: the external processor didn't answer within 2 s, and payment retried twice more."
+      },
+      "erro": true,
+      "attrs": {
+       "servidor": "operadora-externa",
+       "resultado": "tempo esgotado (2 s)"
+      }
+     },
+     {
+      "id": "ext2",
+      "nome": {
+       "pt": "operadora: autorizar (tentativa 2)",
+       "en": "card processor: authorise (attempt 2)"
+      },
+      "servico": "operadora",
+      "ini": 2090,
+      "dur": 2000,
+      "fb": {
+       "pt": "É a mesma operadora, de novo. A causa é ela; as tentativas só repetem o sintoma.",
+       "en": "It's the same processor, again. It's the cause; the attempts just repeat the symptom."
+      },
+      "erro": true,
+      "attrs": {
+       "servidor": "operadora-externa",
+       "resultado": "tempo esgotado (2 s)"
+      }
+     },
+     {
+      "id": "ext3",
+      "nome": {
+       "pt": "operadora: autorizar (tentativa 3)",
+       "en": "card processor: authorise (attempt 3)"
+      },
+      "servico": "operadora",
+      "ini": 4100,
+      "dur": 2000,
+      "fb": {
+       "pt": "É a mesma operadora, pela terceira vez.",
+       "en": "It's the same processor, for the third time."
+      },
+      "erro": true,
+      "attrs": {
+       "servidor": "operadora-externa",
+       "resultado": "tempo esgotado (2 s)"
+      }
+     }
+    ],
+    "alvo": [
+     "ext1",
+     "ext2",
+     "ext3"
+    ],
+    "instrucao": {
+     "pt": "Meta: achar o trecho que originou o erro.",
+     "en": "Goal: find the leg where the error started."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "achou",
+       "op": "=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O pagamento tenta 3 vezes, imediatamente, cada pedido que falha. O que isso faz com a operadora que já está lenta?",
+     "en": "Payment retries each failing request 3 times, immediately. What does that do to the already slow processor?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ajuda: com três tentativas seguidas, mais pedidos acabam passando e o visitante nem percebe",
+       "en": "It helps: with three tries in a row, more requests get through and the visitor doesn't notice"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Contra um serviço sobrecarregado, mais tentativas só aumentam a fila dele.",
+       "en": "Against an overloaded service, more attempts only lengthen its queue."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Triplica a carga sobre ela: as tentativas pioram o problema. Melhor esperar cada vez mais entre tentativas e parar de chamar por um tempo",
+       "en": "It triples the load on it: the retries make the problem worse. Better to wait longer each time between attempts and stop calling for a while"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: espera crescente entre tentativas e um disjuntor que para as chamadas por um tempo dão fôlego ao serviço que sofre.",
+       "en": "Right: increasing waits between attempts and a circuit breaker that pauses calls give the struggling service room to breathe."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: cada tentativa é independente e a API de pagamento escala sozinha para atender",
+       "en": "Nothing: each attempt is independent and the payment API scales on its own to cope"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Elas chegam todas no mesmo servidor, que já está sofrendo.",
+       "en": "They all land on the same server, which is already struggling."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Os spans vermelhos de cima só repassam o erro de baixo.",
+     "en": "The red spans at the top just pass on the error from below."
+    },
+    {
+     "pt": "O trecho que falhou primeiro é o mais fundo e mais antigo.",
+     "en": "The leg that failed first is the deepest and earliest."
+    },
+    {
+     "pt": "Exemplo resolvido: a operadora externa estourou o tempo; o pagamento repetiu 3 vezes, somando 6 s e triplicando a carga.",
+     "en": "Worked example: the external processor timed out; payment retried 3 times, adding up to 6 s and tripling the load."
+    }
+   ],
+   "regra": {
+    "pt": "Erro também desce: a causa é o span mais fundo que falhou primeiro. Tentativas imediatas multiplicam a carga de quem já sofre.",
+    "en": "Errors also travel down: the cause is the deepest span that failed first. Immediate retries multiply the load on whoever is already struggling."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "O incidente acabou. Capitão Brás quer o relatório.",
+     "en": "The incident is over. Captain Brás wants the report."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que deve ir no relatório pós-incidente?",
+     "en": "What should go into the post-incident report?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O nome de quem errou e a punição combinada, para a equipe levar a sério e não repetir",
+       "en": "The name of whoever slipped and the agreed penalty, so the team takes it seriously"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Procurar culpado faz as pessoas esconderem erros; o próximo incidente fica mais difícil de entender.",
+       "en": "Hunting for culprits makes people hide mistakes; the next incident gets harder to understand."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Linha do tempo, causa, impacto nos visitantes e ações para não repetir, sem procurar culpados",
+       "en": "Timeline, cause, impact on visitors and actions to prevent a repeat, without looking for culprits"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o objetivo é o sistema aprender, não punir quem estava de plantão.",
+       "en": "Right: the goal is for the system to learn, not to punish whoever was on call."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só um aviso curto de que “foi resolvido”, para não assustar os visitantes com detalhes",
+       "en": "Just a short note that “it was fixed”, so visitors aren't alarmed by details"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem causa e ações, o mesmo incidente volta.",
+       "en": "Without cause and actions, the same incident comes back."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que ajuda a evitar o próximo incidente?",
+     "en": "What helps prevent the next incident?"
+    },
+    {
+     "pt": "Quem esconderia erros se fosse punido?",
+     "en": "Who would hide mistakes if punished?"
+    },
+    {
+     "pt": "Exemplo resolvido: 15h03 lentidão (consulta sem índice); 15h20 falhas (operadora + tentativas); ações: criar índice, espera crescente e disjuntor no pagamento.",
+     "en": "Worked example: 3:03 pm slowness (unindexed query); 3:20 pm failures (processor + retries); actions: add index, increasing waits and a circuit breaker on payment."
+    }
+   ],
+   "regra": {
+    "pt": "Relatório pós-incidente sem culpados: linha do tempo, causa, impacto e ações.",
+    "en": "A blameless post-incident report: timeline, cause, impact and actions."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "falcon",
+  "pergunta": [
+   {
+    "pt": "Num restaurante, um prato demorou 50 minutos. O garçom levou 2 minutos, a cozinha 45 (dos quais 40 esperando o forno, ocupado com um bolo) e o caixa 3.",
+    "en": "At a restaurant, a dish took 50 minutes. The waiter took 2 minutes, the kitchen 45 (40 of them waiting for the oven, busy with a cake) and the till 3."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Pensando como num trace, qual é a causa da demora?",
+    "en": "Thinking like a trace, what caused the delay?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A cozinha inteira, que levou 45 minutos",
+      "en": "The whole kitchen, which took 45 minutes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A cozinha é o pai; dentro dela, 40 minutos foram do forno.",
+      "en": "The kitchen is the parent; inside it, 40 minutes belonged to the oven."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O forno ocupado: é o trecho mais fundo que concentra o tempo",
+      "en": "The busy oven: it's the deepest leg holding the time"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a cozinha só parece lenta porque esperou o forno.",
+      "en": "Right: the kitchen only looks slow because it waited for the oven."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O garçom, que levou o pedido",
+      "en": "The waiter, who took the order"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O garçom levou 2 minutos.",
+      "en": "The waiter took 2 minutes."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quem é o pai e quem é o filho?",
+    "en": "Who's the parent and who's the child?"
+   },
+   {
+    "pt": "Dentro dos 45 minutos da cozinha, onde ficou o tempo?",
+    "en": "Within the kitchen's 45 minutes, where did the time go?"
+   },
+   {
+    "pt": "Exemplo resolvido: o forno ocupado (40 min) é a causa; a cozinha só esperou.",
+    "en": "Worked example: the busy oven (40 min) is the cause; the kitchen just waited."
+   }
+  ],
+  "regra": {
+   "pt": "Desça até o trecho mais fundo que concentra o tempo, em qualquer processo.",
+   "en": "Go down to the deepest leg holding the time, in any process."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Pai lento, filho lento quase do mesmo tamanho. Onde investigar?",
+    "en": "Slow parent, slow child of almost the same length. Where to investigate?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "No filho",
+       "en": "In the child"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o pai só esperou.",
+       "en": "Right: the parent just waited."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No pai",
+       "en": "In the parent"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tempo próprio do pai é pequeno.",
+       "en": "The parent's own time is small."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "Repetir chamadas imediatamente para um serviço sobrecarregado…",
+    "en": "Immediately retrying calls to an overloaded service…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "piora: multiplica a carga dele",
+       "en": "makes it worse: it multiplies its load"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: espere cada vez mais entre tentativas.",
+       "en": "Right: wait longer each time between attempts."
+      }
+     },
+     {
+      "texto": {
+       "pt": "resolve: alguma vai passar",
+       "en": "fixes it: one will get through"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Contra sobrecarga, as tentativas aumentam a fila.",
+       "en": "Against overload, attempts lengthen the queue."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Trace = spans aninhados; o pai espera os filhos. A causa está no span mais fundo que concentra o tempo ou o erro; leia os atributos. Tentativas imediatas multiplicam a carga de quem sofre: espera crescente e disjuntor. Relatório pós-incidente sem culpados.",
+  "en": "Trace = nested spans; the parent waits for its children. The cause lies in the deepest span holding the time or the error; read its attributes. Immediate retries multiply the load on whoever is struggling: increasing waits and a circuit breaker. Blameless post-incident report."
+ }
+}

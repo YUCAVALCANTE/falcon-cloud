@@ -22,7 +22,7 @@ C = json.loads((RAIZ / "conteudo" / "cenario.json").read_text(encoding="utf-8"))
 ICONES = json.loads((RAIZ / "conteudo" / "icones.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
 a = lambda s: html.escape(str(s), quote=True)
-URL = f"https://yucavalcante.com/{S['slug']}/"
+URL = f"https://yucavalcante.com/{S['slug']}/ementa/"
 
 
 def T(txt, tag="span", cls="", attrs=""):
@@ -195,6 +195,7 @@ pagina = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
 <title>{e(S["seo"]["titulo"]["pt"])}</title>
 <meta name="description" content="{a(S["seo"]["desc"]["pt"])}">
@@ -215,7 +216,7 @@ pagina = f'''<!doctype html>
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{S["fontes"]["google"]}&display=swap" rel="stylesheet">
@@ -250,8 +251,8 @@ pagina = f'''<!doctype html>
         <p class="slogan" lang="en">{e(S["slogan"])}</p>
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="hero-acoes">
-          <a class="btn primario" href="#jornada">{T(L("Ver a ementa", "See the syllabus"))}</a>
-          <span class="status"><i aria-hidden="true"></i>{T(L("Em desenho · jogo ainda não disponível", "In design · game not available yet"))}</span>
+          <a class="btn primario" href="../">{T(L("Jogar agora", "Play now"))}</a>
+          <a class="btn" href="#jornada">{T(L("Ver a ementa", "See the syllabus"))}</a>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>

@@ -1,0 +1,523 @@
+{
+ "id": "objeto-bloco-ou-arquivo",
+ "mundo": "03",
+ "quem": "lina",
+ "titulo": {
+  "pt": "Objeto, bloco ou arquivo",
+  "en": "Object, block or file"
+ },
+ "seo": {
+  "slug": "armazenamento-objeto-bloco-arquivo",
+  "titulo": {
+   "pt": "Armazenamento em nuvem: objeto, bloco ou arquivo? Aula grátis",
+   "en": "Cloud storage: object, block or file? Free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda quando usar armazenamento de objetos, discos em bloco e sistemas de arquivos compartilhados, pelo jeito de acesso: quem lê, quantas vezes e com que velocidade.",
+   "en": "Learn when to use object storage, block disks and shared file systems, by access pattern: who reads, how often and how fast."
+  }
+ },
+ "abertura": {
+  "pt": "O arquivo de Cirrus está uma bagunça: fotos, o banco de dados das reservas e os documentos da equipe, tudo no mesmo lugar. Lina quer jogar tudo no armazenamento mais barato. Falcon pergunta primeiro: como cada coisa é lida?",
+  "en": "The Cirrus archive is a mess: photos, the booking database and the team's documents, all in the same place. Lina wants to throw everything into the cheapest storage. Falcon asks first: how is each thing read?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A nuvem oferece três tipos principais de armazenamento, e a escolha depende do **jeito de acesso**. **Objetos** guardam arquivos inteiros, cada um com um endereço, lidos pela rede: barato, quase infinito e ótimo para fotos, vídeos e cópias de segurança.",
+    "en": "The cloud offers three main kinds of storage, and the choice depends on the **access pattern**. **Objects** store whole files, each with an address, read over the network: cheap, almost unlimited and great for photos, videos and backups."
+   },
+   {
+    "pt": "**Bloco** é um disco ligado a uma máquina: lento para compartilhar, mas rápido para mudar pedacinhos o tempo todo, como faz um banco de dados. **Arquivo compartilhado** é uma pasta que várias máquinas abrem ao mesmo tempo.",
+    "en": "**Block** is a disk attached to one machine: awkward to share, but fast for changing small pieces all the time, as a database does. **Shared file** storage is a folder that many machines open at once."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Armazenamento de objetos",
+     "en": "Object storage"
+    },
+    "def": {
+     "pt": "Arquivos inteiros guardados com um nome único, lidos e gravados pela rede, de uma vez.",
+     "en": "Whole files stored under a unique name, read and written over the network in one go."
+    },
+    "dia": {
+     "pt": "Um depósito de caixas etiquetadas.",
+     "en": "A warehouse of labelled boxes."
+    },
+    "reserva": {
+     "pt": "O cofre das fotos dos visitantes.",
+     "en": "The visitors' photo vault."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Armazenamento em bloco",
+     "en": "Block storage"
+    },
+    "def": {
+     "pt": "Um disco virtual ligado a uma máquina, que lê e grava pedaços pequenos com baixa latência.",
+     "en": "A virtual disk attached to one machine, reading and writing small pieces with low latency."
+    },
+    "dia": {
+     "pt": "O HD do seu computador.",
+     "en": "Your computer's hard drive."
+    },
+    "reserva": {
+     "pt": "O disco onde mora o banco das reservas.",
+     "en": "The disk holding the bookings database."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Arquivo compartilhado",
+     "en": "Shared file storage"
+    },
+    "def": {
+     "pt": "Um sistema de pastas que várias máquinas montam e usam ao mesmo tempo.",
+     "en": "A folder system that many machines mount and use at the same time."
+    },
+    "dia": {
+     "pt": "A pasta de rede do escritório.",
+     "en": "The office's network drive."
+    },
+    "reserva": {
+     "pt": "A biblioteca que todas as torres consultam.",
+     "en": "The library every tower consults."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Latência",
+     "en": "Latency"
+    },
+    "def": {
+     "pt": "O tempo de espera entre pedir um dado e recebê-lo.",
+     "en": "The waiting time between asking for data and receiving it."
+    },
+    "dia": {
+     "pt": "A demora entre apertar o botão e o elevador chegar.",
+     "en": "The wait between pressing the button and the lift arriving."
+    },
+    "reserva": {
+     "pt": "O tempo de voo de um pedido entre ilhas.",
+     "en": "A request's flight time between islands."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um aplicativo de receitas tem: fotos dos pratos, o banco de dados das receitas e uma pasta de modelos que todos os servidores usam.",
+    "en": "A recipe app has: photos of dishes, the recipe database and a folder of templates every server uses."
+   },
+   "passos": [
+    {
+     "pt": "Fotos: lidas inteiras, muitas, baratas de guardar → **objeto**.",
+     "en": "Photos: read whole, many of them, cheap to store → **object**."
+    },
+    {
+     "pt": "Banco de dados: muda pedacinhos o tempo todo e precisa de rapidez → **bloco**.",
+     "en": "Database: changes small pieces all the time and needs speed → **block**."
+    },
+    {
+     "pt": "Pasta de modelos usada por todos os servidores ao mesmo tempo → **arquivo compartilhado**.",
+     "en": "Template folder used by every server at once → **shared file**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Pergunte como o dado é lido: inteiro e pela rede, em pedacinhos e rápido, ou por muitos ao mesmo tempo.",
+    "en": "Ask how the data is read: whole and over the network, in small fast pieces, or by many at once."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Onde guardar milhões de fotos que são lidas inteiras pelo site?",
+    "en": "Where should millions of photos read whole by the website go?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um disco em bloco",
+      "en": "A block disk"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Disco em bloco fica preso a uma máquina e custa mais por gigabyte.",
+      "en": "A block disk is tied to one machine and costs more per gigabyte."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Armazenamento de objetos",
+      "en": "Object storage"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: barato, enorme e feito para arquivos inteiros.",
+      "en": "Right: cheap, huge and made for whole files."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Separe o que está no arquivo de Cirrus pelo jeito de acesso.",
+     "en": "Sort what's in the Cirrus archive by access pattern."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Arquivo de Cirrus",
+     "en": "Cirrus archive"
+    },
+    "categorias": [
+     {
+      "id": "obj",
+      "texto": {
+       "pt": "Objeto",
+       "en": "Object"
+      }
+     },
+     {
+      "id": "bloco",
+      "texto": {
+       "pt": "Bloco (disco)",
+       "en": "Block (disk)"
+      }
+     },
+     {
+      "id": "arq",
+      "texto": {
+       "pt": "Arquivo compartilhado",
+       "en": "Shared file"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Fotos enviadas pelos visitantes, mostradas no site",
+       "en": "Photos uploaded by visitors, shown on the website"
+      },
+      "certa": "obj",
+      "fb": {
+       "pt": "Arquivos inteiros, muitos, lidos pela rede: objeto.",
+       "en": "Whole files, many of them, read over the network: object."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O banco de dados das reservas, que muda a cada segundo",
+       "en": "The bookings database, which changes every second"
+      },
+      "certa": "bloco",
+      "fb": {
+       "pt": "Banco de dados grava pedacinhos o tempo todo e precisa de baixa latência: disco em bloco.",
+       "en": "A database writes small pieces constantly and needs low latency: a block disk."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma pasta de mapas que todas as torres leem ao mesmo tempo",
+       "en": "A folder of maps every tower reads at once"
+      },
+      "certa": "arq",
+      "fb": {
+       "pt": "Várias máquinas usando a mesma pasta: arquivo compartilhado.",
+       "en": "Many machines using the same folder: shared file storage."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cópias de segurança mensais, guardadas por anos",
+       "en": "Monthly backups, kept for years"
+      },
+      "certa": "obj",
+      "fb": {
+       "pt": "Arquivos inteiros, raramente lidos, guardados por muito tempo: objeto (de preferência numa classe fria).",
+       "en": "Whole files, rarely read, kept for a long time: object (ideally in a cold class)."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O dado é lido inteiro ou em pedacinhos?",
+     "en": "Is the data read whole or in small pieces?"
+    },
+    {
+     "pt": "Quantas máquinas usam o mesmo dado ao mesmo tempo?",
+     "en": "How many machines use the same data at once?"
+    },
+    {
+     "pt": "Exemplo resolvido: fotos e cópias → objeto; banco → bloco; pasta usada por todas as torres → arquivo compartilhado.",
+     "en": "Worked example: photos and backups → object; database → block; folder used by every tower → shared file."
+    }
+   ],
+   "regra": {
+    "pt": "Inteiro pela rede → objeto. Pedacinhos rápidos numa máquina → bloco. Muitas máquinas na mesma pasta → arquivo.",
+    "en": "Whole over the network → object. Fast small pieces on one machine → block. Many machines in one folder → file."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Lina quer pôr o banco de dados das reservas no armazenamento de objetos, “que é o mais barato”.",
+     "en": "Lina wants to put the bookings database in object storage, “since it's the cheapest”."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O que vai acontecer com o banco num armazenamento de objetos?",
+     "en": "What will happen to the database in object storage?"
+    },
+    "opcoes": [
+     {
+      "pt": "Vai funcionar igual e mais barato",
+      "en": "It'll work the same and cheaper"
+     },
+     {
+      "pt": "Vai ficar lento ou nem funcionar: cada mudança pequena exigiria regravar o arquivo inteiro",
+      "en": "It'll be slow or not work at all: every small change would mean rewriting the whole file"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Objetos são gravados inteiros. Um banco muda pedacinhos milhares de vezes por segundo; precisa de um disco em bloco.",
+     "en": "Objects are written whole. A database changes small pieces thousands of times a second; it needs a block disk."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que responder para a Lina?",
+     "en": "What should we tell Lina?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Pode pôr, o provedor se vira",
+       "en": "Go ahead, the provider will cope"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O provedor não muda a natureza do armazenamento de objetos.",
+       "en": "The provider doesn't change what object storage is."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Banco de dados fica num disco em bloco; objetos servem para as cópias de segurança dele",
+       "en": "The database lives on a block disk; objects are for its backups"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada coisa no tipo que combina com o acesso, e o barato entra onde serve.",
+       "en": "Right: each thing in the type that fits its access, and the cheap option goes where it fits."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Arquivo compartilhado, para todas as torres verem",
+       "en": "Shared file storage, so every tower can see it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Bancos de dados não devem ser abertos por várias máquinas pela pasta; isso corrompe os dados.",
+       "en": "Databases shouldn't be opened by many machines through a folder; that corrupts data."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Como um banco de dados grava: arquivos inteiros ou pedacinhos?",
+     "en": "How does a database write: whole files or small pieces?"
+    },
+    {
+     "pt": "E onde o barato do objeto ajuda o banco?",
+     "en": "And where does cheap object storage help the database?"
+    },
+    {
+     "pt": "Exemplo resolvido: banco no bloco; cópias de segurança do banco no objeto.",
+     "en": "Worked example: database on block; database backups in object storage."
+    }
+   ],
+   "regra": {
+    "pt": "O mais barato só é econômico quando combina com o jeito de acesso.",
+    "en": "The cheapest option is only economical when it fits the access pattern."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "As fotos antigas somam **1.000 GB** e quase ninguém abre. Na classe quente custam **0,02 crédito por GB ao mês**; na classe fria, **0,004**.",
+     "en": "The old photos add up to **1,000 GB** and almost nobody opens them. In the hot class they cost **0.02 credit per GB a month**; in the cold class, **0.004**."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos créditos por mês economizamos levando as fotos antigas para a classe fria?",
+     "en": "How many credits a month do we save by moving the old photos to the cold class?"
+    },
+    "valor": 16,
+    "tol": 0.01,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 20,
+      "tol": 0.01,
+      "fb": {
+       "pt": "20 é o custo atual na classe quente. Falta descontar o que a fria cobra.",
+       "en": "20 is the current cost in the hot class. You still need to subtract what the cold class charges."
+      }
+     },
+     {
+      "valor": 4,
+      "tol": 0.01,
+      "fb": {
+       "pt": "4 é o novo custo na classe fria. A pergunta é quanto se economiza.",
+       "en": "4 is the new cost in the cold class. The question is how much is saved."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Calcule o custo atual: 1.000 × 0,02.",
+     "en": "Work out the current cost: 1,000 × 0.02."
+    },
+    {
+     "pt": "Calcule o custo novo: 1.000 × 0,004. Depois subtraia.",
+     "en": "Work out the new cost: 1,000 × 0.004. Then subtract."
+    },
+    {
+     "pt": "Exemplo resolvido: 20 − 4 = 16 créditos por mês.",
+     "en": "Worked example: 20 − 4 = 16 credits a month."
+    }
+   ],
+   "regra": {
+    "pt": "Dado pouco lido vai para a classe fria: paga-se menos para guardar e mais (e mais devagar) para ler.",
+    "en": "Rarely read data goes to the cold class: less to store, more (and slower) to read."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Um hospital guarda exames de imagem: os da última semana são abertos várias vezes ao dia pelos médicos; os de anos atrás, quase nunca, mas precisam existir por lei.",
+    "en": "A hospital stores imaging scans: those from the last week are opened several times a day by doctors; those from years ago almost never, but must exist by law."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual plano faz sentido?",
+    "en": "Which plan makes sense?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Recentes em objeto na classe quente; antigos movidos automaticamente para a classe fria",
+      "en": "Recent ones in object storage, hot class; old ones moved automatically to the cold class"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: uma regra de ciclo de vida move os exames com o tempo.",
+      "en": "Right: a lifecycle rule moves the scans over time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tudo na classe quente, para qualquer foto abrir na hora, mesmo as de anos atrás",
+      "en": "Everything in the hot class, so any photo opens instantly, even years-old ones"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Garante, mas paga caro para guardar anos de exames que ninguém abre.",
+      "en": "Safe, but it pays a lot to keep years of scans nobody opens."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tudo na classe fria, que é mais barata, aceitando que as fotos novas demorem a abrir",
+      "en": "Everything in the cold class, which is cheaper, accepting that new photos open slowly"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os médicos abririam os recentes devagar e pagariam por cada leitura.",
+      "en": "Doctors would open recent ones slowly and pay for every read."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Os exames têm o mesmo jeito de acesso a vida toda?",
+    "en": "Do the scans have the same access pattern their whole life?"
+   },
+   {
+    "pt": "Recentes: lidos muito. Antigos: guardados.",
+    "en": "Recent: read a lot. Old: kept."
+   },
+   {
+    "pt": "Exemplo resolvido: regra de ciclo de vida — após 30 dias, mover para a classe fria.",
+    "en": "Worked example: lifecycle rule — after 30 days, move to the cold class."
+   }
+  ],
+  "regra": {
+   "pt": "O acesso muda com a idade do dado: regras de ciclo de vida movem cada coisa para a classe certa.",
+   "en": "Access changes as data ages: lifecycle rules move each thing to the right class."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "lina",
+   "pergunta": {
+    "pt": "Onde mora o banco de dados de um sistema?",
+    "en": "Where does a system's database live?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Num disco em bloco",
+       "en": "On a block disk"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: pedacinhos rápidos.",
+       "en": "Right: fast small pieces."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No armazenamento de objetos",
+       "en": "In object storage"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Objeto é para arquivos inteiros; lá vão as cópias do banco.",
+       "en": "Object storage is for whole files; the database's backups go there."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Objeto: arquivos inteiros pela rede, barato e enorme. Bloco: disco de uma máquina, rápido para pedacinhos (bancos de dados). Arquivo compartilhado: uma pasta para muitas máquinas. Dado pouco lido vai para a classe fria.",
+  "en": "Object: whole files over the network, cheap and huge. Block: one machine's disk, fast for small pieces (databases). Shared file: one folder for many machines. Rarely read data goes to the cold class."
+ }
+}

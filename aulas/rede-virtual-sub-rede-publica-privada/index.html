@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Rede virtual na nuvem: sub-rede pública e privada, firewall e regiões (aula grátis) · Falcon.cloud</title>
+<meta name="description" content="Monte uma topologia segura: o que fica na sub-rede pública, o que fica escondido na privada, regras de firewall por origem e quando escolher outra região.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/rede-virtual-sub-rede-publica-privada/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rede virtual na nuvem: sub-rede pública e privada, firewall e regiões (aula grátis)">
+<meta property="og:description" content="Monte uma topologia segura: o que fica na sub-rede pública, o que fica escondido na privada, regras de firewall por origem e quando escolher outra região.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/rede-virtual-sub-rede-publica-privada/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Rede virtual na nuvem: sub-rede pública e privada, firewall e regiões (aula grátis)",
+  "description": "Monte uma topologia segura: o que fica na sub-rede pública, o que fica escondido na privada, regras de firewall por origem e quando escolher outra região.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/rede-virtual-sub-rede-publica-privada/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Rede virtual",
+   "Sub-rede pública e privada",
+   "Firewall (grupo de segurança)"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Rede virtual na nuvem",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/rede-virtual-sub-rede-publica-privada/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-rede-das-ilhas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Network</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · Regiões, zonas, redes e identidade</p>
+    <h1>Rede virtual na nuvem: sub-rede pública e privada, firewall e regiões (aula grátis)</h1>
+    <p class="lead">Monte uma topologia segura: o que fica na sub-rede pública, o que fica escondido na privada, regras de firewall por origem e quando escolher outra região.</p>
+    <p><a class="cta" href="../../#/licao/a-rede-das-ilhas">Praticar esta aula jogando: “A rede das ilhas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Na nuvem, você desenha a sua própria <strong>rede virtual</strong> e a divide em <strong>sub-redes</strong>. Numa <strong>sub-rede pública</strong>, as máquinas podem receber pedidos da internet. Numa <strong>sub-rede privada</strong>, não: só outras máquinas da sua rede falam com elas.</p>
+      <p>A regra de ouro: na pública fica só a <strong>porta de entrada</strong> (o balanceador). Aplicação e banco ficam na privada. E cada porta aberta tem um <strong>firewall</strong> dizendo de onde aceita conexão: “só das instâncias da aplicação” é muito melhor que “de qualquer lugar”.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Rede virtual</dt><dd><p>Uma rede privada sua, desenhada dentro da nuvem do provedor.</p><p class="ex"><span>No dia a dia:</span> O terreno murado de um condomínio.</p><p class="ex"><span>Em Cirrus:</span> As pontes internas entre as torres de Cirrus.</p></dd></div>
+        <div class="termo"><dt>Sub-rede pública e privada</dt><dd><p>Pública: alcançável da internet. Privada: só da sua própria rede.</p><p class="ex"><span>No dia a dia:</span> A recepção do prédio e os andares com crachá.</p><p class="ex"><span>Em Cirrus:</span> O cais de visitantes e as torres internas.</p></dd></div>
+        <div class="termo"><dt>Firewall (grupo de segurança)</dt><dd><p>Regras que dizem quais conexões entram e saem, por porta e por origem.</p><p class="ex"><span>No dia a dia:</span> O porteiro com a lista de quem pode subir.</p><p class="ex"><span>Em Cirrus:</span> Os guardas de cada passarela.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um aplicativo de delivery tem balanceador, servidores da aplicação e banco.</p>
+      <ol>
+        <li>Balanceador na sub-rede pública, aceitando a porta do site (443) de qualquer lugar.</li>
+        <li>Servidores na privada, aceitando conexões só do balanceador.</li>
+        <li>Banco na privada, aceitando a porta do banco só dos servidores.</li>
+      </ol>
+      <p class="conclusao">Cada camada só fala com a vizinha. Da internet, só se enxerga a porta de entrada.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Rede virtual dividida em sub-redes: na pública, só a porta de entrada; aplicação e banco na privada. Firewall por origem: cada porta aberta só para quem precisa. Região se escolhe por lei, latência e custo; zonas dão resiliência dentro da região.</p>
+      <ul>
+        <li>Na pública, só a porta de entrada; todo o resto na privada.</li>
+        <li>Firewall por origem: abra cada porta só para quem precisa dela.</li>
+        <li>Região se escolhe por lei, latência e custo; zonas dão resiliência sem sair da região.</li>
+        <li>Não exponha o que só você usa: entre por dentro.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-rede-das-ilhas">Jogar “A rede das ilhas”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Cloud virtual network: public and private subnets, firewalls and regions (free lesson)</summary>
+      <div>
+        <p>Build a secure topology: what goes in the public subnet, what stays hidden in the private one, firewall rules by source and when to pick another region.</p>
+        <p>In the cloud, you draw your own <strong>virtual network</strong> and divide it into <strong>subnets</strong>. In a <strong>public subnet</strong>, machines can receive requests from the internet. In a <strong>private subnet</strong>, they can&#x27;t: only other machines on your network talk to them.</p>
+        <p>The golden rule: only the <strong>front door</strong> (the load balancer) goes in the public subnet. Application and database stay private. And every open port has a <strong>firewall</strong> saying where it accepts connections from: “only from the application instances” is far better than “from anywhere”.</p>
+        <p class="regra">A virtual network split into subnets: only the front door in public; application and database in private. Firewall by source: each port open only to whoever needs it. Choose regions by law, latency and cost; zones give resilience inside the region.</p>
+        <p><a href="../../?lang=en#/licao/a-rede-das-ilhas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li aria-current="page"><span>Mundo 04 · Rede virtual na nuvem</span></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

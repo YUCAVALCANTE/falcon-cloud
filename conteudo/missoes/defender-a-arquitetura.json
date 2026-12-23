@@ -1,0 +1,502 @@
+{
+ "id": "defender-a-arquitetura",
+ "mundo": "12",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "Defender a arquitetura",
+  "en": "Defending the architecture"
+ },
+ "seo": {
+  "slug": "registro-de-decisao-de-arquitetura-adr",
+  "titulo": {
+   "pt": "Como documentar e defender uma arquitetura de nuvem (registro de decisão): aula grátis",
+   "en": "How to document and defend a cloud architecture (decision record): free lesson"
+  },
+  "descricao": {
+   "pt": "Justifique escolhas de arquitetura com evidências, escreva um registro de decisão (contexto, decisão, alternativas, consequências) e responda às perguntas difíceis de uma revisão.",
+   "en": "Justify architecture choices with evidence, write a decision record (context, decision, alternatives, consequences) and answer the hard questions of a review."
+  }
+ },
+ "abertura": {
+  "pt": "Amanhã é a revisão anual de Cirrus. Capitão Brás é famoso por três perguntas que derrubam qualquer apresentação: “e o banco? quanto custa? alguém testou a restauração?”. Falcon ajuda Lina a preparar as respostas.",
+  "en": "Tomorrow is Cirrus's annual review. Captain Brás is famous for three questions that topple any presentation: “what about the database? how much does it cost? has anyone tested the restore?”. Falcon helps Lina prepare the answers."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma arquitetura não está pronta quando funciona: está pronta quando dá para **explicar por que é assim**. Justificativa boa liga cada escolha a um **requisito** e a uma **evidência**: um número, um teste, uma medição. “Achamos melhor” não é justificativa.",
+    "en": "An architecture isn't finished when it works: it's finished when you can **explain why it's like that**. A good justification links each choice to a **requirement** and to **evidence**: a number, a test, a measurement. “We thought it was better” isn't a justification."
+   },
+   {
+    "pt": "O jeito clássico de guardar isso é o **registro de decisão de arquitetura**: um texto curto com **contexto** (o problema e os requisitos), **decisão**, **alternativas** consideradas e **consequências** (o que se ganha, o que se perde e o que vigiar). Quem chegar daqui a um ano entende sem precisar perguntar.",
+    "en": "The classic way to keep this is the **architecture decision record**: a short text with **context** (the problem and requirements), the **decision**, the **alternatives** considered and the **consequences** (what's gained, what's lost and what to watch). Whoever arrives a year from now understands without having to ask."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Registro de decisão (ADR)",
+     "en": "Decision record (ADR)"
+    },
+    "def": {
+     "pt": "Documento curto que registra uma decisão de arquitetura, o porquê e as alternativas.",
+     "en": "A short document recording an architecture decision, the why and the alternatives."
+    },
+    "dia": {
+     "pt": "A ata de uma reunião de condomínio.",
+     "en": "The minutes of a residents' meeting."
+    },
+    "reserva": {
+     "pt": "O caderno de decisões do conselho de Cirrus.",
+     "en": "Cirrus council's decisions book."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Evidência",
+     "en": "Evidence"
+    },
+    "def": {
+     "pt": "Um fato verificável que sustenta a escolha: número, teste, medição.",
+     "en": "A verifiable fact supporting the choice: a number, a test, a measurement."
+    },
+    "dia": {
+     "pt": "O laudo do mecânico, não “acho que é o motor”.",
+     "en": "The mechanic's report, not “I think it's the engine”."
+    },
+    "reserva": {
+     "pt": "“Restauração ensaiada em 2 h 40.”",
+     "en": "“Restore rehearsed in 2 h 40.”"
+    }
+   },
+   {
+    "termo": {
+     "pt": "Consequência",
+     "en": "Consequence"
+    },
+    "def": {
+     "pt": "O que a decisão traz de bom, de ruim e de risco a vigiar.",
+     "en": "What the decision brings: good, bad and risks to watch."
+    },
+    "dia": {
+     "pt": "Casa maior: mais espaço, mais limpeza.",
+     "en": "A bigger house: more space, more cleaning."
+    },
+    "reserva": {
+     "pt": "Duas zonas: mais resiliência, conta maior.",
+     "en": "Two zones: more resilience, a bigger bill."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma equipe decide usar uma fila para os e-mails de confirmação.",
+    "en": "A team decides to use a queue for confirmation emails."
+   },
+   "passos": [
+    {
+     "pt": "Contexto: picos de 10 vezes o normal derrubavam o envio; o requisito é não perder e-mails.",
+     "en": "Context: peaks of 10 times normal knocked sending over; the requirement is to lose no emails."
+    },
+    {
+     "pt": "Decisão: fila com trabalhadores. Alternativa: 10 vezes mais servidores (custo 6 vezes maior).",
+     "en": "Decision: a queue with workers. Alternative: 10 times more servers (6 times the cost)."
+    },
+    {
+     "pt": "Consequência: e-mails podem chegar até 20 minutos depois no pico; vigiar o tamanho da fila.",
+     "en": "Consequence: emails may arrive up to 20 minutes late at peak; watch the queue size."
+    }
+   ],
+   "conclusao": {
+    "pt": "Contexto, decisão, alternativas, consequências: quatro partes, cada uma com evidência.",
+    "en": "Context, decision, alternatives, consequences: four parts, each with evidence."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual frase é uma justificativa com evidência?",
+    "en": "Which sentence is a justification with evidence?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "“Duas zonas porque o SLO é 99,9% e uma zona só fez 99,4% no ano passado”",
+      "en": "“Two zones because the SLO is 99.9% and a single zone managed 99.4% last year”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: requisito + medição.",
+      "en": "Right: requirement + measurement."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Duas zonas porque é o padrão do mercado”",
+      "en": "“Two zones because it's the industry standard”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não diz por que serve a este serviço.",
+      "en": "It doesn't say why it suits this service."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Lina escreveu as frases da apresentação. Separe as que se sustentam das que vão cair na revisão.",
+     "en": "Lina wrote the presentation's sentences. Sort the ones that hold up from the ones that will fall in the review."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Frases da apresentação",
+     "en": "Presentation sentences"
+    },
+    "categorias": [
+     {
+      "id": "evid",
+      "texto": {
+       "pt": "Justificativa com evidência",
+       "en": "Justification with evidence"
+      }
+     },
+     {
+      "id": "opin",
+      "texto": {
+       "pt": "Opinião sem evidência",
+       "en": "Opinion without evidence"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "“Réplica do banco em outra zona porque o RPO exigido é de 5 minutos e o backup sozinho perde até 6 horas.”",
+       "en": "“Database replica in another zone because the required RPO is 5 minutes and the backup alone loses up to 6 hours.”"
+      },
+      "certa": "evid",
+      "fb": {
+       "pt": "Liga a escolha a um requisito e a um número.",
+       "en": "It links the choice to a requirement and a number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Usamos funções porque é mais moderno.”",
+       "en": "“We use functions because it's more modern.”"
+      },
+      "certa": "opin",
+      "fb": {
+       "pt": "Moderno não é requisito. Qual problema isso resolve, e quanto custa?",
+       "en": "Modern isn't a requirement. Which problem does it solve, and at what cost?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "“A restauração foi ensaiada no dia 3: levou 2 h 40, dentro do RTO de 4 horas.”",
+       "en": "“The restore was rehearsed on the 3rd: it took 2 h 40, within the 4-hour RTO.”"
+      },
+      "certa": "evid",
+      "fb": {
+       "pt": "Teste real, número medido, requisito citado.",
+       "en": "A real test, a measured number, the requirement cited."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Acho que o custo está razoável.”",
+       "en": "“I think the cost is reasonable.”"
+      },
+      "certa": "opin",
+      "fb": {
+       "pt": "Razoável comparado a quê? Falta o orçamento e o número.",
+       "en": "Reasonable compared with what? The budget and the number are missing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“A fila segura picos de 900 pedidos por segundo com 5 trabalhadores e espera máxima de 72 minutos, simulada com a curva da Feira.”",
+       "en": "“The queue holds peaks of 900 requests per second with 5 workers and a maximum wait of 72 minutes, simulated with the Fair's curve.”"
+      },
+      "certa": "evid",
+      "fb": {
+       "pt": "Simulação com dados reais do problema.",
+       "en": "A simulation with the problem's real data."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A frase cita um requisito? Traz um número, um teste ou uma medição?",
+     "en": "Does the sentence cite a requirement? Does it bring a number, a test or a measurement?"
+    },
+    {
+     "pt": "“Moderno”, “acho” e “razoável” são opiniões.",
+     "en": "“Modern”, “I think” and “reasonable” are opinions."
+    },
+    {
+     "pt": "Exemplo resolvido: réplica, restauração e fila → evidência; funções “modernas” e custo “razoável” → opinião.",
+     "en": "Worked example: replica, restore and queue → evidence; “modern” functions and “reasonable” cost → opinion."
+    }
+   ],
+   "regra": {
+    "pt": "Justificativa = requisito + evidência. Sem os dois, é opinião.",
+    "en": "Justification = requirement + evidence. Without both, it's opinion."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Falcon quer que a decisão das duas zonas fique registrada para quem chegar daqui a um ano.",
+     "en": "Falcon wants the two-zone decision recorded for whoever arrives a year from now."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual registro de decisão está completo?",
+     "en": "Which decision record is complete?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Decidimos usar duas zonas e um balanceador regional, porque é o padrão recomendado pelo provedor.”",
+       "en": "“We decided on two zones and a regional load balancer, because it's the provider's recommended pattern.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Só a decisão: quem chegar não sabe por quê, nem o que foi descartado.",
+       "en": "Only the decision: newcomers won't know why, or what was ruled out."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O diagrama completo da arquitetura, com todas as peças, as zonas e as setas, sem texto explicando",
+       "en": "The full architecture diagram, with every part, the zones and the arrows, and no text explaining it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O diagrama mostra o quê, não o porquê nem as alternativas.",
+       "en": "The diagram shows what, not why or the alternatives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Contexto (queda da zona A, SLO de 99,9%), decisão (duas zonas, réplica com failover, balanceador regional), alternativas (uma zona; duas regiões) e consequências (custo de 920 por mês; vigiar a troca do banco)",
+       "en": "Context (zone A outage, 99.9% SLO), decision (two zones, replica with failover, regional load balancer), alternatives (one zone; two regions) and consequences (920 a month; watch the database switchover)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: as quatro partes, com números.",
+       "en": "Right: all four parts, with numbers."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem chegar daqui a um ano precisa saber o quê?",
+     "en": "What does someone arriving a year from now need to know?"
+    },
+    {
+     "pt": "Contexto, decisão, alternativas, consequências.",
+     "en": "Context, decision, alternatives, consequences."
+    },
+    {
+     "pt": "Exemplo resolvido: o registro com as quatro partes e números.",
+     "en": "Worked example: the record with all four parts and numbers."
+    }
+   ],
+   "regra": {
+    "pt": "Registro de decisão: contexto, decisão, alternativas e consequências.",
+    "en": "Decision record: context, decision, alternatives and consequences."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Na revisão, o Capitão Brás faz as três perguntas de sempre: **e o banco? quanto custa? alguém testou a restauração?**",
+     "en": "In the review, Captain Brás asks his usual three questions: **what about the database? how much does it cost? has anyone tested the restore?**"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual resposta defende a arquitetura?",
+     "en": "Which answer defends the architecture?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Está tudo na nuvem, num provedor grande que garante 99,99%; se a zona cair, ele resolve por nós e ainda devolve parte da conta.”",
+       "en": "“It's all in the cloud, with a big provider guaranteeing 99.99%; if the zone falls, they sort it out for us and even refund part of the bill.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Responsabilidade compartilhada: banco, custo e restauração são nossos.",
+       "en": "Shared responsibility: database, cost and restore are ours."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Seguimos todas as boas práticas do guia de arquitetura do provedor, com várias zonas, réplicas e backups, então está tudo certo.”",
+       "en": "“We followed every best practice in the provider's architecture guide, with several zones, replicas and backups, so everything's fine.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Boas práticas sem número não respondem nenhuma das três perguntas.",
+       "en": "Best practice without numbers answers none of the three questions."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“O banco tem réplica em outra zona com failover, testado na simulação de queda da zona B. Custa 920 por mês, dentro do teto de 1.000. A restauração foi ensaiada no dia 3 e levou 2 h 40, dentro do RTO de 4 h.”",
+       "en": "“The database has a replica in another zone with failover, tested in the zone B outage simulation. It costs 920 a month, within the 1,000 ceiling. The restore was rehearsed on the 3rd and took 2 h 40, within the 4 h RTO.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada pergunta respondida com requisito e evidência.",
+       "en": "Right: every question answered with a requirement and evidence."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada pergunta: qual requisito, qual evidência?",
+     "en": "For each question: which requirement, which evidence?"
+    },
+    {
+     "pt": "Banco: réplica e failover testados. Custo: número e teto. Restauração: ensaio com tempo medido.",
+     "en": "Database: replica and failover tested. Cost: number and ceiling. Restore: rehearsal with time measured."
+    },
+    {
+     "pt": "Exemplo resolvido: a resposta que cita réplica testada, 920 de 1.000 e ensaio de 2 h 40.",
+     "en": "Worked example: the answer citing a tested replica, 920 of 1,000 and a 2 h 40 rehearsal."
+    }
+   ],
+   "regra": {
+    "pt": "Defender é responder cada pergunta com requisito e evidência, sem jogar a responsabilidade para o provedor.",
+    "en": "Defending means answering each question with a requirement and evidence, without passing responsibility to the provider."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Num condomínio, a síndica propõe comprar um gerador. Um morador pergunta: “para quê? quanto custa? alguém testou?”.",
+    "en": "In a residents' association, the chair proposes buying a generator. A resident asks: “what for? how much? has anyone tested it?”."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual resposta defende melhor a proposta?",
+    "en": "Which answer best defends the proposal?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "“Todo condomínio bom da cidade já tem gerador, e o prédio vizinho instalou um no ano passado; não podemos ficar para trás.”",
+      "en": "“Every good building in town already has a generator, and the one next door put one in last year; we can't fall behind.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não responde nenhuma das três perguntas.",
+      "en": "It answers none of the three questions."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Sou síndico há dez anos e já vi muita queda de energia; confiem em mim, o gerador vale a pena.”",
+      "en": "“I've been the building manager for ten years and seen plenty of power cuts; trust me, the generator is worth it.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Confiança não substitui evidência.",
+      "en": "Trust doesn't replace evidence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Tivemos 6 quedas de energia este ano, e duas estragaram a bomba d'água; o gerador custa 12 por apartamento por mês e o fornecedor faz um teste de carga na instalação.”",
+      "en": "“We had 6 power cuts this year, and two damaged the water pump; the generator costs 12 per flat a month and the supplier runs a load test on installation.”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: problema medido, custo claro e teste.",
+      "en": "Right: a measured problem, a clear cost and a test."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Para quê: qual problema, com números?",
+    "en": "What for: which problem, with numbers?"
+   },
+   {
+    "pt": "Quanto custa e foi testado?",
+    "en": "How much does it cost, and was it tested?"
+   },
+   {
+    "pt": "Exemplo resolvido: 6 quedas, 12 por mês por apartamento, teste de carga.",
+    "en": "Worked example: 6 cuts, 12 a month per flat, a load test."
+   }
+  ],
+  "regra": {
+   "pt": "Requisito, custo e teste: a mesma defesa serve para qualquer proposta.",
+   "en": "Requirement, cost and test: the same defence works for any proposal."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Quais são as quatro partes de um registro de decisão?",
+    "en": "What are the four parts of a decision record?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Contexto, decisão, alternativas e consequências",
+       "en": "Context, decision, alternatives and consequences"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Título, data, autor e assinatura",
+       "en": "Title, date, author and signature"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é cabeçalho; falta o porquê.",
+       "en": "That's a header; the why is missing."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Justificativa = requisito + evidência (número, teste, medição). Registro de decisão: contexto, decisão, alternativas, consequências. Na revisão, responda “e o banco? quanto custa? testou a restauração?” com números, sem jogar a responsabilidade para o provedor.",
+  "en": "Justification = requirement + evidence (number, test, measurement). Decision record: context, decision, alternatives, consequences. In the review, answer “what about the database? how much? was the restore tested?” with numbers, without passing responsibility to the provider."
+ }
+}

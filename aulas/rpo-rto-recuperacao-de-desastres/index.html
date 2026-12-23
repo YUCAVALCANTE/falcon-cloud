@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>RPO e RTO na recuperação de desastres: aula grátis com simulação · Falcon.cloud</title>
+<meta name="description" content="Entenda RPO (quanto dado se perde) e RTO (quanto tempo até voltar) comparando backup periódico, restauração testada e réplica em outra zona, com custos.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/rpo-rto-recuperacao-de-desastres/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RPO e RTO na recuperação de desastres: aula grátis com simulação">
+<meta property="og:description" content="Entenda RPO (quanto dado se perde) e RTO (quanto tempo até voltar) comparando backup periódico, restauração testada e réplica em outra zona, com custos.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/rpo-rto-recuperacao-de-desastres/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "RPO e RTO na recuperação de desastres: aula grátis com simulação",
+  "description": "Entenda RPO (quanto dado se perde) e RTO (quanto tempo até voltar) comparando backup periódico, restauração testada e réplica em outra zona, com custos.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/rpo-rto-recuperacao-de-desastres/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "RPO",
+   "RTO",
+   "Restauração"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "RPO e RTO na recuperação de desastres",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/rpo-rto-recuperacao-de-desastres/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/rpo-e-rto">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Recovery</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Backup, RTO, RPO e testes de restauração</p>
+    <h1>RPO e RTO na recuperação de desastres: aula grátis com simulação</h1>
+    <p class="lead">Entenda RPO (quanto dado se perde) e RTO (quanto tempo até voltar) comparando backup periódico, restauração testada e réplica em outra zona, com custos.</p>
+    <p><a class="cta" href="../../#/licao/rpo-e-rto">Praticar esta aula jogando: “Quanto perder, quanto esperar”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Toda estratégia de recuperação responde a duas perguntas. <strong>RPO</strong> (objetivo de ponto de recuperação): quanto dado, medido em tempo, você aceita perder. <strong>RTO</strong> (objetivo de tempo de recuperação): quanto tempo o serviço pode ficar fora até voltar.</p>
+      <p>Com backup diário, você pode perder até um dia (RPO de 24 h) e precisa copiar tudo de volta (RTO de horas). Backup mais frequente baixa o RPO. Uma <strong>réplica</strong> em outra zona baixa os dois para minutos, e custa bem mais. E uma restauração <strong>nunca testada</strong> costuma demorar o dobro, quando funciona.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>RPO</dt><dd><p>Objetivo de ponto de recuperação: a perda de dados máxima aceitável, medida em tempo.</p><p class="ex"><span>No dia a dia:</span> Até quando voltar o texto que você estava escrevendo.</p><p class="ex"><span>Em Cirrus:</span> Quantas horas de reservas podem sumir.</p></dd></div>
+        <div class="termo"><dt>RTO</dt><dd><p>Objetivo de tempo de recuperação: quanto tempo até o serviço voltar.</p><p class="ex"><span>No dia a dia:</span> Quanto tempo a loja fica fechada depois de um alagamento.</p><p class="ex"><span>Em Cirrus:</span> Quanto tempo até a ilha voltar a atender.</p></dd></div>
+        <div class="termo"><dt>Restauração</dt><dd><p>Copiar os dados de um backup de volta para um banco funcionando.</p><p class="ex"><span>No dia a dia:</span> Reinstalar as fotos do celular a partir da nuvem.</p><p class="ex"><span>Em Cirrus:</span> Levar a cópia da ilha-cofre de volta.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma clínica faz backup às 2h. O servidor queima às 17h. Restaurar leva 2 horas.</p>
+      <ol>
+        <li>Perderam-se as marcações das 2h às 17h: RPO real de 15 horas.</li>
+        <li>A clínica volta às 19h: RTO real de 2 horas.</li>
+        <li>Se ela aceita perder no máximo 1 hora, precisa de backup de hora em hora ou de réplica.</li>
+      </ol>
+      <p class="conclusao">RPO depende de quão recente é a última cópia; RTO, de quão rápido ela volta a atender.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">RPO: quanto dado se perde (depende de quão recente é a cópia). RTO: quanto tempo até voltar (depende de quão rápido a cópia atende). Backup: horas. Réplica em outra zona: minutos, mais cara. Restauração não testada demora mais e pode falhar. Réplica copia o erro: mantenha backups.</p>
+      <ul>
+        <li>Frequência do backup define o RPO; restauração testada encurta o RTO.</li>
+        <li>RPO e RTO de minutos pedem réplica pronta em outra zona; backup sozinho fica em horas.</li>
+        <li>Réplica não substitui backup: uma cobre a zona, a outra cobre o erro.</li>
+        <li>RPO é perda; RTO é espera. Vale para qualquer coisa que guarda trabalho.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/rpo-e-rto">Jogar “Quanto perder, quanto esperar”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: RPO and RTO in disaster recovery: free lesson with simulation</summary>
+      <div>
+        <p>Understand RPO (how much data is lost) and RTO (how long until you&#x27;re back) by comparing periodic backups, tested restores and a replica in another zone, with costs.</p>
+        <p>Every recovery strategy answers two questions. <strong>RPO</strong> (recovery point objective): how much data, measured in time, you accept losing. <strong>RTO</strong> (recovery time objective): how long the service can be down until it&#x27;s back.</p>
+        <p>With a daily backup, you can lose up to a day (24 h RPO) and must copy everything back (RTO of hours). More frequent backups lower the RPO. A <strong>replica</strong> in another zone lowers both to minutes, and costs much more. And a restore that&#x27;s <strong>never been tested</strong> usually takes twice as long, when it works at all.</p>
+        <p class="regra">RPO: how much data is lost (depends on how recent the copy is). RTO: how long until you&#x27;re back (depends on how fast the copy serves). Backup: hours. A replica in another zone: minutes, and pricier. An untested restore takes longer and may fail. A replica copies mistakes: keep backups.</p>
+        <p><a href="../../?lang=en#/licao/rpo-e-rto">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li aria-current="page"><span>Mundo 08 · RPO e RTO na recuperação de desastres</span></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

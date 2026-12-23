@@ -1,0 +1,461 @@
+{
+ "id": "o-backup-que-ninguem-testou",
+ "mundo": "08",
+ "quem": "falcon",
+ "titulo": {
+  "pt": "O backup que ninguém testou",
+  "en": "The backup nobody tested"
+ },
+ "seo": {
+  "slug": "testar-backup-restauracao-pitr",
+  "titulo": {
+   "pt": "Testar backup, restauração e recuperação a um ponto no tempo: aula grátis",
+   "en": "Testing backups, restores and point-in-time recovery: free lesson"
+  },
+  "descricao": {
+   "pt": "Um erro corrompe o banco e a réplica copia o estrago. Use recuperação a um ponto no tempo, calcule o tempo de restauração e monte uma rotina de teste de restauração.",
+   "en": "A mistake corrupts the database and the replica copies the damage. Use point-in-time recovery, work out restore time and set up a restore-testing routine."
+  }
+ },
+ "abertura": {
+  "pt": "Às 15h12 uma atualização com defeito trocou o preço de todos os passeios para zero. A réplica síncrona copiou o erro em milissegundos. Cirrus tem backups, dizem. Falcon pergunta quando foi a última vez que alguém restaurou um. Silêncio.",
+  "en": "At 3:12 pm a faulty update changed the price of every tour to zero. The synchronous replica copied the mistake in milliseconds. Cirrus has backups, they say. Falcon asks when someone last restored one. Silence."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Contra **corrupção** (dado estragado por erro de programa ou de pessoa), a réplica não ajuda: ela estraga junto. É preciso voltar no tempo, para **antes** do erro. Backups periódicos voltam ao último backup; a **recuperação a um ponto no tempo** (PITR) guarda o registro contínuo das mudanças e volta a qualquer minuto, como 15h11.",
+    "en": "Against **corruption** (data damaged by a program or person's mistake), a replica doesn't help: it gets damaged too. You need to go back in time, to **before** the mistake. Periodic backups go back to the last backup; **point-in-time recovery** (PITR) keeps a continuous log of changes and goes back to any minute, such as 3:11 pm."
+   },
+   {
+    "pt": "Nada disso vale sem **teste de restauração**: restaurar de verdade, num ambiente separado, cronometrar e conferir os dados. Backup que nunca foi restaurado é uma esperança, não um plano.",
+    "en": "None of that counts without a **restore test**: actually restoring, in a separate environment, timing it and checking the data. A backup that has never been restored is a hope, not a plan."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Corrupção de dados",
+     "en": "Data corruption"
+    },
+    "def": {
+     "pt": "Dado estragado por erro, que fica gravado como se fosse válido.",
+     "en": "Data damaged by a mistake, saved as if it were valid."
+    },
+    "dia": {
+     "pt": "Salvar por cima de um arquivo com a versão errada.",
+     "en": "Saving over a file with the wrong version."
+    },
+    "reserva": {
+     "pt": "Os preços dos passeios zerados.",
+     "en": "The tour prices set to zero."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Recuperação a um ponto no tempo (PITR)",
+     "en": "Point-in-time recovery (PITR)"
+    },
+    "def": {
+     "pt": "Restaurar o banco exatamente como estava num minuto escolhido, usando o registro contínuo de mudanças.",
+     "en": "Restoring the database exactly as it was at a chosen minute, using the continuous change log."
+    },
+    "dia": {
+     "pt": "Voltar um documento online para a versão das 15h11.",
+     "en": "Rolling an online document back to the 3:11 pm version."
+    },
+    "reserva": {
+     "pt": "Cirrus de volta às 15h11.",
+     "en": "Cirrus back at 3:11 pm."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Teste de restauração",
+     "en": "Restore test"
+    },
+    "def": {
+     "pt": "Restaurar um backup de verdade, num lugar separado, para provar que funciona e medir o tempo.",
+     "en": "Actually restoring a backup, somewhere separate, to prove it works and time it."
+    },
+    "dia": {
+     "pt": "Simulado de incêndio.",
+     "en": "A fire drill."
+    },
+    "reserva": {
+     "pt": "O ensaio mensal na ilha de testes.",
+     "en": "The monthly rehearsal on the test island."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um sistema de notas escolares roda um script errado às 10h05 e apaga as notas do bimestre.",
+    "en": "A school grades system runs a wrong script at 10:05 and deletes the term's grades."
+   },
+   "passos": [
+    {
+     "pt": "A réplica apagou junto: não serve.",
+     "en": "The replica deleted them too: no use."
+    },
+    {
+     "pt": "O backup da meia-noite devolve o banco, mas perde as notas lançadas entre 0h e 10h05.",
+     "en": "The midnight backup brings the database back, but loses grades entered between midnight and 10:05."
+    },
+    {
+     "pt": "Com PITR, a escola restaura para 10h04 e perde quase nada.",
+     "en": "With PITR, the school restores to 10:04 and loses almost nothing."
+    }
+   ],
+   "conclusao": {
+    "pt": "Contra corrupção: voltar no tempo. Quanto mais fino o ponto, menos se perde.",
+    "en": "Against corruption: go back in time. The finer the point, the less you lose."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Um erro corrompeu o banco e a réplica síncrona. O que recupera os dados certos?",
+    "en": "A mistake corrupted the database and the synchronous replica. What recovers the right data?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Promover a réplica",
+      "en": "Promoting the replica"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A réplica tem o mesmo erro.",
+      "en": "The replica has the same mistake."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Backup ou PITR de antes do erro",
+      "en": "A backup or PITR from before the mistake"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: só o passado tem o dado certo.",
+      "en": "Right: only the past has the right data."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Este é o plano de Cirrus no dia do erro: réplica síncrona, sem backup, sem PITR. O erro aconteceu às 15h12.",
+     "en": "This is Cirrus's plan on the day of the mistake: synchronous replica, no backup, no PITR. The mistake happened at 3:12 pm."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A réplica síncrona salva os preços certos?",
+     "en": "Does the synchronous replica save the right prices?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, ela é uma cópia",
+      "en": "Yes, it's a copy"
+     },
+     {
+      "pt": "Não, ela copiou o erro na hora",
+      "en": "No, it copied the mistake instantly"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Síncrona significa que toda escrita vai às duas ao mesmo tempo, inclusive a errada.",
+     "en": "Synchronous means every write goes to both at once, the wrong one included."
+    }
+   },
+   "bancada": {
+    "tipo": "recuperacao",
+    "titulo": {
+     "pt": "Recuperar os preços",
+     "en": "Recover the prices"
+    },
+    "incidente": "corrupcao",
+    "hora": 15,
+    "tamanhoGB": 200,
+    "opcoes": [
+     "backup",
+     "pitr",
+     "testado",
+     "replica"
+    ],
+    "inicial": {
+     "backup": 0,
+     "pitr": false,
+     "replica": "sincrona",
+     "testado": false
+    },
+    "instrucao": {
+     "pt": "Monte um plano que recupere os preços certos. Meta: perder no máximo 10 minutos e voltar em até 200 minutos.",
+     "en": "Build a plan that recovers the right prices. Goal: lose at most 10 minutes and be back within 200 minutes."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "rpo",
+       "op": "<=",
+       "valor": 10
+      },
+      {
+       "stat": "rto",
+       "op": "<=",
+       "valor": 200
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Contra corrupção, só voltar no tempo resolve. Backup de hora em hora ainda perde até 1 hora.",
+     "en": "Against corruption, only going back in time works. Hourly backups can still lose up to 1 hour."
+    },
+    {
+     "pt": "O PITR volta a qualquer minuto. E a restauração precisa estar testada para caber no tempo.",
+     "en": "PITR goes back to any minute. And the restore must be tested to fit the time."
+    },
+    {
+     "pt": "Exemplo resolvido: PITR ligado e restauração testada: perde segundos, volta em cerca de 165 minutos.",
+     "en": "Worked example: PITR on and a tested restore: lose seconds, back in about 165 minutes."
+    }
+   ],
+   "regra": {
+    "pt": "Contra corrupção, volte para antes do erro: PITR chega ao minuto.",
+    "en": "Against corruption, go back to before the mistake: PITR gets to the minute."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "Restaurar leva **30 minutos de preparo** mais **0,6 minuto por GB** copiado. O banco da ilha nova terá **500 GB**.",
+     "en": "Restoring takes **30 minutes of preparation** plus **0.6 minute per GB** copied. The new island's database will be **500 GB**."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos minutos vai levar uma restauração completa?",
+     "en": "How many minutes will a full restore take?"
+    },
+    "valor": 330,
+    "tol": 0.5,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 300,
+      "tol": 0.5,
+      "fb": {
+       "pt": "300 é só a cópia. Falta o preparo de 30 minutos.",
+       "en": "300 is just the copy. The 30 minutes of preparation are missing."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro a cópia: 500 × 0,6.",
+     "en": "First the copy: 500 × 0.6."
+    },
+    {
+     "pt": "Depois some o preparo.",
+     "en": "Then add the preparation."
+    },
+    {
+     "pt": "Exemplo resolvido: 500 × 0,6 = 300; 300 + 30 = 330 minutos (5 h 30).",
+     "en": "Worked example: 500 × 0.6 = 300; 300 + 30 = 330 minutes (5 h 30)."
+    }
+   ],
+   "regra": {
+    "pt": "O RTO de uma restauração cresce com o tamanho dos dados: meça, não chute.",
+    "en": "A restore's RTO grows with the data size: measure, don't guess."
+   }
+  },
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Capitão Brás quer uma rotina para nunca mais ouvir o silêncio de hoje.",
+     "en": "Captain Brás wants a routine so he never hears today's silence again."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual rotina prova que o backup funciona?",
+     "en": "Which routine proves the backup works?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Todo mês, restaurar um backup numa ilha de testes, cronometrar e conferir se os dados estão certos",
+       "en": "Every month, restore a backup on a test island, time it and check the data is right"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: só a restauração de verdade prova o backup e mede o RTO real.",
+       "en": "Right: only a real restore proves the backup and measures the actual RTO."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Conferir todo dia, no painel, se o arquivo de backup foi criado e tem o tamanho esperado",
+       "en": "Check the dashboard every day that the backup file was created and is the expected size"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Arquivo criado pode estar vazio, incompleto ou ilegível.",
+       "en": "A created file can be empty, incomplete or unreadable."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Confiar no provedor, que garante os backups automáticos por contrato e guarda várias cópias",
+       "en": "Trust the provider, which guarantees automatic backups by contract and keeps several copies"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Garantia de guardar não é garantia de que o seu backup restaura o que você precisa.",
+       "en": "A guarantee to store isn't a guarantee your backup restores what you need."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Como você sabe que um extintor funciona?",
+     "en": "How do you know a fire extinguisher works?"
+    },
+    {
+     "pt": "Ver que o arquivo existe não é o mesmo que restaurar.",
+     "en": "Seeing the file exists isn't the same as restoring."
+    },
+    {
+     "pt": "Exemplo resolvido: ensaio mensal de restauração, com tempo medido e dados conferidos.",
+     "en": "Worked example: a monthly restore rehearsal, with time measured and data checked."
+    }
+   ],
+   "regra": {
+    "pt": "Backup só existe depois de restaurado com sucesso; ensaie de tempos em tempos.",
+    "en": "A backup only exists once it's been restored successfully; rehearse from time to time."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "lina",
+  "pergunta": [
+   {
+    "pt": "Uma família ligou o backup automático das fotos do celular há dois anos e nunca mais olhou. O celular cai no rio.",
+    "en": "A family turned on automatic phone photo backup two years ago and never looked again. The phone falls in the river."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que eles deveriam ter feito de vez em quando?",
+    "en": "What should they have done from time to time?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada: o backup era automático e o aplicativo mostrava “última cópia: hoje”",
+      "en": "Nothing: the backup was automatic and the app showed “last copy: today”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Falta de espaço, senha trocada ou configuração mudada param o backup em silêncio.",
+      "en": "Lack of space, a changed password or altered settings stop the backup silently."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fazer backup duas vezes por dia, em vez de uma, para ter mais cópias",
+      "en": "Back up twice a day instead of once, to have more copies"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mais frequência não adianta se o backup não está funcionando.",
+      "en": "More frequency doesn't help if the backup isn't working."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Abrir o backup em outro aparelho e conferir se as fotos recentes estavam lá",
+      "en": "Open the backup on another device and check the recent photos were there"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é o teste de restauração caseiro. Muitas vezes o backup parou meses antes sem ninguém notar.",
+      "en": "Right: it's a home restore test. Often the backup stopped months earlier without anyone noticing."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Como saber que o backup está funcionando?",
+    "en": "How do you know the backup is working?"
+   },
+   {
+    "pt": "Restaurar é o único jeito de ter certeza.",
+    "en": "Restoring is the only way to be sure."
+   },
+   {
+    "pt": "Exemplo resolvido: de tempos em tempos, abrir as fotos do backup em outro aparelho.",
+    "en": "Worked example: every so often, open the backup photos on another device."
+   }
+  ],
+  "regra": {
+   "pt": "Backup sem teste é esperança, em casa ou na nuvem.",
+   "en": "An untested backup is a hope, at home or in the cloud."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "falcon",
+   "pergunta": {
+    "pt": "Contra dado corrompido, o que ajuda?",
+    "en": "Against corrupted data, what helps?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Voltar no tempo: backup ou PITR de antes do erro",
+       "en": "Going back in time: a backup or PITR from before the mistake"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Réplica síncrona",
+       "en": "A synchronous replica"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela copia o erro.",
+       "en": "It copies the mistake."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Corrupção: a réplica estraga junto; só voltar no tempo resolve. Backup volta ao último backup; PITR volta a qualquer minuto. RTO de restauração = preparo + tempo por GB. Backup só vale depois de restaurado de verdade, num ensaio cronometrado.",
+  "en": "Corruption: the replica gets damaged too; only going back in time works. A backup goes back to the last backup; PITR to any minute. Restore RTO = preparation + time per GB. A backup only counts once it's actually been restored, in a timed rehearsal."
+ }
+}

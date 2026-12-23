@@ -1,0 +1,445 @@
+{
+ "id": "o-orcamento-de-erros",
+ "mundo": "07",
+ "quem": "bras",
+ "titulo": {
+  "pt": "O orçamento de erros",
+  "en": "The error budget"
+ },
+ "seo": {
+  "slug": "slo-orcamento-de-erros-degradacao",
+  "titulo": {
+   "pt": "SLO, orçamento de erros e degradação graciosa: aula grátis",
+   "en": "SLOs, error budgets and graceful degradation: free lesson"
+  },
+  "descricao": {
+   "pt": "Defina um SLO, calcule o orçamento de erros do mês, decida o que fazer quando ele acaba e desenhe um sistema que perde só um pedaço quando uma peça falha.",
+   "en": "Define an SLO, work out the month's error budget, decide what to do when it runs out and design a system that loses only a piece when a part fails."
+  }
+ },
+ "abertura": {
+  "pt": "A equipe de novidades quer lançar um mapa interativo das ilhas sexta-feira. A equipe de operação quer adiar: “já caímos duas vezes este mês”. Capitão Brás encerra a discussão com uma pergunta: quanto do nosso orçamento de erros ainda sobra?",
+  "en": "The new-features team wants to launch an interactive island map on Friday. The operations team wants to postpone: “we've already gone down twice this month”. Captain Brás ends the argument with a question: how much of our error budget is left?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **SLO** (objetivo de nível de serviço) é a meta interna de confiabilidade, como “99,9% das reservas funcionam no mês”. O que sobra até 100% é o **orçamento de erros**: em 99,9%, são 43,2 minutos por mês que podem dar errado.",
+    "en": "An **SLO** (service level objective) is the internal reliability target, such as “99.9% of bookings work in the month”. What's left up to 100% is the **error budget**: at 99.9%, that's 43.2 minutes a month that can go wrong."
+   },
+   {
+    "pt": "O orçamento vira regra de decisão: **sobrou** orçamento, dá para lançar novidades e correr riscos; **acabou**, a prioridade é confiabilidade. E um bom sistema falha aos pedaços (**degradação graciosa**): se o mapa interativo cai, a reserva continua funcionando sem ele.",
+    "en": "The budget becomes a decision rule: budget **left**, you can launch new features and take risks; budget **spent**, the priority is reliability. And a good system fails in pieces (**graceful degradation**): if the interactive map goes down, booking keeps working without it."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "SLO",
+     "en": "SLO"
+    },
+    "def": {
+     "pt": "Objetivo de nível de serviço: a meta de confiabilidade que a equipe se compromete a cumprir.",
+     "en": "Service level objective: the reliability target the team commits to."
+    },
+    "dia": {
+     "pt": "“O ônibus passa no horário em 95% das viagens.”",
+     "en": "“The bus runs on time on 95% of trips.”"
+    },
+    "reserva": {
+     "pt": "“99,9% das reservas funcionam.”",
+     "en": "“99.9% of bookings work.”"
+    }
+   },
+   {
+    "termo": {
+     "pt": "Orçamento de erros",
+     "en": "Error budget"
+    },
+    "def": {
+     "pt": "O quanto pode dar errado sem quebrar o SLO: (100% − SLO) × período.",
+     "en": "How much can go wrong without breaking the SLO: (100% − SLO) × period."
+    },
+    "dia": {
+     "pt": "As faltas permitidas no semestre.",
+     "en": "The absences allowed in a term."
+    },
+    "reserva": {
+     "pt": "Os 43,2 minutos por mês de Cirrus.",
+     "en": "Cirrus's 43.2 minutes a month."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Degradação graciosa",
+     "en": "Graceful degradation"
+    },
+    "def": {
+     "pt": "Quando uma parte falha, o sistema continua com menos recursos em vez de cair inteiro.",
+     "en": "When a part fails, the system carries on with fewer features instead of falling over entirely."
+    },
+    "dia": {
+     "pt": "Sem elevador, a escada continua funcionando.",
+     "en": "Without the lift, the stairs still work."
+    },
+    "reserva": {
+     "pt": "Sem mapa, a reserva continua.",
+     "en": "Without the map, booking carries on."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um app de entregas tem SLO de 99,5% ao mês (216 minutos de orçamento) e já gastou 200 minutos com duas quedas.",
+    "en": "A delivery app has a 99.5% monthly SLO (216 minutes of budget) and has already spent 200 minutes on two outages."
+   },
+   "passos": [
+    {
+     "pt": "Sobram 16 minutos para o resto do mês.",
+     "en": "16 minutes are left for the rest of the month."
+    },
+    {
+     "pt": "A grande mudança no sistema de pagamento, que pode causar queda, fica para o mês que vem.",
+     "en": "The big change to the payment system, which might cause an outage, waits until next month."
+    },
+    {
+     "pt": "A equipe usa a semana para corrigir as causas das duas quedas.",
+     "en": "The team uses the week to fix the causes of the two outages."
+    }
+   ],
+   "conclusao": {
+    "pt": "O orçamento transforma “estamos confiáveis?” numa conta que decide a próxima ação.",
+    "en": "The budget turns “are we reliable?” into a sum that decides the next action."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O orçamento de erros acabou na metade do mês. O que fazer?",
+    "en": "The error budget ran out halfway through the month. What should we do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Mudar o SLO para caber as quedas",
+      "en": "Change the SLO to fit the outages"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí a meta deixa de significar algo.",
+      "en": "Then the target stops meaning anything."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Priorizar confiabilidade e adiar lançamentos arriscados",
+      "en": "Prioritise reliability and postpone risky launches"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é para isso que o orçamento existe.",
+      "en": "Right: that's what the budget is for."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bras",
+   "pergunta": [
+    {
+     "pt": "Este mês, as reservas caíram duas vezes: **12 e 25 minutos**. O conselho quer escolher o SLO mais ambicioso que a equipe **cumpriu** este mês.",
+     "en": "This month, bookings went down twice: **12 and 25 minutes**. The council wants to choose the most ambitious SLO the team **met** this month."
+    }
+   ],
+   "bancada": {
+    "tipo": "orcamento",
+    "titulo": {
+     "pt": "Reservas · este mês",
+     "en": "Bookings · this month"
+    },
+    "slos": [
+     99,
+     99.5,
+     99.9,
+     99.95,
+     99.99
+    ],
+    "incidentes": [
+     12,
+     25
+    ],
+    "inicial": 99.99,
+    "instrucao": {
+     "pt": "Troque o SLO e veja o orçamento. Meta: o SLO mais alto que ainda tem orçamento sobrando.",
+     "en": "Change the SLO and watch the budget. Goal: the highest SLO that still has budget left."
+    },
+    "meta": {
+     "conds": [
+      {
+       "stat": "restante",
+       "op": ">=",
+       "valor": 0
+      },
+      {
+       "stat": "slo",
+       "op": ">=",
+       "valor": 99.9
+      }
+     ]
+    }
+   },
+   "pistas": [
+    {
+     "pt": "As quedas somam 37 minutos. Qual SLO dá um orçamento maior que isso?",
+     "en": "The outages add up to 37 minutes. Which SLO gives a budget bigger than that?"
+    },
+    {
+     "pt": "99,95% dá 21,6 minutos: estourou. 99,9% dá 43,2.",
+     "en": "99.95% gives 21.6 minutes: over. 99.9% gives 43.2."
+    },
+    {
+     "pt": "Exemplo resolvido: SLO de 99,9%, orçamento de 43,2 minutos, 37 gastos, 6,2 sobrando.",
+     "en": "Worked example: 99.9% SLO, 43.2 minutes of budget, 37 spent, 6.2 left."
+    }
+   ],
+   "regra": {
+    "pt": "Orçamento de erros = (100% − SLO) × minutos do período.",
+    "en": "Error budget = (100% − SLO) × minutes in the period."
+   }
+  },
+  {
+   "quem": "lina",
+   "pergunta": [
+    {
+     "pt": "O mapa interativo tem uma meta mais folgada: **SLO de 99,5%** num mês de 30 dias (43.200 minutos).",
+     "en": "The interactive map has a looser target: a **99.5% SLO** in a 30-day month (43,200 minutes)."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos minutos de orçamento de erros o mapa tem por mês?",
+     "en": "How many minutes of error budget does the map have a month?"
+    },
+    "valor": 216,
+    "tol": 0.5,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 43.2,
+      "tol": 0.1,
+      "fb": {
+       "pt": "43,2 é para 99,9%. Em 99,5%, sobra 0,5%.",
+       "en": "43.2 is for 99.9%. At 99.5%, 0.5% is left."
+      }
+     },
+     {
+      "valor": 21.6,
+      "tol": 0.1,
+      "fb": {
+       "pt": "21,6 é para 99,95%. Aqui sobra 0,5%.",
+       "en": "21.6 is for 99.95%. Here 0.5% is left."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quanto falta de 99,5% até 100%?",
+     "en": "How far is 99.5% from 100%?"
+    },
+    {
+     "pt": "0,5% de 43.200 = 43.200 × 0,005.",
+     "en": "0.5% of 43,200 = 43,200 × 0.005."
+    },
+    {
+     "pt": "Exemplo resolvido: 43.200 × 0,005 = 216 minutos.",
+     "en": "Worked example: 43,200 × 0.005 = 216 minutes."
+    }
+   ],
+   "regra": {
+    "pt": "Cada parte pode ter seu SLO: o que é essencial pede mais noves que o acessório.",
+    "en": "Each part can have its own SLO: the essential needs more nines than the accessory."
+   }
+  },
+  {
+   "quem": "falcon",
+   "pergunta": [
+    {
+     "pt": "Sobram só 6,2 minutos de orçamento nas reservas. A equipe de novidades quer lançar o mapa sexta-feira, e ele está **dentro da página de reserva**.",
+     "en": "Only 6.2 minutes of booking budget are left. The new-features team wants to launch the map on Friday, and it sits **inside the booking page**."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual plano respeita o orçamento?",
+     "en": "Which plan respects the budget?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Lançar para todos de uma vez na sexta à noite, quando há menos visitantes no site",
+       "en": "Launch to everyone at once on Friday night, when there are fewer visitors on the site"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se o mapa derrubar a página, 6 minutos acabam num instante.",
+       "en": "If the map takes the page down, 6 minutes are gone in an instant."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Lançar com degradação graciosa: se o mapa falhar, a página de reserva carrega sem ele, e o lançamento começa para poucos visitantes",
+       "en": "Launch with graceful degradation: if the map fails, the booking page loads without it, and the launch starts with a few visitors"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a falha do acessório não gasta o orçamento do essencial, e o risco começa pequeno.",
+       "en": "Right: the accessory's failure doesn't spend the essential's budget, and the risk starts small."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Proibir qualquer lançamento até o fim do ano, para não gastar mais nada do orçamento",
+       "en": "Ban every launch until the end of the year, so none of the budget is spent"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O orçamento renova todo mês; o objetivo é arriscar com cuidado, não parar.",
+       "en": "The budget renews every month; the aim is to take risks carefully, not to stop."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que acontece com a reserva se o mapa travar?",
+     "en": "What happens to booking if the map freezes?"
+    },
+    {
+     "pt": "Dá para separar a falha do mapa da falha da reserva?",
+     "en": "Can the map's failure be separated from booking's failure?"
+    },
+    {
+     "pt": "Exemplo resolvido: o mapa carrega à parte e, se falhar, some sem levar a reserva junto; começa com 5% dos visitantes.",
+     "en": "Worked example: the map loads separately and, if it fails, disappears without taking booking with it; it starts with 5% of visitors."
+    }
+   ],
+   "regra": {
+    "pt": "Orçamento curto pede risco pequeno: degradação graciosa e lançamento gradual.",
+    "en": "A tight budget calls for small risks: graceful degradation and gradual rollout."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bras",
+  "pergunta": [
+   {
+    "pt": "Num aplicativo de música, o serviço que mostra a letra das canções fica fora do ar.",
+    "en": "In a music app, the service that shows song lyrics goes down."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual comportamento mostra degradação graciosa?",
+    "en": "Which behaviour shows graceful degradation?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O aplicativo mostra uma tela de erro e para a música",
+      "en": "The app shows an error screen and stops the music"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma falha pequena derrubou tudo.",
+      "en": "A small failure brought everything down."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O aplicativo fica carregando para sempre",
+      "en": "The app keeps loading forever"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esperar para sempre é falhar sem avisar.",
+      "en": "Waiting forever is failing without saying so."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A música continua tocando e aparece “letra indisponível agora”",
+      "en": "The music keeps playing and “lyrics unavailable right now” appears"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: perde-se o acessório, preserva-se o essencial.",
+      "en": "Right: you lose the accessory, keep the essential."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que é essencial num aplicativo de música?",
+    "en": "What's essential in a music app?"
+   },
+   {
+    "pt": "A letra é acessório.",
+    "en": "Lyrics are an accessory."
+   },
+   {
+    "pt": "Exemplo resolvido: música segue, letra mostra um aviso.",
+    "en": "Worked example: the music carries on, the lyrics show a notice."
+   }
+  ],
+  "regra": {
+   "pt": "Falhe aos pedaços: o acessório cai sozinho, o essencial segue.",
+   "en": "Fail in pieces: the accessory falls alone, the essential carries on."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bras",
+   "pergunta": {
+    "pt": "SLO de 99,9% num mês de 30 dias: quanto é o orçamento de erros?",
+    "en": "A 99.9% SLO in a 30-day month: what's the error budget?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "43,2 minutos",
+       "en": "43.2 minutes"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "4,32 minutos",
+       "en": "4.32 minutes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso seria 99,99%.",
+       "en": "That would be 99.99%."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "SLO: a meta interna. Orçamento de erros = (100% − SLO) × período. Sobrou: dá para arriscar. Acabou: confiabilidade primeiro. Degradação graciosa: o acessório falha sozinho, o essencial segue. Orçamento curto pede lançamento gradual.",
+  "en": "SLO: the internal target. Error budget = (100% − SLO) × period. Budget left: you can take risks. Spent: reliability first. Graceful degradation: the accessory fails alone, the essential carries on. A tight budget calls for gradual rollout."
+ }
+}

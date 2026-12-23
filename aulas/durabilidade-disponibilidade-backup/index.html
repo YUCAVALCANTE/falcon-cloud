@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Durabilidade, disponibilidade e backup no armazenamento em nuvem: aula grátis · Falcon.cloud</title>
+<meta name="description" content="Entenda a diferença entre durabilidade (não perder o dado), disponibilidade (conseguir ler agora) e backup (voltar no tempo), e por que versionamento protege contra apagar sem querer.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/durabilidade-disponibilidade-backup/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Durabilidade, disponibilidade e backup no armazenamento em nuvem: aula grátis">
+<meta property="og:description" content="Entenda a diferença entre durabilidade (não perder o dado), disponibilidade (conseguir ler agora) e backup (voltar no tempo), e por que versionamento protege contra apagar sem querer.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/durabilidade-disponibilidade-backup/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Durabilidade, disponibilidade e backup no armazenamento em nuvem: aula grátis",
+  "description": "Entenda a diferença entre durabilidade (não perder o dado), disponibilidade (conseguir ler agora) e backup (voltar no tempo), e por que versionamento protege contra apagar sem querer.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/durabilidade-disponibilidade-backup/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Durabilidade",
+   "Disponibilidade",
+   "Versionamento",
+   "Backup"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Durabilidade, disponibilidade e backup no armazenamento em nuvem",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/durabilidade-disponibilidade-backup/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/durabilidade-nao-e-backup">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Storage</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Objetos, blocos, arquivos e durabilidade</p>
+    <h1>Durabilidade, disponibilidade e backup no armazenamento em nuvem: aula grátis</h1>
+    <p class="lead">Entenda a diferença entre durabilidade (não perder o dado), disponibilidade (conseguir ler agora) e backup (voltar no tempo), e por que versionamento protege contra apagar sem querer.</p>
+    <p><a class="cta" href="../../#/licao/durabilidade-nao-e-backup">Praticar esta aula jogando: “Durabilidade não é backup”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Durabilidade</strong> é a chance de o provedor não perder o seu dado por falha dele (disco queimado, prédio em pane): ele guarda várias cópias em lugares diferentes. <strong>Disponibilidade</strong> é conseguir ler o dado agora.</p>
+      <p>Nenhuma das duas protege contra <strong>você mesmo</strong>: se alguém apaga ou estraga um arquivo, o provedor apaga ou estraga todas as cópias, com perfeição. Para voltar no tempo, é preciso <strong>versionamento</strong> ou <strong>backup</strong>, de preferência num lugar separado.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Durabilidade</dt><dd><p>A garantia de que o provedor não vai perder o dado por falha da infraestrutura dele.</p><p class="ex"><span>No dia a dia:</span> Um cofre de banco à prova de incêndio.</p><p class="ex"><span>Em Cirrus:</span> Cirrus guarda cada foto em três ilhas.</p></dd></div>
+        <div class="termo"><dt>Disponibilidade</dt><dd><p>A parte do tempo em que o dado ou serviço responde quando você pede.</p><p class="ex"><span>No dia a dia:</span> O horário em que o banco está aberto.</p><p class="ex"><span>Em Cirrus:</span> A ilha estar no ar quando você chama.</p></dd></div>
+        <div class="termo"><dt>Versionamento</dt><dd><p>Guardar as versões anteriores de cada arquivo, inclusive depois de apagado, por um tempo.</p><p class="ex"><span>No dia a dia:</span> O histórico de versões de um documento online.</p><p class="ex"><span>Em Cirrus:</span> A gaveta de rascunhos de Cirrus.</p></dd></div>
+        <div class="termo"><dt>Backup</dt><dd><p>Uma cópia separada, feita em um momento, para recuperar o estado anterior.</p><p class="ex"><span>No dia a dia:</span> Fotocopiar um contrato e guardar em outra casa.</p><p class="ex"><span>Em Cirrus:</span> A cópia mensal guardada na ilha-cofre.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma loja guarda as notas fiscais num armazenamento com altíssima durabilidade. Um programa com defeito sobrescreve as notas de março com zeros.</p>
+      <ol>
+        <li>A durabilidade garante que os zeros não serão perdidos: foram guardados em três lugares.</li>
+        <li>Sem versionamento, as notas originais sumiram.</li>
+        <li>Com versionamento, basta voltar cada arquivo para a versão anterior.</li>
+      </ol>
+      <p class="conclusao">Durabilidade protege contra o provedor falhar. Versão e backup protegem contra o erro do cliente.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Durabilidade: o provedor não perde o dado por falha dele. Disponibilidade: o dado responde agora. Nenhuma protege contra apagar ou estragar sem querer: para isso, versionamento e backup separado (outra conta, outro lugar). Sincronizar não é backup.</p>
+      <ul>
+        <li>Durabilidade cobre falhas do provedor; versões e backups cobrem erros de quem usa.</li>
+        <li>Backup bom fica separado: outra conta, outra senha, outro lugar.</li>
+        <li>Disponibilidade vira tempo: (100% − promessa) × minutos do mês.</li>
+        <li>Sincronizar não é fazer backup: o estrago também é sincronizado.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/durabilidade-nao-e-backup">Jogar “Durabilidade não é backup”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Durability, availability and backup in cloud storage: free lesson</summary>
+      <div>
+        <p>Understand the difference between durability (not losing data), availability (being able to read it now) and backup (going back in time), and why versioning protects against accidental deletes.</p>
+        <p><strong>Durability</strong> is the chance the provider won&#x27;t lose your data through its own failure (a burnt-out disk, a building outage): it keeps several copies in different places. <strong>Availability</strong> is being able to read the data right now.</p>
+        <p>Neither protects you against <strong>yourself</strong>: if someone deletes or damages a file, the provider deletes or damages every copy, perfectly. To go back in time, you need <strong>versioning</strong> or a <strong>backup</strong>, ideally somewhere separate.</p>
+        <p class="regra">Durability: the provider won&#x27;t lose the data through its own failure. Availability: the data responds now. Neither protects against deleting or damaging by accident: for that, versioning and a separate backup (another account, another place). Syncing isn&#x27;t a backup.</p>
+        <p><a href="../../?lang=en#/licao/durabilidade-nao-e-backup">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li aria-current="page"><span>Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</span></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
