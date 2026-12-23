@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "6 horas",
-      "en": "6 hours"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: se a falha acontecer logo antes do próximo backup.",
-      "en": "Right: if the failure happens just before the next backup."
-     }
-    },
-    {
-     "texto": {
       "pt": "O tempo da restauração",
       "en": "The restore time"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "Esse é o RTO.",
       "en": "That's the RTO."
+     }
+    },
+    {
+     "texto": {
+      "pt": "6 horas",
+      "en": "6 hours"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: se a falha acontecer logo antes do próximo backup.",
+      "en": "Right: if the failure happens just before the next backup."
      }
     }
    ]
@@ -323,6 +323,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Não precisa manter os backups: com a réplica atualizada em segundos, eles são desperdício",
+       "en": "No need to keep backups: with a replica updated in seconds, they're waste"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ficaria sem volta contra erro humano ou dado corrompido.",
+       "en": "You'd have no way back from human error or corrupted data."
+      }
+     },
+     {
+      "texto": {
        "pt": "A réplica copia tudo, inclusive um erro: se alguém apagar uma tabela, ela apaga junto em segundos",
        "en": "The replica copies everything, mistakes included: if someone deletes a table, it deletes it too within seconds"
       },
@@ -334,19 +345,8 @@
      },
      {
       "texto": {
-       "pt": "Não precisa manter; é desperdício",
-       "en": "No need to keep them; it's waste"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Ficaria sem volta contra erro humano ou dado corrompido.",
-       "en": "You'd have no way back from human error or corrupted data."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Porque a réplica é mais lenta",
-       "en": "Because the replica is slower"
+       "pt": "Porque a réplica fica em outra zona e demora mais para responder às consultas",
+       "en": "Because the replica sits in another zone and takes longer to answer queries"
       },
       "ok": false,
       "fb": {
@@ -393,17 +393,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "RPO de até 10 minutos; RTO de 30 minutos",
-      "en": "RPO of up to 10 minutes; RTO of 30 minutes"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: ela perde no máximo o que escreveu desde o último salvamento e volta em meia hora.",
-      "en": "Right: she loses at most what she wrote since the last save and is back in half an hour."
-     }
-    },
-    {
-     "texto": {
       "pt": "RPO de 30 minutos; RTO de 10 minutos",
       "en": "RPO of 30 minutes; RTO of 10 minutes"
      },
@@ -422,6 +411,17 @@
      "fb": {
       "pt": "Salvar a cada 10 minutos ainda pode perder até 10 minutos.",
       "en": "Saving every 10 minutes can still lose up to 10 minutes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "RPO de até 10 minutos; RTO de 30 minutos",
+      "en": "RPO of up to 10 minutes; RTO of 30 minutes"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ela perde no máximo o que escreveu desde o último salvamento e volta em meia hora.",
+      "en": "Right: she loses at most what she wrote since the last save and is back in half an hour."
      }
     }
    ]

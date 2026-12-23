@@ -4,6 +4,7 @@ import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico } from './ui.js';
 import { falconAnimado } from './mascote.js';
 import { abrirFoco } from './foco.js';
+import { imagemLugar } from './mapa.js';
 import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
 import { ev } from './metricas.js';
@@ -195,6 +196,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
       limpar(ret).append(retorno('ok', t('ok'), ...extra, et.concluir),
         et.previsao ? retornoPrevisao(et.previsao, previsto) : null,
         et.regra ? h('div', { class: 'regra' }, h('p', { class: 'regra-tit' }, t('regraTitulo')), rico(et.regra)) : null);
+      if (!pistaMax) pistas.hidden = true; // acertou sem pista: o botão de pista sai de cena
       seguir.hidden = false;
       seguir.focus();
     };
@@ -294,7 +296,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     setTimeout(() => ave.reagir('feliz', 1400), 950);
     const festa = h('div', { class: 'festa', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, n) => h('span', { class: `folha folha-${n % 7}` })));
     limpar(area).append(h('div', { class: 'resultado resultado-com-ave' },
-      h('div', { class: 'resultado-ave' }, festa, ave.el),
+      h('div', { class: 'resultado-ave' }, h('img', { class: 'ave-base', src: imagemLugar(mundo.numero), alt: '', width: 400, height: 390 }), ave.el, festa),
       h('div', { class: 'resultado-corpo' },
       h('p', { class: 'sobre' }, t('resultadoTitulo')),
       h('h2', { tabindex: '-1' }, t('nivelTitulo', { n: t(`nivel${nv}`) })),

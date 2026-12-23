@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "A mais simples e barata",
-      "en": "The simpler, cheaper one"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: o resto é custo e complexidade sem retorno.",
-      "en": "Right: the rest is cost and complexity without return."
-     }
-    },
-    {
-     "texto": {
       "pt": "A mais robusta, por garantia",
       "en": "The more robust one, to be safe"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "Robustez além do requisito é gasto sem necessidade.",
       "en": "Robustness beyond the requirement is unneeded spending."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A mais simples e barata",
+      "en": "The simpler, cheaper one"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o resto é custo e complexidade sem retorno.",
+      "en": "Right: the rest is cost and complexity without return."
      }
     }
    ]
@@ -429,17 +429,6 @@
      },
      {
       "texto": {
-       "pt": "Asa",
-       "en": "Wing"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: 99,95%, RPO de 1 min, RTO de 5 min, 1.000 créditos. Todos os requisitos.",
-       "en": "Right: 99.95%, 1 min RPO, 5 min RTO, 1,000 credits. Every requirement."
-      }
-     },
-     {
-      "texto": {
        "pt": "Ciclone",
        "en": "Cyclone"
       },
@@ -447,6 +436,17 @@
       "fb": {
        "pt": "Atende o técnico, mas custa mais que o dobro do orçamento.",
        "en": "It meets the technical side, but costs more than double the budget."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Asa",
+       "en": "Wing"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: 99,95%, RPO de 1 min, RTO de 5 min, 1.000 créditos. Todos os requisitos.",
+       "en": "Right: 99.95%, 1 min RPO, 5 min RTO, 1,000 credits. Every requirement."
       }
      }
     ]
@@ -547,6 +547,17 @@
    "opcoes": [
     {
      "texto": {
+      "pt": "Escolher o aluguel mais barato e usar a diferença para pagar o transporte",
+      "en": "Choose the cheapest rent and use the difference to pay for transport"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Barato que não atende o requisito (tempo, escola) não é escolha.",
+      "en": "Cheap that doesn't meet the requirement (time, school) isn't a choice."
+     }
+    },
+    {
+     "texto": {
       "pt": "Escrever os requisitos (orçamento, tempo com os filhos, escola) e comparar quanto custa cada hora de trajeto economizada",
       "en": "Write down the requirements (budget, time with the children, school) and compare what each hour of commuting saved costs"
      },
@@ -558,19 +569,8 @@
     },
     {
      "texto": {
-      "pt": "Escolher sempre o mais barato",
-      "en": "Always choose the cheapest"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Barato que não atende o requisito (tempo, escola) não é escolha.",
-      "en": "Cheap that doesn't meet the requirement (time, school) isn't a choice."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Escolher sempre o mais perto",
-      "en": "Always choose the nearest"
+      "pt": "Escolher o mais perto do trabalho, porque tempo de trajeto é sempre o que mais pesa",
+      "en": "Choose the one nearest work, because commuting time always matters most"
      },
      "ok": false,
      "fb": {

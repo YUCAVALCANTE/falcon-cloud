@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "No filho",
-      "en": "In the child"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: o pai só esperou.",
-      "en": "Right: the parent just waited."
-     }
-    },
-    {
-     "texto": {
       "pt": "No pai",
       "en": "In the parent"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "O pai tem só 0,1 s próprio.",
       "en": "The parent has only 0.1 s of its own."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No filho",
+      "en": "In the child"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o pai só esperou.",
+      "en": "Right: the parent just waited."
      }
     }
    ]
@@ -418,6 +418,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Ajuda: com três tentativas seguidas, mais pedidos acabam passando e o visitante nem percebe",
+       "en": "It helps: with three tries in a row, more requests get through and the visitor doesn't notice"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Contra um serviço sobrecarregado, mais tentativas só aumentam a fila dele.",
+       "en": "Against an overloaded service, more attempts only lengthen its queue."
+      }
+     },
+     {
+      "texto": {
        "pt": "Triplica a carga sobre ela: as tentativas pioram o problema. Melhor esperar cada vez mais entre tentativas e parar de chamar por um tempo",
        "en": "It triples the load on it: the retries make the problem worse. Better to wait longer each time between attempts and stop calling for a while"
       },
@@ -429,19 +440,8 @@
      },
      {
       "texto": {
-       "pt": "Ajuda: mais tentativas, mais chance de passar",
-       "en": "It helps: more attempts, more chance of getting through"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Contra um serviço sobrecarregado, mais tentativas só aumentam a fila dele.",
-       "en": "Against an overloaded service, more attempts only lengthen its queue."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Nada: cada tentativa é independente",
-       "en": "Nothing: each attempt is independent"
+       "pt": "Nada: cada tentativa é independente e a API de pagamento escala sozinha para atender",
+       "en": "Nothing: each attempt is independent and the payment API scales on its own to cope"
       },
       "ok": false,
       "fb": {
@@ -487,6 +487,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "O nome de quem errou e a punição combinada, para a equipe levar a sério e não repetir",
+       "en": "The name of whoever slipped and the agreed penalty, so the team takes it seriously"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Procurar culpado faz as pessoas esconderem erros; o próximo incidente fica mais difícil de entender.",
+       "en": "Hunting for culprits makes people hide mistakes; the next incident gets harder to understand."
+      }
+     },
+     {
+      "texto": {
        "pt": "Linha do tempo, causa, impacto nos visitantes e ações para não repetir, sem procurar culpados",
        "en": "Timeline, cause, impact on visitors and actions to prevent a repeat, without looking for culprits"
       },
@@ -498,19 +509,8 @@
      },
      {
       "texto": {
-       "pt": "O nome de quem errou, para não acontecer de novo",
-       "en": "The name of whoever made the mistake, so it doesn't happen again"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Procurar culpado faz as pessoas esconderem erros; o próximo incidente fica mais difícil de entender.",
-       "en": "Hunting for culprits makes people hide mistakes; the next incident gets harder to understand."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Só “foi resolvido”",
-       "en": "Just “it was fixed”"
+       "pt": "Só um aviso curto de que “foi resolvido”, para não assustar os visitantes com detalhes",
+       "en": "Just a short note that “it was fixed”, so visitors aren't alarmed by details"
       },
       "ok": false,
       "fb": {
@@ -557,17 +557,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "O forno ocupado: é o trecho mais fundo que concentra o tempo",
-      "en": "The busy oven: it's the deepest leg holding the time"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: a cozinha só parece lenta porque esperou o forno.",
-      "en": "Right: the kitchen only looks slow because it waited for the oven."
-     }
-    },
-    {
-     "texto": {
       "pt": "A cozinha inteira, que levou 45 minutos",
       "en": "The whole kitchen, which took 45 minutes"
      },
@@ -575,6 +564,17 @@
      "fb": {
       "pt": "A cozinha é o pai; dentro dela, 40 minutos foram do forno.",
       "en": "The kitchen is the parent; inside it, 40 minutes belonged to the oven."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O forno ocupado: é o trecho mais fundo que concentra o tempo",
+      "en": "The busy oven: it's the deepest leg holding the time"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a cozinha só parece lenta porque esperou o forno.",
+      "en": "Right: the kitchen only looks slow because it waited for the oven."
      }
     },
     {

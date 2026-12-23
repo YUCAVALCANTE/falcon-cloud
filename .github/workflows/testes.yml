@@ -1,0 +1,53 @@
+# Testes do Falcon.cloud. O job "conteudo" é o check obrigatório da main (ruleset):
+# 1) o conteúdo gerado (missões, arte, aulas, ementa) está em dia com as fontes em ferramentas/ e ementa/conteudo/;
+# 2) todo JavaScript compila e toda bancada tem meta alcançável;
+# 3) num Chromium de verdade: o jogo inteiro é jogado (24 missões, diagnóstico, revisão, projeto final e certificado),
+#    a conta opcional é testada com o Supabase simulado e o axe-core audita WCAG 2.2 AA no computador, no celular e em 320 px.
+# Detalhes em ACESSIBILIDADE.md.
+name: Testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  conteudo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Conteúdo gerado em dia
+        run: |
+          python3 ferramentas/gerar_missoes.py --conferir
+          python3 ferramentas/gerar_arte.py --conferir
+          python3 ferramentas/gerar_aulas.py --conferir
+          (cd ementa && python3 scripts/gerar.py --conferir)
+      - name: JavaScript compila
+        run: find js ementa/js testes ferramentas -name "*.js" -o -name "*.mjs" | xargs -n1 node --check
+      - name: Bancadas com meta alcançável
+        run: node testes/bancadas.test.mjs
+      - name: Instalar Playwright e axe-core
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Servir o site como em yucavalcante.com/falcon-cloud/
+        run: |
+          mkdir -p /tmp/srv/code-fauna/js && touch /tmp/srv/code-fauna/js/medicao.js
+          ln -s "$GITHUB_WORKSPACE" /tmp/srv/falcon-cloud
+          (cd /tmp/srv && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          for i in $(seq 1 20); do curl -fs http://localhost:8000/falcon-cloud/ >/dev/null && break; sleep 0.5; done
+      - name: Jogar o jogo inteiro
+        run: node testes/jogo.mjs http://localhost:8000/falcon-cloud/
+      - name: Conta opcional (Supabase simulado)
+        run: node testes/conta.mjs http://localhost:8000/falcon-cloud/
+      - name: Acessibilidade do jogo e das páginas de texto
+        run: node testes/acessibilidade.mjs http://localhost:8000/falcon-cloud/
+      - name: Acessibilidade da ementa
+        run: node ementa/scripts/acessibilidade.mjs http://localhost:8000/falcon-cloud/ementa/

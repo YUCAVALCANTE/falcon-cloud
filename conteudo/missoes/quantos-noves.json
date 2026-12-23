@@ -138,17 +138,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "menor que 99,9%",
-      "en": "lower than 99.9%"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: cerca de 99,7%.",
-      "en": "Right: about 99.7%."
-     }
-    },
-    {
-     "texto": {
       "pt": "99,9%",
       "en": "99.9%"
      },
@@ -167,6 +156,17 @@
      "fb": {
       "pt": "Maior só com cópias em paralelo.",
       "en": "Higher only with copies in parallel."
+     }
+    },
+    {
+     "texto": {
+      "pt": "menor que 99,9%",
+      "en": "lower than 99.9%"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cerca de 99,7%.",
+      "en": "Right: about 99.7%."
      }
     }
    ]
@@ -354,6 +354,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Boa ideia: com redundância em todas as peças e várias regiões, dá para chegar a 100%",
+       "en": "Good idea: with redundancy in every part and several regions, 100% is reachable"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sempre sobra alguma falha conjunta, erro humano ou da rede do próprio visitante.",
+       "en": "There's always some joint failure, human error or the visitor's own network left."
+      }
+     },
+     {
+      "texto": {
        "pt": "100% não existe: cada nove a mais custa muito mais. A meta sai do que os visitantes precisam",
        "en": "100% doesn't exist: each extra nine costs far more. The target comes from what visitors need"
       },
@@ -365,19 +376,8 @@
      },
      {
       "texto": {
-       "pt": "Boa ideia, com bastante redundância dá",
-       "en": "Good idea, with enough redundancy it works"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Sempre sobra alguma falha conjunta, erro humano ou da rede do próprio visitante.",
-       "en": "There's always some joint failure, human error or the visitor's own network left."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Prometer 100% e não contar as quedas pequenas",
-       "en": "Promise 100% and not count the small outages"
+       "pt": "Prometer 100% e só contar como queda o que passar de uma hora",
+       "en": "Promise 100% and only count as downtime what lasts over an hour"
       },
       "ok": false,
       "fb": {

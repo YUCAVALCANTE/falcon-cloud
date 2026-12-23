@@ -138,17 +138,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Os 11 noves de durabilidade",
-      "en": "The 11 nines of durability"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Durabilidade guardou a exclusão com perfeição.",
-      "en": "Durability stored the deletion perfectly."
-     }
-    },
-    {
-     "texto": {
       "pt": "Versionamento ou backup",
       "en": "Versioning or a backup"
      },
@@ -156,6 +145,17 @@
      "fb": {
       "pt": "Isso: só eles voltam no tempo.",
       "en": "Right: only they go back in time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os 11 noves de durabilidade",
+      "en": "The 11 nines of durability"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Durabilidade guardou a exclusão com perfeição.",
+      "en": "Durability stored the deletion perfectly."
      }
     }
    ]
@@ -296,17 +296,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Na mesma pasta dos originais, para achar fácil",
-       "en": "In the same folder as the originals, to find it easily"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Quem apagar a pasta (ou um invasor com a mesma senha) apaga o backup junto.",
-       "en": "Whoever deletes the folder (or an intruder with the same password) deletes the backup too."
-      }
-     },
-     {
-      "texto": {
        "pt": "Numa conta separada, com outra senha, de preferência em outra região",
        "en": "In a separate account, with another password, ideally in another region"
       },
@@ -314,6 +303,17 @@
       "fb": {
        "pt": "Isso: o backup não pode cair junto com o original.",
        "en": "Right: the backup mustn't go down with the original."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na mesma pasta dos originais, para achar fácil",
+       "en": "In the same folder as the originals, to find it easily"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem apagar a pasta (ou um invasor com a mesma senha) apaga o backup junto.",
+       "en": "Whoever deletes the folder (or an intruder with the same password) deletes the backup too."
       }
      },
      {
@@ -421,8 +421,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Um serviço com mais durabilidade",
-      "en": "A service with more durability"
+      "pt": "Um serviço com ainda mais durabilidade, de 12 noves em vez de 11",
+      "en": "A service with even more durability, 12 nines instead of 11"
      },
      "ok": false,
      "fb": {
@@ -443,8 +443,8 @@
     },
     {
      "texto": {
-      "pt": "Sincronizar mais vezes por dia",
-      "en": "Syncing more times a day"
+      "pt": "Sincronizar mais vezes por dia, para a cópia nunca ficar atrasada",
+      "en": "Syncing more times a day, so the copy is never behind"
      },
      "ok": false,
      "fb": {

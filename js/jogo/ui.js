@@ -72,7 +72,7 @@ export function retorno(tipo, titulo, ...texto) {
   // O Falcon reage junto: comemora no acerto e inclina a cabeça, pensando, no erro.
   const ave = falconAnimado({ tamanho: 'mini' });
   requestAnimationFrame(() => requestAnimationFrame(() => ave.reagir(tipo === 'ok' ? 'feliz' : 'pensa')));
-  return h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, ave.el, h('div', { class: 'retorno-corpo' }, ...corpo));
+  return h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, h('span', { class: 'retorno-poleiro' }, ave.el), h('div', { class: 'retorno-corpo' }, ...corpo));
 }
 
 // Escolha acessível: um grupo de botões; cada um mostra o retorno da alternativa.

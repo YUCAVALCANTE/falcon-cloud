@@ -286,6 +286,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Apagar o repositório e criar outro limpo, sem a senha no histórico",
+       "en": "Delete the repository and create a clean one, without the password in the history"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O robô já copiou a senha. Ela continua funcionando.",
+       "en": "The bot has already copied the password. It still works."
+      }
+     },
+     {
+      "texto": {
        "pt": "Trocar a senha do banco agora, pôr a nova no cofre e depois conferir nos registros se alguém entrou",
        "en": "Change the database password now, put the new one in the vault and then check the logs to see if anyone got in"
       },
@@ -297,19 +308,8 @@
      },
      {
       "texto": {
-       "pt": "Apagar o repositório",
-       "en": "Delete the repository"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "O robô já copiou a senha. Ela continua funcionando.",
-       "en": "The bot has already copied the password. It still works."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Tornar o repositório privado",
-       "en": "Make the repository private"
+       "pt": "Tornar o repositório privado e apagar o commit que tinha a senha",
+       "en": "Make the repository private and delete the commit that had the password"
       },
       "ok": false,
       "fb": {
@@ -366,8 +366,8 @@
      },
      {
       "texto": {
-       "pt": "Só em trânsito: o disco fica no provedor",
-       "en": "Only in transit: the disk stays with the provider"
+       "pt": "Só em trânsito: o disco fica guardado no provedor, que já protege o prédio",
+       "en": "Only in transit: the disk stays with the provider, who already guards the building"
       },
       "ok": false,
       "fb": {
@@ -377,8 +377,8 @@
      },
      {
       "texto": {
-       "pt": "Nenhum: a rede é privada",
-       "en": "Neither: the network is private"
+       "pt": "Nenhum dos dois: a rede entre as peças é privada e ninguém de fora entra nela",
+       "en": "Neither: the network between the parts is private and nobody outside gets in"
       },
       "ok": false,
       "fb": {
@@ -425,19 +425,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Trocar a senha já, dar uma conta própria a cada funcionário e guardar as senhas num gerenciador, não em papel",
-      "en": "Change the password now, give each employee their own account and keep passwords in a manager, not on paper"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: rotação, identidade por pessoa e um cofre.",
-      "en": "Right: rotation, one identity per person and a vault."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Esconder o papel embaixo do teclado",
-      "en": "Hide the note under the keyboard"
+      "pt": "Tirar o papel do monitor e guardá-lo numa gaveta trancada da recepção",
+      "en": "Take the note off the monitor and keep it in a locked drawer at reception"
      },
      "ok": false,
      "fb": {
@@ -447,13 +436,24 @@
     },
     {
      "texto": {
-      "pt": "Nada: ele não trabalha mais lá",
-      "en": "Nothing: they don't work there anymore"
+      "pt": "Nada: ele saiu em bons termos e assinou um termo de confidencialidade",
+      "en": "Nothing: they left on good terms and signed a confidentiality agreement"
      },
      "ok": false,
      "fb": {
       "pt": "Saber a senha ainda dá acesso.",
       "en": "Knowing the password still gives access."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar a senha já, dar uma conta própria a cada funcionário e guardar as senhas num gerenciador, não em papel",
+      "en": "Change the password now, give each employee their own account and keep passwords in a manager, not on paper"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: rotação, identidade por pessoa e um cofre.",
+      "en": "Right: rotation, one identity per person and a vault."
      }
     }
    ]

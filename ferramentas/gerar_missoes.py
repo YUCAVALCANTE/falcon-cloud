@@ -17,6 +17,8 @@ Formato de uma etapa (lido por js/jogo/motor.js):
     concluir   texto depois do acerto;  regra: frase para o diário de campo
 Preços, regiões e números são fictícios: servem para comparar escolhas, não para orçar contas reais.
 """
+import copy
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -71,11 +73,38 @@ def conferir_estrutura():
     return erros
 
 
+def espalhar(opcoes, chave):
+    """Muda a posição da opção certa de um jeito fixo (mesma chave, mesma ordem), para a resposta não morar
+    sempre na letra A. As outras opções mantêm a ordem em que foram escritas."""
+    if not opcoes or sum(1 for o in opcoes if o.get("ok")) != 1:
+        return opcoes
+    certa = next(o for o in opcoes if o.get("ok"))
+    resto = [o for o in opcoes if o is not certa]
+    alvo = int(hashlib.sha256(chave.encode()).hexdigest(), 16) % len(opcoes)
+    return resto[:alvo] + [certa] + resto[alvo:]
+
+
+def com_opcoes_espalhadas(m):
+    m = copy.deepcopy(m)
+    for k, et in enumerate(m["etapas"] + [m.get("transferencia") or {}]):
+        r = et.get("resposta") or {}
+        if r.get("tipo") == "escolha":
+            r["opcoes"] = espalhar(r["opcoes"], f"{m['id']}:{k}")
+    conf = (m.get("licao") or {}).get("confira")
+    if conf:
+        conf["opcoes"] = espalhar(conf["opcoes"], f"{m['id']}:confira")
+    return m
+
+
 def arquivos():
     out = {DEST / "mundos.json": {"versao": 1, "mundos": MUNDOS, "atos": ATOS}}
     for m in MISSOES:
-        out[DEST / "missoes" / f"{m['id']}.json"] = m
-    out[DEST / "projeto.json"] = PROJETO
+        out[DEST / "missoes" / f"{m['id']}.json"] = com_opcoes_espalhadas(m)
+    proj = copy.deepcopy(PROJETO)
+    for q in proj["perguntas"]:
+        if q["resposta"]["tipo"] == "escolha":
+            q["resposta"]["opcoes"] = espalhar(q["resposta"]["opcoes"], f"projeto:{q['id']}")
+    out[DEST / "projeto.json"] = proj
     return {p: json.dumps(d, ensure_ascii=False, indent=1) + "\n" for p, d in out.items()}
 
 

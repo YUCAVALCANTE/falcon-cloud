@@ -1,7 +1,7 @@
 // Falcon.cloud: projeto final "O posto de saúde flutuante" (GDD: rubrica de 100 pontos, aprovação com 80 e sem erro crítico;
 // pode revisar e reenviar). Abre depois das missões. Aprovado, entra no progresso como missoes["projeto-final"]
 // = { concluida: true, nota }, e é assim que o banco confere o certificado (mínimo = missões + 1).
-import { tx, L, t } from './i18n.js';
+import { tx, L, t, getLang } from './i18n.js';
 import { h, limpar, rico, anunciar, retorno, fala } from './ui.js';
 import { conferirNumero } from './logica.js';
 import * as E from './estado.js';
@@ -83,7 +83,7 @@ export function telaProjeto(C, P, raiz) {
     const motivo = av.aprovado
       ? L('O Capitão Brás aprovou a arquitetura do posto de saúde. O certificado já pode ser emitido.', 'Captain Brás approved the health post\'s architecture. The certificate can now be issued.')
       : av.criticos.length
-        ? L('Há um erro crítico: ele reprova mesmo com nota alta. Leia o retorno nas perguntas marcadas, revise e envie de novo.', 'There\'s a critical error: it fails the report even with a high score. Read the feedback on the marked questions, revise and resubmit.')
+        ? L(`Há um erro crítico na pergunta ${av.criticos.map(id => P.perguntas.findIndex(q => q.id === id) + 1).join(' e ')}: ele reprova mesmo com nota alta. Leia o retorno dela, revise e envie de novo.`, `There's a critical error in question ${av.criticos.map(id => P.perguntas.findIndex(q => q.id === id) + 1).join(' and ')}: it fails the report even with a high score. Read its feedback, revise and resubmit.`)
         : L(`Para aprovar são ${P.minimo} pontos. Leia o retorno nas perguntas marcadas, revise e envie de novo.`, `You need ${P.minimo} points to pass. Read the feedback on the marked questions, revise and resubmit.`);
     limpar(resultado).append(h('section', { class: `cartao proj-nota ${av.aprovado ? 'aprovado' : 'revisar'}`, 'aria-labelledby': 'proj-nota-t' },
       av.aprovado ? fala('bras', h('p', {}, motivo)) : null,
@@ -122,6 +122,7 @@ export function telaProjeto(C, P, raiz) {
   limpar(raiz).append(h('article', { class: 'pagina-projeto envelope' }, voltar,
     h('p', { class: 'sobre' }, L('Projeto final · Ilhas do conselho', 'Final project · Council islands')),
     h('h1', { tabindex: '-1' }, tx(P.titulo)),
+    h('figure', { class: 'proj-cena', 'aria-hidden': 'true' }, h('img', { src: getLang() === 'en' ? 'img/cena-en.svg' : 'img/cena.svg', alt: '', width: 1440, height: 860 })),
     fala('bras', rico(P.abertura)),
     h('section', { class: 'cartao dossie', 'aria-labelledby': 'dossie-t' },
       h('h2', { id: 'dossie-t' }, L('Dossiê do posto de saúde', 'Health post dossier')),

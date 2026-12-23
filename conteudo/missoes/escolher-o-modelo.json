@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Ganha controle; paga com mais trabalho de manutenção",
-      "en": "You gain control; you pay with more maintenance work"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: liberdade vem com tarefas.",
-      "en": "Right: freedom comes with chores."
-     }
-    },
-    {
-     "texto": {
       "pt": "Ganha menos trabalho; paga com menos controle",
       "en": "You gain less work; you pay with less control"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "É o contrário: IaaS dá mais controle e mais trabalho.",
       "en": "It's the other way round: IaaS gives more control and more work."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ganha controle; paga com mais trabalho de manutenção",
+      "en": "You gain control; you pay with more maintenance work"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: liberdade vem com tarefas.",
+      "en": "Right: freedom comes with chores."
      }
     }
    ]
@@ -285,17 +285,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ela tem razão: controle nunca é demais",
-       "en": "She's right: you can never have too much control"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Controle que ninguém usa vira só trabalho e risco.",
-       "en": "Control nobody uses just becomes work and risk."
-      }
-     },
-     {
-      "texto": {
        "pt": "PaaS agora; se um dia o site precisar de algo que a plataforma não dá, migrar só essa parte",
        "en": "PaaS now; if the site ever needs something the platform can't give, migrate just that part"
       },
@@ -307,8 +296,19 @@
      },
      {
       "texto": {
-       "pt": "SaaS, porque é o mais barato",
-       "en": "SaaS, because it's the cheapest"
+       "pt": "Ela tem razão: com IaaS a equipe controla tudo e não fica presa às limitações da plataforma",
+       "en": "She's right: with IaaS the team controls everything and isn't stuck with the platform's limits"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Controle que ninguém usa vira só trabalho e risco.",
+       "en": "Control nobody uses just becomes work and risk."
+      }
+     },
+     {
+      "texto": {
+       "pt": "SaaS, porque é o mais barato e ninguém da equipe precisa cuidar de servidor",
+       "en": "SaaS, because it's the cheapest and nobody on the team has to look after servers"
       },
       "ok": false,
       "fb": {
@@ -365,8 +365,8 @@
      },
      {
       "texto": {
-       "pt": "Nenhum: se ficou bom, está decidido",
-       "en": "None: if it turned out well, it's settled"
+       "pt": "Nenhum: o banco é gerenciado, rápido e barato, então a escolha está decidida",
+       "en": "None: the database is managed, fast and cheap, so the choice is settled"
       },
       "ok": false,
       "fb": {
@@ -376,8 +376,8 @@
      },
      {
       "texto": {
-       "pt": "O banco vai ficar mais lento com o tempo",
-       "en": "The database will get slower over time"
+       "pt": "O banco exclusivo vai ficar mais lento à medida que os dados crescerem",
+       "en": "The exclusive database will get slower as the data grows"
       },
       "ok": false,
       "fb": {
@@ -424,17 +424,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Tudo em máquinas virtuais, para ter controle",
-      "en": "Everything on virtual machines, for control"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Duas pessoas não vão conseguir manter três sistemas próprios atualizados.",
-      "en": "Two people won't keep three systems of their own up to date."
-     }
-    },
-    {
-     "texto": {
       "pt": "Doações e boletim em SaaS; o sistema de rotas, que é código próprio, em PaaS",
       "en": "Donations and newsletter on SaaS; the routing system, which is its own code, on PaaS"
      },
@@ -442,6 +431,17 @@
      "fb": {
       "pt": "Isso: o pronto onde existe pronto, e plataforma para o código próprio.",
       "en": "Right: ready-made where it exists, and a platform for its own code."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tudo em máquinas virtuais, para ter controle",
+      "en": "Everything on virtual machines, for control"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Duas pessoas não vão conseguir manter três sistemas próprios atualizados.",
+      "en": "Two people won't keep three systems of their own up to date."
      }
     },
     {

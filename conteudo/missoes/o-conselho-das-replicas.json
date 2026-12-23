@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Não: 1 + 1 não passa de 3",
-      "en": "No: 1 + 1 doesn't exceed 3"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: a leitura pode cair numa réplica que ainda não sabe.",
-      "en": "Right: the read may land on a replica that doesn't know yet."
-     }
-    },
-    {
-     "texto": {
       "pt": "Sim: todas as réplicas recebem a escrita",
       "en": "Yes: every replica receives the write"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "Recebem, mas não ao mesmo tempo; com W = 1, a confirmação vem antes.",
       "en": "They do, but not at once; with W = 1, confirmation comes first."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: 1 + 1 não passa de 3",
+      "en": "No: 1 + 1 doesn't exceed 3"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a leitura pode cair numa réplica que ainda não sabe.",
+      "en": "Right: the read may land on a replica that doesn't know yet."
      }
     }
    ]
@@ -295,19 +295,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ninguém conseguiu fazer reserva: toda escrita precisa das 3 réplicas",
-       "en": "Nobody could make a booking: every write needs all 3 replicas"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: W = N troca tolerância a falha de escrita por leitura rápida.",
-       "en": "Right: W = N trades write fault tolerance for fast reads."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Nada: as outras duas ilhas cobriram",
-       "en": "Nothing: the other two islands covered"
+       "pt": "Nada: as outras duas ilhas continuaram atendendo leituras e escritas normalmente",
+       "en": "Nothing: the other two islands kept serving reads and writes as usual"
       },
       "ok": false,
       "fb": {
@@ -317,13 +306,24 @@
      },
      {
       "texto": {
-       "pt": "As leituras mostraram dados velhos",
-       "en": "Reads showed stale data"
+       "pt": "As leituras passaram a mostrar reservas antigas, de antes da queda da ilha",
+       "en": "Reads started showing old bookings, from before the island went down"
       },
       "ok": false,
       "fb": {
        "pt": "Com W = 3, todas as réplicas vivas têm o dado novo; o problema foi não conseguir escrever.",
        "en": "With W = 3, all live replicas have the new data; the problem was being unable to write."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ninguém conseguiu fazer reserva: toda escrita precisa das 3 réplicas",
+       "en": "Nobody could make a booking: every write needs all 3 replicas"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: W = N troca tolerância a falha de escrita por leitura rápida.",
+       "en": "Right: W = N trades write fault tolerance for fast reads."
       }
      }
     ]

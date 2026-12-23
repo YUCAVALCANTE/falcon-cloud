@@ -1,6 +1,7 @@
 // Falcon.cloud: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla FST, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { imagemLugar } from './mapa.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, svgUso } from './ui.js';
 import * as E from './estado.js';
@@ -26,11 +27,19 @@ export function telaCertificado(C, raiz) {
   const titulo = L('Certificado', 'Certificate');
 
   const projetoFalta = C.projeto && !st.missoes[C.projeto.id]?.concluida;
+  // prévia: as 12 ilhas viram o selo do certificado; cada mundo concluído acende a sua
+  const previa = () => h('figure', { class: 'cert-previa' },
+    h('ol', { class: 'cert-ilhas' }, C.mundos.map(m => {
+      const ok = m.missoes.every(id => st.missoes[id]?.concluida);
+      return h('li', { class: ok ? 'acesa' : '' }, h('img', { src: imagemLugar(m.numero), alt: '', width: 400, height: 390 }),
+        h('span', {}, h('span', { class: 'visualmente-oculto' }, ok ? L('concluído: ', 'completed: ') : L('falta: ', 'to do: ')), String(m.numero).padStart(2, '0'), ' ', h('span', { lang: 'en' }, m.nome)));
+    })),
+    h('figcaption', {}, L(`${C.mundos.filter(m => m.missoes.every(id => st.missoes[id]?.concluida)).length} de ${C.mundos.length} ilhas acesas`, `${C.mundos.filter(m => m.missoes.every(id => st.missoes[id]?.concluida)).length} of ${C.mundos.length} islands lit`)));
   if (feitas === total && projetoFalta) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
       h('p', { class: 'sobre' }, 'Falcon.cloud'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points.`)),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project'))), previa()));
     return;
   }
   if (feitas < total) {
@@ -38,7 +47,7 @@ export function telaCertificado(C, raiz) {
       h('p', { class: 'sobre' }, 'Falcon.cloud'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas${C.projeto ? ' e o projeto final for aprovado' : ''}.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete${C.projeto ? ' and the final project is passed' : ''}.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Seguir a jornada', 'Continue the journey'))), previa()));
     return;
   }
 

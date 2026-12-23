@@ -4,7 +4,7 @@
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
 import { falconAnimado, retratoVivo } from './mascote.js';
-import { mapaDoArquipelago, icone } from './mapa.js';
+import { mapaDoArquipelago, icone, imagemLugar } from './mapa.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
 import * as E from './estado.js';
@@ -319,7 +319,7 @@ function telaDiario() {
     else leitura = L('Ainda poucas previsões para dizer muito. Continue registrando a sua certeza com honestidade.', 'Still too few predictions to say much. Keep recording your confidence honestly.');
   }
   const blocosRegras = C.mundos.map(m => h('section', { class: 'diario-mundo' },
-    h('h2', {}, `${t('mundo', { n: m.numero })} · `, h('span', { lang: 'en' }, m.nome)),
+    h('h2', {}, h('img', { src: imagemLugar(m.numero), alt: '', width: 400, height: 390 }), h('span', {}, `${t('mundo', { n: m.numero })} · `, h('span', { lang: 'en' }, m.nome))),
     m.missoes.map(id => {
       const def = C.missoes[id], r = st.missoes[id];
       const regras = [...def.etapas, def.transferencia].map((et, i) => (r?.etapas?.[i] || (et === def.transferencia && r?.transf)) && et.regra ? et.regra : null).filter(Boolean);

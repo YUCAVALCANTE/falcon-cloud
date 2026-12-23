@@ -359,19 +359,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O visitante sai sem saber se comprou, e o ingresso pode ser vendido duas vezes",
-       "en": "The visitor leaves without knowing whether they bought it, and the ticket could be sold twice"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: o que decide o resultado não pode esperar.",
-       "en": "Right: whatever decides the outcome can't wait."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Nada: o pagamento só demora um pouco mais",
-       "en": "Nothing: payment just takes a bit longer"
+       "pt": "Nada grave: o pagamento só demora um pouco mais e o visitante tenta de novo depois",
+       "en": "Nothing serious: payment just takes a bit longer and the visitor tries again later"
       },
       "ok": false,
       "fb": {
@@ -381,13 +370,24 @@
      },
      {
       "texto": {
-       "pt": "Fica mais seguro",
-       "en": "It becomes safer"
+       "pt": "Fica mais seguro, porque o banco fica esperando a resposta do pagamento antes de seguir",
+       "en": "It gets safer, because the database waits for the payment's answer before moving on"
       },
       "ok": false,
       "fb": {
        "pt": "Não muda a segurança; muda quando a resposta chega.",
        "en": "It doesn't change security; it changes when the answer arrives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O visitante sai sem saber se comprou, e o ingresso pode ser vendido duas vezes",
+       "en": "The visitor leaves without knowing whether they bought it, and the ticket could be sold twice"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o que decide o resultado não pode esperar.",
+       "en": "Right: whatever decides the outcome can't wait."
       }
      }
     ]

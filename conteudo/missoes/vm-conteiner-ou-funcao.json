@@ -457,6 +457,17 @@
    "opcoes": [
     {
      "texto": {
+      "pt": "Funções não aguentam pagamentos: elas caem quando chegam muitas chamadas juntas",
+      "en": "Functions can't handle payments: they fall over when many calls arrive together"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aguentam. O problema é o tempo da primeira resposta.",
+      "en": "They can. The problem is the first response time."
+     }
+    },
+    {
+     "texto": {
       "pt": "A partida a frio: a primeira chamada depois de um tempo parado demora mais",
       "en": "Cold start: the first call after idle time takes longer"
      },
@@ -468,19 +479,8 @@
     },
     {
      "texto": {
-      "pt": "Funções não aguentam pagamentos",
-      "en": "Functions can't handle payments"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Aguentam. O problema é o tempo da primeira resposta.",
-      "en": "They can. The problem is the first response time."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Funções são sempre mais caras",
-      "en": "Functions are always more expensive"
+      "pt": "Funções são sempre mais caras do que uma VM ligada o tempo todo",
+      "en": "Functions always cost more than a VM that's on all the time"
      },
      "ok": false,
      "fb": {

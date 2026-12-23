@@ -91,15 +91,18 @@ def albatroz(k):
       ([(200,-62),(270,-78),(250,-70)], G, 'm'),
       # cauda curta
       ([(70,-6),(114,-10),(110,12),(70,14)], C, 'l'),
-      # corpo robusto (maior)
-      ([(-48,-28),(22,-36),(80,-12),(76,8),(-40,6)], C, 'L'),
-      ([(-40,6),(76,8),(62,28),(-24,28)], C, 'm'),
-      # cabeça
-      ([(-76,-34),(-44,-44),(-30,-22),(-40,6),(-68,-6)], C, 'L'),
-      # bico grosso rosado com a ponta em gancho
-      ([(-76,-34),(-68,-6),(-126,-18),(-124,-28)], rosa, 'l'),
-      ([(-68,-6),(-126,-18),(-116,-8),(-72,2)], rosa, 'd'),
-      ([(-124,-28),(-136,-18),(-126,-18)], tom(rosa,.8), 'm'),
+      # corpo robusto: peito cheio e barriga funda
+      ([(-50,-34),(24,-40),(84,-14),(78,10),(-44,10)], C, 'L'),
+      ([(-44,10),(78,10),(60,34),(6,42),(-30,32)], C, 'm'),
+      # pescoço grosso ligando a cabeça ao peito
+      ([(-62,-50),(-30,-46),(-22,-10),(-50,6)], C, 'm'),
+      # cabeça grande e arredondada (testa alta, nuca cheia)
+      ([(-96,-58),(-78,-76),(-50,-78),(-30,-62),(-34,-40),(-62,-30),(-90,-40)], C, 'L'),
+      ([(-90,-40),(-62,-30),(-34,-40),(-50,-14),(-80,-20)], C, 'l'),
+      # bico grosso rosado, maior, com a ponta em gancho do mesmo bico
+      ([(-96,-58),(-90,-40),(-80,-20),(-150,-40),(-150,-50)], rosa, 'l'),
+      ([(-80,-20),(-150,-40),(-140,-30),(-86,-14)], rosa, 'd'),
+      ([(-150,-50),(-162,-40),(-150,-40)], tom(rosa,.8), 'm'),
       # asa de cá (esquerda, desce em direção ao observador), base larga e quebra no punho
       ([(-30,-20),(44,-8),(-90,36),(-170,48),(-80,10)], C, 'L'),
       ([(40,-6),(46,10),(-80,48),(-170,48),(-90,34)], G, 'd'),
@@ -107,7 +110,33 @@ def albatroz(k):
       ([(-170,48),(-270,70),(-200,52),(-130,30)], G, 'm'),
       ([(-170,48),(-80,48),(-200,60),(-270,70)], G, 'D'),
     ]
-    olho = f'<circle cx="-60" cy="-26" r="3.6" fill="{G}"/><circle cx="-60.8" cy="-27" r="1.1" fill="#fff"/>'
+    olho = f'<circle cx="-70" cy="-56" r="4.6" fill="{G}"/><circle cx="-71.2" cy="-57.4" r="1.4" fill="#fff"/>'
+    return peca(k, f) + olho
+
+
+def albatroz_busto(k):
+    """Retrato do Capitão Brás: albatroz-errante de perfil, testa baixa que escorrega até o bico enorme, rosado,
+    com o tubo do nariz e a ponta em gancho; pescoço grosso e peito brancos; atrás, a asa dobrada, escura por cima.
+    Desenhado para o quadro de 60 px."""
+    G, C, Lr = GRAFITE, PAPEL, LARANJA
+    rosa = tom(Lr, 1.42)
+    f = [
+      # asa dobrada atrás do peito: borda clara na frente, dorso da asa escuro
+      ([(-10,-24),(50,-30),(90,130),(30,130)], G, 'm'),
+      ([(-10,-24),(20,-26),(40,130),(0,130)], C, 'd'),
+      # peito e pescoço
+      ([(-96,-30),(-20,-30),(0,10),(6,130),(-120,130),(-118,20)], C, 'L'),
+      ([(-60,-24),(-20,-30),(0,10),(-30,30)], C, 'm'),
+      # cabeça baixa e comprida
+      ([(-102,-50),(-74,-66),(-42,-66),(-20,-50),(-20,-30),(-60,-24),(-96,-30)], C, 'L'),
+      ([(-74,-66),(-42,-66),(-20,-50),(-56,-54)], C, 'l'),
+      # bico enorme, rosado, com o tubo do nariz e o gancho na ponta
+      ([(-102,-50),(-96,-30),(-102,-22),(-172,-36),(-176,-44)], rosa, 'l'),
+      ([(-102,-22),(-172,-36),(-166,-28),(-104,-14)], rosa, 'd'),
+      ([(-104,-50),(-146,-46),(-146,-42),(-104,-44)], tom(rosa, .82), 'm'),
+      ([(-176,-44),(-186,-34),(-172,-36)], tom(rosa, .75), 'm'),
+    ]
+    olho = f'<circle cx="-64" cy="-50" r="4.4" fill="{G}"/><circle cx="-65.2" cy="-51.4" r="1.4" fill="#fff"/>'
     return peca(k, f) + olho
 
 if __name__ == "__main__":

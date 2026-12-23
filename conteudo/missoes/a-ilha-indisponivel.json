@@ -156,17 +156,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, porque são duas",
-      "en": "Yes, because there are two"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "As duas dependem da mesma energia e da mesma rede: caem juntas.",
-      "en": "Both depend on the same power and network: they go down together."
-     }
-    },
-    {
-     "texto": {
       "pt": "Não: precisam estar em zonas diferentes",
       "en": "No: they need to be in different zones"
      },
@@ -174,6 +163,17 @@
      "fb": {
       "pt": "Isso: redundância só vale se as cópias não falham juntas.",
       "en": "Right: redundancy only counts if the copies don't fail together."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim: duas cópias já bastam, onde quer que estejam",
+      "en": "Yes: two copies are enough, wherever they are"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As duas dependem da mesma energia e da mesma rede: caem juntas.",
+      "en": "Both depend on the same power and network: they go down together."
      }
     }
    ]
@@ -434,6 +434,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "A réplica do banco, que estava na ilha B e não deu conta das leituras",
+       "en": "The database replica, which was on island B and couldn't keep up with reads"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A réplica estava em outra ilha e com failover: essa parte estava certa.",
+       "en": "The replica was on another island with failover: that part was right."
+      }
+     },
+     {
+      "texto": {
        "pt": "O balanceador, que morava só na ilha A",
        "en": "The load balancer, which lived only on island A"
       },
@@ -445,19 +456,8 @@
      },
      {
       "texto": {
-       "pt": "A réplica do banco",
-       "en": "The database replica"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "A réplica estava em outra ilha e com failover: essa parte estava certa.",
-       "en": "The replica was on another island with failover: that part was right."
-      }
-     },
-     {
-      "texto": {
-       "pt": "As instâncias",
-       "en": "The instances"
+       "pt": "As instâncias da aplicação, que eram poucas para atender as duas ilhas",
+       "en": "The application instances, which were too few to serve both islands"
       },
       "ok": false,
       "fb": {

@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Na sub-rede privada, aceitando só a aplicação",
-      "en": "In the private subnet, accepting only the application"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: ninguém da internet sequer vê a porta dele.",
-      "en": "Right: nobody on the internet even sees its port."
-     }
-    },
-    {
-     "texto": {
       "pt": "Na sub-rede pública, com uma senha forte",
       "en": "In the public subnet, with a strong password"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "Senha forte ajuda, mas deixar a porta na rua convida tentativas sem fim.",
       "en": "A strong password helps, but leaving the door on the street invites endless attempts."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na sub-rede privada, aceitando só a aplicação",
+      "en": "In the private subnet, accepting only the application"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ninguém da internet sequer vê a porta dele.",
+      "en": "Right: nobody on the internet even sees its port."
      }
     }
    ]
@@ -257,17 +257,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Aceitar a porta do banco de qualquer endereço (0.0.0.0/0)",
-       "en": "Accept the database port from any address (0.0.0.0/0)"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Se um dia alguém mudar a sub-rede, a porta fica aberta para o mundo. Regra larga demais.",
-       "en": "If someone changes the subnet one day, the port is open to the world. Rule too broad."
-      }
-     },
-     {
-      "texto": {
        "pt": "Aceitar a porta do banco só do grupo das instâncias da aplicação",
        "en": "Accept the database port only from the application instances' group"
       },
@@ -275,6 +264,17 @@
       "fb": {
        "pt": "Isso: a regra diz exatamente quem precisa falar com o banco, e mais ninguém.",
        "en": "Right: the rule says exactly who needs to talk to the database, and nobody else."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aceitar a porta do banco de qualquer endereço (0.0.0.0/0)",
+       "en": "Accept the database port from any address (0.0.0.0/0)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se um dia alguém mudar a sub-rede, a porta fica aberta para o mundo. Regra larga demais.",
+       "en": "If someone changes the subnet one day, the port is open to the world. Rule too broad."
       }
      },
      {
@@ -326,13 +326,24 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ótimo plano: outra região é sempre mais segura",
-       "en": "Great plan: another region is always safer"
+       "pt": "Ótimo plano: outra região, em outro país, é sempre mais segura contra desastres",
+       "en": "Great plan: another region, in another country, is always safer against disasters"
       },
       "ok": false,
       "fb": {
        "pt": "Mais resiliente, talvez, mas viola a lei. Requisito legal vem antes.",
        "en": "More resilient, maybe, but it breaks the law. Legal requirements come first."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não fazer réplica nenhuma, para não arriscar levar os dados para fora de Cirrus",
+       "en": "Make no replica at all, to avoid any risk of taking the data out of Cirrus"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dá para ter resiliência dentro das regras: zonas diferentes na mesma região.",
+       "en": "You can have resilience within the rules: different zones in the same region."
       }
      },
      {
@@ -344,17 +355,6 @@
       "fb": {
        "pt": "Isso: a escolha de região depende de lei, latência e custo, não só de resiliência.",
        "en": "Right: choosing a region depends on law, latency and cost, not just resilience."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Não fazer réplica nenhuma, para não arriscar",
-       "en": "Make no replica at all, to avoid the risk"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Dá para ter resiliência dentro das regras: zonas diferentes na mesma região.",
-       "en": "You can have resilience within the rules: different zones in the same region."
       }
      }
     ]
@@ -396,6 +396,17 @@
    "opcoes": [
     {
      "texto": {
+      "pt": "Manter a porta aberta para a internet e trocar a senha da câmera toda semana",
+      "en": "Keep the port open to the internet and change the camera's password every week"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Senha ajuda, mas a porta continua exposta a qualquer um tentando.",
+      "en": "The password helps, but the port stays exposed to anyone trying."
+     }
+    },
+    {
+     "texto": {
       "pt": "Fechar a porta e acessar a câmera por dentro: pelo aplicativo oficial do fabricante ou por uma VPN da casa",
       "en": "Close the port and reach the camera from the inside: through the manufacturer's official app or a home VPN"
      },
@@ -407,19 +418,8 @@
     },
     {
      "texto": {
-      "pt": "Manter a porta aberta e trocar a senha toda semana",
-      "en": "Keep the port open and change the password every week"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Senha ajuda, mas a porta continua exposta a qualquer um tentando.",
-      "en": "The password helps, but the port stays exposed to anyone trying."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Comprar uma câmera mais cara",
-      "en": "Buy a more expensive camera"
+      "pt": "Trocar por uma câmera mais cara, de uma marca com fama de segura, e manter a porta",
+      "en": "Swap for a pricier camera from a brand known for security, and keep the port"
      },
      "ok": false,
      "fb": {

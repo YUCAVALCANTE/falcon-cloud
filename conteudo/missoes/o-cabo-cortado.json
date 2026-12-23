@@ -360,8 +360,8 @@
      },
      {
       "texto": {
-       "pt": "Boa ideia: com cabo duplo, o problema some",
-       "en": "Good idea: with a double cable, the problem goes away"
+       "pt": "Boa ideia: com cabo duplo entre as ilhas, a partição deixa de acontecer",
+       "en": "Good idea: with a double cable between the islands, partitions stop happening"
       },
       "ok": false,
       "fb": {
@@ -371,8 +371,8 @@
      },
      {
       "texto": {
-       "pt": "Basta escolher disponibilidade sempre",
-       "en": "Just always choose availability"
+       "pt": "Não precisa: basta escolher sempre disponibilidade e corrigir as diferenças depois",
+       "en": "No need: just always choose availability and fix the differences later"
       },
       "ok": false,
       "fb": {
@@ -419,6 +419,17 @@
    "opcoes": [
     {
      "texto": {
+      "pt": "Escolhendo sempre consistência: nenhuma transferência passa enquanto a rede estiver partida",
+      "en": "Always choosing consistency: no transfer goes through while the network is split"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela aceita os pequenos sem confirmar: isso é disponibilidade.",
+      "en": "It accepts small ones without confirming: that's availability."
+     }
+    },
+    {
+     "texto": {
       "pt": "Escolhendo disponibilidade para valores pequenos e consistência para os grandes, conforme o tamanho do prejuízo possível",
       "en": "Choosing availability for small amounts and consistency for large ones, according to the size of the possible harm"
      },
@@ -430,19 +441,8 @@
     },
     {
      "texto": {
-      "pt": "Escolhendo sempre consistência",
-      "en": "Always choosing consistency"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Ela aceita os pequenos sem confirmar: isso é disponibilidade.",
-      "en": "It accepts small ones without confirming: that's availability."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Nada a ver com partição",
-      "en": "Nothing to do with partitions"
+      "pt": "Isso não tem a ver com partição, e sim com o limite diário de cada conta",
+      "en": "That's not about partitions, it's about each account's daily limit"
      },
      "ok": false,
      "fb": {

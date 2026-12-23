@@ -149,17 +149,6 @@
     },
     {
      "texto": {
-      "pt": "PaaS",
-      "en": "PaaS"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: você entrega o código, o provedor cuida da plataforma.",
-      "en": "Right: you hand over the code, the provider looks after the platform."
-     }
-    },
-    {
-     "texto": {
       "pt": "SaaS",
       "en": "SaaS"
      },
@@ -167,6 +156,17 @@
      "fb": {
       "pt": "No SaaS nem o código é seu: o programa já vem pronto.",
       "en": "With SaaS not even the code is yours: the program comes ready-made."
+     }
+    },
+    {
+     "texto": {
+      "pt": "PaaS",
+      "en": "PaaS"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: você entrega o código, o provedor cuida da plataforma.",
+      "en": "Right: you hand over the code, the provider looks after the platform."
      }
     }
    ]
@@ -495,17 +495,6 @@
     },
     {
      "texto": {
-      "pt": "Restringir o compartilhamento a contas da escola e revisar quem tem acesso",
-      "en": "Restrict sharing to school accounts and review who has access"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: a configuração de acesso é do cliente, então a correção também é.",
-      "en": "Right: access configuration is the customer's, so the fix is too."
-     }
-    },
-    {
-     "texto": {
       "pt": "Trocar a planilha por um servidor próprio, que é mais seguro",
       "en": "Swap the spreadsheet for its own server, which is safer"
      },
@@ -513,6 +502,17 @@
      "fb": {
       "pt": "Um servidor próprio dá mais trabalho e não resolve o erro de configuração: o mesmo link aberto seria um problema lá também.",
       "en": "Your own server is more work and doesn't fix the configuration mistake: the same open link would be a problem there too."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Restringir o compartilhamento a contas da escola e revisar quem tem acesso",
+      "en": "Restrict sharing to school accounts and review who has access"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a configuração de acesso é do cliente, então a correção também é.",
+      "en": "Right: access configuration is the customer's, so the fix is too."
      }
     }
    ]

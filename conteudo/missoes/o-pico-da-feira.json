@@ -321,8 +321,8 @@
      },
      {
       "texto": {
-       "pt": "Trocar para 9 instâncias fixas, para garantir",
-       "en": "Switch to 9 fixed instances, to be safe"
+       "pt": "Trocar o autoscaling por 9 instâncias fixas o dia todo, para garantir o pico",
+       "en": "Swap autoscaling for 9 fixed instances all day, to be sure of the peak"
       },
       "ok": false,
       "fb": {
@@ -332,8 +332,8 @@
      },
      {
       "texto": {
-       "pt": "Nada: autoscaling já resolve tudo",
-       "en": "Nothing: autoscaling already handles everything"
+       "pt": "Nada: o autoscaling já sobe instâncias sozinho quando a CPU passa do alvo",
+       "en": "Nothing: autoscaling already adds instances on its own when CPU passes the target"
       },
       "ok": false,
       "fb": {
@@ -380,17 +380,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Atraso de reação; como o pico tem hora marcada, escalar o terceiro atendente para as 5h50",
-      "en": "Reaction lag; since the peak has a set time, schedule the third staff member for 5:50 am"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: pico previsível pede escala por agenda.",
-      "en": "Right: a predictable peak calls for scheduled scaling."
-     }
-    },
-    {
-     "texto": {
       "pt": "Falta de atendentes; contratar 6 para o dia inteiro",
       "en": "Not enough staff; hire 6 for the whole day"
      },
@@ -409,6 +398,17 @@
      "fb": {
       "pt": "Chamar quando a fila cresce funciona para o imprevisto; aqui o pico é todo dia.",
       "en": "Calling when the queue grows works for the unexpected; here the peak happens every day."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Atraso de reação; como o pico tem hora marcada, escalar o terceiro atendente para as 5h50",
+      "en": "Reaction lag; since the peak has a set time, schedule the third staff member for 5:50 am"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: pico previsível pede escala por agenda.",
+      "en": "Right: a predictable peak calls for scheduled scaling."
      }
     }
    ]

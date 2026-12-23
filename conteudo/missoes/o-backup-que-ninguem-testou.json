@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Backup ou PITR de antes do erro",
-      "en": "A backup or PITR from before the mistake"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: só o passado tem o dado certo.",
-      "en": "Right: only the past has the right data."
-     }
-    },
-    {
-     "texto": {
       "pt": "Promover a réplica",
       "en": "Promoting the replica"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "A réplica tem o mesmo erro.",
       "en": "The replica has the same mistake."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Backup ou PITR de antes do erro",
+      "en": "A backup or PITR from before the mistake"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: só o passado tem o dado certo.",
+      "en": "Right: only the past has the right data."
      }
     }
    ]
@@ -307,8 +307,8 @@
      },
      {
       "texto": {
-       "pt": "Conferir todo dia se o arquivo de backup foi criado",
-       "en": "Check every day that the backup file was created"
+       "pt": "Conferir todo dia, no painel, se o arquivo de backup foi criado e tem o tamanho esperado",
+       "en": "Check the dashboard every day that the backup file was created and is the expected size"
       },
       "ok": false,
       "fb": {
@@ -318,8 +318,8 @@
      },
      {
       "texto": {
-       "pt": "Confiar no provedor, que garante os backups",
-       "en": "Trust the provider, which guarantees the backups"
+       "pt": "Confiar no provedor, que garante os backups automáticos por contrato e guarda várias cópias",
+       "en": "Trust the provider, which guarantees automatic backups by contract and keeps several copies"
       },
       "ok": false,
       "fb": {
@@ -366,19 +366,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Abrir o backup em outro aparelho e conferir se as fotos recentes estavam lá",
-      "en": "Open the backup on another device and check the recent photos were there"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: é o teste de restauração caseiro. Muitas vezes o backup parou meses antes sem ninguém notar.",
-      "en": "Right: it's a home restore test. Often the backup stopped months earlier without anyone noticing."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Nada: backup automático não falha",
-      "en": "Nothing: automatic backups don't fail"
+      "pt": "Nada: o backup era automático e o aplicativo mostrava “última cópia: hoje”",
+      "en": "Nothing: the backup was automatic and the app showed “last copy: today”"
      },
      "ok": false,
      "fb": {
@@ -388,13 +377,24 @@
     },
     {
      "texto": {
-      "pt": "Fazer backup duas vezes por dia",
-      "en": "Back up twice a day"
+      "pt": "Fazer backup duas vezes por dia, em vez de uma, para ter mais cópias",
+      "en": "Back up twice a day instead of once, to have more copies"
      },
      "ok": false,
      "fb": {
       "pt": "Mais frequência não adianta se o backup não está funcionando.",
       "en": "More frequency doesn't help if the backup isn't working."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Abrir o backup em outro aparelho e conferir se as fotos recentes estavam lá",
+      "en": "Open the backup on another device and check the recent photos were there"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é o teste de restauração caseiro. Muitas vezes o backup parou meses antes sem ninguém notar.",
+      "en": "Right: it's a home restore test. Often the backup stopped months earlier without anyone noticing."
      }
     }
    ]

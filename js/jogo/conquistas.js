@@ -68,9 +68,15 @@ export function seloSVG(c, ganha = true) {
   s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'selo-svg');
   const el = (pai, tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); pai.append(e); return e; };
   const claro = '#F7F4EA';
-  el(s, 'path', { d: 'M24 2l19 11v22L24 46 5 35V13z', fill: ganha ? c.cor : 'none', stroke: ganha ? c.cor : 'currentColor', 'stroke-width': 2, 'stroke-dasharray': ganha ? '' : '4 4', opacity: ganha ? 1 : 0.5 });
-  el(s, 'path', { d: 'M24 7l15 8.7v16.6L24 41 9 32.3V15.7z', fill: 'none', stroke: ganha ? claro : 'currentColor', 'stroke-width': 1, opacity: ganha ? 0.55 : 0.3 });
-  const g = el(s, 'g', { transform: 'translate(12 12)', fill: 'none', stroke: ganha ? claro : 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: ganha ? 1 : 0.5 });
+  // selo de origami: hexágono dobrado em 6 facetas, cada uma com uma luz (papel colorido quando ganho, papel cru quando não)
+  const V = [[24, 2], [43, 13], [43, 35], [24, 46], [5, 35], [5, 13]];
+  el(s, 'path', { d: 'M24 2l19 11v22L24 46 5 35V13z', fill: ganha ? c.cor : '#d9cfbb' });
+  [.22, .08, -.12, -.26, -.1, .14].forEach((luz, i) => {
+    const [a, b] = [V[i], V[(i + 1) % 6]];
+    el(s, 'path', { d: `M24 24L${a[0]} ${a[1]}L${b[0]} ${b[1]}Z`, fill: luz > 0 ? '#fff' : '#000', opacity: Math.abs(luz) * (ganha ? 1 : .7) });
+  });
+  el(s, 'path', { d: 'M24 2l19 11v22L24 46 5 35V13z', fill: 'none', stroke: 'rgba(38,42,54,.35)', 'stroke-width': .8 });
+  const g = el(s, 'g', { transform: 'translate(12 12)', fill: 'none', stroke: ganha ? claro : '#5d5a52', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   el(g, 'path', { d: c.icone });
   return s;
 }

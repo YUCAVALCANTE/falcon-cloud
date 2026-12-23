@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Só ler fotos",
-      "en": "Read photos only"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso.",
-      "en": "Right."
-     }
-    },
-    {
-     "texto": {
       "pt": "Administrador, para não dar erro no futuro",
       "en": "Administrator, to avoid errors in future"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "Permissão sobrando é estrago esperando acontecer.",
       "en": "Spare permission is damage waiting to happen."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só ler fotos",
+      "en": "Read photos only"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso.",
+      "en": "Right."
      }
     }
    ]
@@ -315,19 +315,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Se a credencial vazar, ela para de funcionar sozinha em pouco tempo, e não existe chave esquecida num arquivo",
-       "en": "If the credential leaks, it stops working on its own soon, and there's no key forgotten in a file"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: credencial temporária limita o tempo do estrago; não ter chave em arquivo elimina o vazamento mais comum.",
-       "en": "Right: a temporary credential limits how long the damage lasts; having no key in a file removes the most common leak."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Porque o papel dá mais permissões",
-       "en": "Because the role gives more permissions"
+       "pt": "Porque o papel dá mais permissões ao relatório, e ele roda sem esbarrar em bloqueios",
+       "en": "Because the role gives the report more permissions, so it runs without hitting blocks"
       },
       "ok": false,
       "fb": {
@@ -337,13 +326,24 @@
      },
      {
       "texto": {
-       "pt": "Não é melhor: chave permanente é mais simples",
-       "en": "It isn't better: a permanent key is simpler"
+       "pt": "Não é melhor: a chave permanente é mais simples, e basta guardá-la num arquivo protegido",
+       "en": "It isn't better: a permanent key is simpler, and you just keep it in a protected file"
       },
       "ok": false,
       "fb": {
        "pt": "Simples para o invasor também: uma chave vazada vale para sempre.",
        "en": "Simple for the attacker too: a leaked key works forever."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Se a credencial vazar, ela para de funcionar sozinha em pouco tempo, e não existe chave esquecida num arquivo",
+       "en": "If the credential leaks, it stops working on its own soon, and there's no key forgotten in a file"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: credencial temporária limita o tempo do estrago; não ter chave em arquivo elimina o vazamento mais comum.",
+       "en": "Right: a temporary credential limits how long the damage lasts; having no key in a file removes the most common leak."
       }
      }
     ]
@@ -384,6 +384,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Dar a permissão para toda a equipe de operação, para ninguém ficar travado numa emergência",
+       "en": "Give the permission to the whole operations team, so nobody gets stuck in an emergency"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quanto mais pessoas, mais contas para invadir.",
+       "en": "The more people, the more accounts to hack."
+      }
+     },
+     {
+      "texto": {
        "pt": "Duas pessoas no máximo, com verificação em duas etapas, e uma regra que impede apagar backups com menos de 30 dias",
        "en": "Two people at most, with two-step verification, and a rule preventing deletion of backups younger than 30 days"
       },
@@ -395,19 +406,8 @@
      },
      {
       "texto": {
-       "pt": "Dar para toda a equipe de operação, para ninguém ficar travado",
-       "en": "Give it to the whole operations team, so nobody gets stuck"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Quanto mais pessoas, mais contas para invadir.",
-       "en": "The more people, the more accounts to hack."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Deixar com o relatório, que roda toda noite",
-       "en": "Leave it with the report, which runs every night"
+       "pt": "Deixar a permissão com o relatório noturno, que já mexe nos backups e é automático",
+       "en": "Leave the permission with the nightly report, which already touches backups and is automatic"
       },
       "ok": false,
       "fb": {
@@ -454,17 +454,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Negar: uma lanterna só precisa da luz do flash",
-      "en": "Deny: a flashlight only needs the flash"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: permissão que não combina com a função é risco, ou coleta de dados.",
-      "en": "Right: a permission that doesn't match the function is a risk, or data harvesting."
-     }
-    },
-    {
-     "texto": {
       "pt": "Aceitar tudo, senão o aplicativo pode não funcionar",
       "en": "Accept everything, otherwise the app might not work"
      },
@@ -472,6 +461,17 @@
      "fb": {
       "pt": "A lanterna funciona sem contatos, localização e microfone.",
       "en": "The flashlight works without contacts, location and microphone."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Negar: uma lanterna só precisa da luz do flash",
+      "en": "Deny: a flashlight only needs the flash"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: permissão que não combina com a função é risco, ou coleta de dados.",
+      "en": "Right: a permission that doesn't match the function is a risk, or data harvesting."
      }
     },
     {

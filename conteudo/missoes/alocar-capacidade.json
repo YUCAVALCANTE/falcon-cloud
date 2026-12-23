@@ -289,17 +289,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Nada: a capacidade é a mesma",
-       "en": "Nothing: the capacity is the same"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "A capacidade é a mesma, mas agora tudo depende de uma máquina só.",
-       "en": "The capacity is the same, but now everything depends on one machine."
-      }
-     },
-     {
-      "texto": {
        "pt": "Se a única máquina falhar, o serviço inteiro cai; com quatro, perder uma deixa três atendendo",
        "en": "If the single machine fails, the whole service goes down; with four, losing one leaves three serving"
       },
@@ -311,8 +300,19 @@
      },
      {
       "texto": {
-       "pt": "A máquina grande é sempre mais cara",
-       "en": "The big machine is always more expensive"
+       "pt": "Nada: a capacidade total é a mesma, então o serviço aguenta o mesmo pico",
+       "en": "Nothing: total capacity is the same, so the service handles the same peak"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A capacidade é a mesma, mas agora tudo depende de uma máquina só.",
+       "en": "The capacity is the same, but now everything depends on one machine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A máquina grande sempre custa mais do que quatro pequenas com a mesma capacidade",
+       "en": "The big machine always costs more than four small ones with the same capacity"
       },
       "ok": false,
       "fb": {

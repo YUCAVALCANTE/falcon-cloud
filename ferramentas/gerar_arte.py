@@ -16,7 +16,7 @@ RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, os.path.join(AQUI, "arte"))
 
 from origami import defs, PAPEL, CEU, ARDOSIA, GRAFITE, LARANJA, MOSTARDA, tom
-from bichos import falcao, andorinha, albatroz
+from bichos import falcao, andorinha, albatroz, albatroz_busto
 from cena import cena, POLEIRO_X, POLEIRO_Y
 from mundos import svg_mundo
 from papel_svg import textura
@@ -52,9 +52,9 @@ def simbolos():
             f'<g id="f-corpo">{p["corpo"]}</g><g id="f-asa">{p["asa"]}</g><g id="f-cabeca">{p["cabeca"]}</g>{olho}'
             f'<g id="b-lina">{andorinha(K)}</g><g id="b-bras">{albatroz(K)}</g>'
             f'<symbol id="ave-falcon" viewBox="-115 -305 215 360">{falcao_todo}</symbol>'
-            + retrato("falcon", CEU, falcao_todo, "-112 -300 150 150")
-            + retrato("lina", tom(MOSTARDA, 1.25), '<use href="#b-lina"/>', "-80 -100 190 190")
-            + retrato("bras", tom(CEU, 1.15), '<use href="#b-bras"/>', "-150 -95 190 190")
+            + retrato("falcon", tom(CEU, 1.15), falcao_todo, "-112 -300 150 150")
+            + retrato("lina", tom(CEU, 1.15), '<use href="#b-lina"/>', "-74 -66 162 162")
+            + retrato("bras", tom(CEU, 1.15), albatroz_busto(K), "-180 -92 182 182")
             + '</defs></svg>')
 
 def saidas():

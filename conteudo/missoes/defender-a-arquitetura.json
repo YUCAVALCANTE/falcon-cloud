@@ -268,19 +268,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Contexto (queda da zona A, SLO de 99,9%), decisão (duas zonas, réplica com failover, balanceador regional), alternativas (uma zona; duas regiões) e consequências (custo de 920 por mês; vigiar a troca do banco)",
-       "en": "Context (zone A outage, 99.9% SLO), decision (two zones, replica with failover, regional load balancer), alternatives (one zone; two regions) and consequences (920 a month; watch the database switchover)"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: as quatro partes, com números.",
-       "en": "Right: all four parts, with numbers."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“Decidimos usar duas zonas.”",
-       "en": "“We decided to use two zones.”"
+       "pt": "“Decidimos usar duas zonas e um balanceador regional, porque é o padrão recomendado pelo provedor.”",
+       "en": "“We decided on two zones and a regional load balancer, because it's the provider's recommended pattern.”"
       },
       "ok": false,
       "fb": {
@@ -290,13 +279,24 @@
      },
      {
       "texto": {
-       "pt": "O diagrama da arquitetura, sem texto",
-       "en": "The architecture diagram, with no text"
+       "pt": "O diagrama completo da arquitetura, com todas as peças, as zonas e as setas, sem texto explicando",
+       "en": "The full architecture diagram, with every part, the zones and the arrows, and no text explaining it"
       },
       "ok": false,
       "fb": {
        "pt": "O diagrama mostra o quê, não o porquê nem as alternativas.",
        "en": "The diagram shows what, not why or the alternatives."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Contexto (queda da zona A, SLO de 99,9%), decisão (duas zonas, réplica com failover, balanceador regional), alternativas (uma zona; duas regiões) e consequências (custo de 920 por mês; vigiar a troca do banco)",
+       "en": "Context (zone A outage, 99.9% SLO), decision (two zones, replica with failover, regional load balancer), alternatives (one zone; two regions) and consequences (920 a month; watch the database switchover)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: as quatro partes, com números.",
+       "en": "Right: all four parts, with numbers."
       }
      }
     ]
@@ -337,19 +337,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“O banco tem réplica em outra zona com failover, testado na simulação de queda da zona B. Custa 920 por mês, dentro do teto de 1.000. A restauração foi ensaiada no dia 3 e levou 2 h 40, dentro do RTO de 4 h.”",
-       "en": "“The database has a replica in another zone with failover, tested in the zone B outage simulation. It costs 920 a month, within the 1,000 ceiling. The restore was rehearsed on the 3rd and took 2 h 40, within the 4 h RTO.”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: cada pergunta respondida com requisito e evidência.",
-       "en": "Right: every question answered with a requirement and evidence."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“Está tudo na nuvem, então o provedor cuida.”",
-       "en": "“It's all in the cloud, so the provider handles it.”"
+       "pt": "“Está tudo na nuvem, num provedor grande que garante 99,99%; se a zona cair, ele resolve por nós e ainda devolve parte da conta.”",
+       "en": "“It's all in the cloud, with a big provider guaranteeing 99.99%; if the zone falls, they sort it out for us and even refund part of the bill.”"
       },
       "ok": false,
       "fb": {
@@ -359,13 +348,24 @@
      },
      {
       "texto": {
-       "pt": "“Seguimos as boas práticas, então está tudo certo.”",
-       "en": "“We followed best practice, so everything's fine.”"
+       "pt": "“Seguimos todas as boas práticas do guia de arquitetura do provedor, com várias zonas, réplicas e backups, então está tudo certo.”",
+       "en": "“We followed every best practice in the provider's architecture guide, with several zones, replicas and backups, so everything's fine.”"
       },
       "ok": false,
       "fb": {
        "pt": "Boas práticas sem número não respondem nenhuma das três perguntas.",
        "en": "Best practice without numbers answers none of the three questions."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“O banco tem réplica em outra zona com failover, testado na simulação de queda da zona B. Custa 920 por mês, dentro do teto de 1.000. A restauração foi ensaiada no dia 3 e levou 2 h 40, dentro do RTO de 4 h.”",
+       "en": "“The database has a replica in another zone with failover, tested in the zone B outage simulation. It costs 920 a month, within the 1,000 ceiling. The restore was rehearsed on the 3rd and took 2 h 40, within the 4 h RTO.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada pergunta respondida com requisito e evidência.",
+       "en": "Right: every question answered with a requirement and evidence."
       }
      }
     ]
@@ -407,19 +407,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "“Tivemos 6 quedas de energia este ano, e duas estragaram a bomba d'água; o gerador custa 12 por apartamento por mês e o fornecedor faz um teste de carga na instalação.”",
-      "en": "“We had 6 power cuts this year, and two damaged the water pump; the generator costs 12 per flat a month and the supplier runs a load test on installation.”"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: problema medido, custo claro e teste.",
-      "en": "Right: a measured problem, a clear cost and a test."
-     }
-    },
-    {
-     "texto": {
-      "pt": "“Todo condomínio bom tem gerador.”",
-      "en": "“Every good building has a generator.”"
+      "pt": "“Todo condomínio bom da cidade já tem gerador, e o prédio vizinho instalou um no ano passado; não podemos ficar para trás.”",
+      "en": "“Every good building in town already has a generator, and the one next door put one in last year; we can't fall behind.”"
      },
      "ok": false,
      "fb": {
@@ -429,13 +418,24 @@
     },
     {
      "texto": {
-      "pt": "“Confiem em mim.”",
-      "en": "“Trust me.”"
+      "pt": "“Sou síndico há dez anos e já vi muita queda de energia; confiem em mim, o gerador vale a pena.”",
+      "en": "“I've been the building manager for ten years and seen plenty of power cuts; trust me, the generator is worth it.”"
      },
      "ok": false,
      "fb": {
       "pt": "Confiança não substitui evidência.",
       "en": "Trust doesn't replace evidence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Tivemos 6 quedas de energia este ano, e duas estragaram a bomba d'água; o gerador custa 12 por apartamento por mês e o fornecedor faz um teste de carga na instalação.”",
+      "en": "“We had 6 power cuts this year, and two damaged the water pump; the generator costs 12 per flat a month and the supplier runs a load test on installation.”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: problema medido, custo claro e teste.",
+      "en": "Right: a measured problem, a clear cost and a test."
      }
     }
    ]

@@ -138,17 +138,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Armazenamento de objetos",
-      "en": "Object storage"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: barato, enorme e feito para arquivos inteiros.",
-      "en": "Right: cheap, huge and made for whole files."
-     }
-    },
-    {
-     "texto": {
       "pt": "Um disco em bloco",
       "en": "A block disk"
      },
@@ -156,6 +145,17 @@
      "fb": {
       "pt": "Disco em bloco fica preso a uma máquina e custa mais por gigabyte.",
       "en": "A block disk is tied to one machine and costs more per gigabyte."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Armazenamento de objetos",
+      "en": "Object storage"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: barato, enorme e feito para arquivos inteiros.",
+      "en": "Right: cheap, huge and made for whole files."
      }
     }
    ]
@@ -303,17 +303,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Banco de dados fica num disco em bloco; objetos servem para as cópias de segurança dele",
-       "en": "The database lives on a block disk; objects are for its backups"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: cada coisa no tipo que combina com o acesso, e o barato entra onde serve.",
-       "en": "Right: each thing in the type that fits its access, and the cheap option goes where it fits."
-      }
-     },
-     {
-      "texto": {
        "pt": "Pode pôr, o provedor se vira",
        "en": "Go ahead, the provider will cope"
       },
@@ -321,6 +310,17 @@
       "fb": {
        "pt": "O provedor não muda a natureza do armazenamento de objetos.",
        "en": "The provider doesn't change what object storage is."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Banco de dados fica num disco em bloco; objetos servem para as cópias de segurança dele",
+       "en": "The database lives on a block disk; objects are for its backups"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada coisa no tipo que combina com o acesso, e o barato entra onde serve.",
+       "en": "Right: each thing in the type that fits its access, and the cheap option goes where it fits."
       }
      },
      {
@@ -428,17 +428,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Tudo na classe quente, para garantir",
-      "en": "Everything in the hot class, to be safe"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Garante, mas paga caro para guardar anos de exames que ninguém abre.",
-      "en": "Safe, but it pays a lot to keep years of scans nobody opens."
-     }
-    },
-    {
-     "texto": {
       "pt": "Recentes em objeto na classe quente; antigos movidos automaticamente para a classe fria",
       "en": "Recent ones in object storage, hot class; old ones moved automatically to the cold class"
      },
@@ -450,8 +439,19 @@
     },
     {
      "texto": {
-      "pt": "Tudo na classe fria, que é mais barata",
-      "en": "Everything in the cold class, which is cheaper"
+      "pt": "Tudo na classe quente, para qualquer foto abrir na hora, mesmo as de anos atrás",
+      "en": "Everything in the hot class, so any photo opens instantly, even years-old ones"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Garante, mas paga caro para guardar anos de exames que ninguém abre.",
+      "en": "Safe, but it pays a lot to keep years of scans nobody opens."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tudo na classe fria, que é mais barata, aceitando que as fotos novas demorem a abrir",
+      "en": "Everything in the cold class, which is cheaper, accepting that new photos open slowly"
      },
      "ok": false,
      "fb": {

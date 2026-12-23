@@ -293,19 +293,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "A maioria é rápida, mas 1 em cada 100 visitantes espera quase 4 segundos: há um problema escondido pela média",
-       "en": "Most are fast, but 1 in every 100 visitors waits almost 4 seconds: there's a problem hidden by the average"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: em mil reservas por hora, dez pessoas sofrem toda hora.",
-       "en": "Right: with a thousand bookings an hour, ten people suffer every hour."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Está ótimo: a média é 180 ms",
-       "en": "It's great: the average is 180 ms"
+       "pt": "Está ótimo: a média é 180 ms, bem abaixo da meta de 1 segundo",
+       "en": "It's great: the average is 180 ms, well under the 1 second target"
       },
       "ok": false,
       "fb": {
@@ -315,13 +304,24 @@
      },
      {
       "texto": {
-       "pt": "O p99 deve ser erro de medição",
-       "en": "The p99 must be a measurement error"
+       "pt": "O p99 deve ser erro de medição: se a média está boa, quase ninguém espera tanto",
+       "en": "The p99 must be a measurement error: if the average is good, hardly anyone waits that long"
       },
       "ok": false,
       "fb": {
        "pt": "Sem investigar, não dá para descartar. Um trace de um pedido lento mostraria onde.",
        "en": "Without investigating, you can't dismiss it. A trace of a slow request would show where."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A maioria é rápida, mas 1 em cada 100 visitantes espera quase 4 segundos: há um problema escondido pela média",
+       "en": "Most are fast, but 1 in every 100 visitors waits almost 4 seconds: there's a problem hidden by the average"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: em mil reservas por hora, dez pessoas sofrem toda hora.",
+       "en": "Right: with a thousand bookings an hour, ten people suffer every hour."
       }
      }
     ]
@@ -362,19 +362,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Mais de 1% das reservas com erro, ou p99 acima de 2 segundos, por 5 minutos seguidos",
-       "en": "More than 1% of bookings failing, or p99 above 2 seconds, for 5 minutes in a row"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: toca pelo que o visitante sente, e só quando dura. CPU alta sem sintoma vai para um painel, não para o telefone.",
-       "en": "Right: it fires on what the visitor feels, and only when it lasts. High CPU without a symptom goes on a dashboard, not the phone."
-      }
-     },
-     {
-      "texto": {
-       "pt": "CPU acima de 50%, para avisar mais cedo",
-       "en": "CPU above 50%, to warn earlier"
+       "pt": "CPU acima de 50% em qualquer instância, para avisar bem antes de o problema chegar",
+       "en": "CPU above 50% on any instance, to warn well before the problem arrives"
       },
       "ok": false,
       "fb": {
@@ -384,13 +373,24 @@
      },
      {
       "texto": {
-       "pt": "Qualquer linha de log com a palavra “erro”",
-       "en": "Any log line with the word “error”"
+       "pt": "Qualquer linha de log com a palavra “erro”, para nenhum problema passar despercebido",
+       "en": "Any log line with the word “error”, so no problem goes unnoticed"
       },
       "ok": false,
       "fb": {
        "pt": "Logs de erro acontecem o tempo todo (cartão recusado é normal). Viraria um telefone que nunca para.",
        "en": "Error logs happen all the time (a declined card is normal). It would become a phone that never stops."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mais de 1% das reservas com erro, ou p99 acima de 2 segundos, por 5 minutos seguidos",
+       "en": "More than 1% of bookings failing, or p99 above 2 seconds, for 5 minutes in a row"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: toca pelo que o visitante sente, e só quando dura. CPU alta sem sintoma vai para um painel, não para o telefone.",
+       "en": "Right: it fires on what the visitor feels, and only when it lasts. High CPU without a symptom goes on a dashboard, not the phone."
       }
      }
     ]
@@ -432,19 +432,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Fadiga de alertas: alarme que toca sem problema real ensina a ignorar",
-      "en": "Alert fatigue: an alarm that rings without a real problem teaches people to ignore it"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: no dia do roubo de verdade, ninguém vai olhar.",
-      "en": "Right: on the day of a real theft, nobody will look."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Falta de alertas",
-      "en": "Too few alerts"
+      "pt": "Falta de alertas: o painel precisa de mais avisos para ninguém perder nada",
+      "en": "Too few alerts: the dashboard needs more warnings so nobody misses anything"
      },
      "ok": false,
      "fb": {
@@ -454,13 +443,24 @@
     },
     {
      "texto": {
-      "pt": "Alarme sem log",
-      "en": "An alarm without a log"
+      "pt": "Alarme sem log: o aviso toca, mas não diz onde procurar a causa",
+      "en": "Alarm without a log: the warning rings but doesn't say where to look"
      },
      "ok": false,
      "fb": {
       "pt": "Mesmo com registro, quem precisa reagir já parou de reagir.",
       "en": "Even with a record, whoever needs to react has stopped reacting."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fadiga de alertas: alarme que toca sem problema real ensina a ignorar",
+      "en": "Alert fatigue: an alarm that rings without a real problem teaches people to ignore it"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: no dia do roubo de verdade, ninguém vai olhar.",
+      "en": "Right: on the day of a real theft, nobody will look."
      }
     }
    ]

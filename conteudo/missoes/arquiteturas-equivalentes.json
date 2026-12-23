@@ -120,6 +120,17 @@
    "opcoes": [
     {
      "texto": {
+      "pt": "O preço das máquinas, que muda de uma região para outra",
+      "en": "The machine price, which changes from region to region"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse todo mundo olha primeiro.",
+      "en": "Everyone looks at that first."
+     }
+    },
+    {
+     "texto": {
       "pt": "Transferência de dados entre regiões ou para a internet",
       "en": "Data transfer between regions or to the internet"
      },
@@ -127,17 +138,6 @@
      "fb": {
       "pt": "Isso: cobrada por gigabyte e fácil de não ver.",
       "en": "Right: charged per gigabyte and easy to miss."
-     }
-    },
-    {
-     "texto": {
-      "pt": "O preço das máquinas",
-      "en": "The price of the machines"
-     },
-     "ok": false,
-     "fb": {
-      "pt": "Esse todo mundo olha primeiro.",
-      "en": "Everyone looks at that first."
      }
     }
    ]
@@ -299,6 +299,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Desistir das funções e copiar a arquitetura da Torre, que já tem custo conhecido",
+       "en": "Give up on functions and copy Tower's architecture, whose cost is already known"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O problema não são as funções; é onde os dados moram.",
+       "en": "The problem isn't the functions; it's where the data lives."
+      }
+     },
+     {
+      "texto": {
        "pt": "Guardar as fotos na mesma região dos visitantes: some a transferência e o Vento volta a ser o mais barato",
        "en": "Store the photos in the same region as the visitors: the transfer disappears and Wind is cheapest again"
       },
@@ -310,19 +321,8 @@
      },
      {
       "texto": {
-       "pt": "Desistir das funções e copiar a Torre",
-       "en": "Give up on functions and copy Tower"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "O problema não são as funções; é onde os dados moram.",
-       "en": "The problem isn't the functions; it's where the data lives."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Ignorar: transferência é detalhe",
-       "en": "Ignore it: transfer is a detail"
+       "pt": "Ignorar a transferência: é um detalhe perto do custo das máquinas e some com o tempo",
+       "en": "Ignore the transfer: it's a detail next to the machine cost and fades over time"
       },
       "ok": false,
       "fb": {
@@ -368,19 +368,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Etiqueta obrigatória (equipe, serviço, ambiente) em todo recurso, e alerta de orçamento por equipe",
-       "en": "Mandatory tags (team, service, environment) on every resource, and a budget alert per team"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: cada custo ganha dono, e o dono é avisado antes de estourar.",
-       "en": "Right: every cost gets an owner, and the owner is warned before overspending."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Apagar todas as 47 hoje à noite",
-       "en": "Delete all 47 tonight"
+       "pt": "Apagar hoje à noite todas as 47 máquinas sem dono, para a conta cair já no próximo mês",
+       "en": "Tonight, delete all 47 ownerless machines so the bill drops next month"
       },
       "ok": false,
       "fb": {
@@ -390,13 +379,24 @@
      },
      {
       "texto": {
-       "pt": "Revisar a conta uma vez por ano",
-       "en": "Review the bill once a year"
+       "pt": "Pedir ao financeiro que revise a conta inteira uma vez por ano, linha por linha",
+       "en": "Ask finance to review the whole bill once a year, line by line"
       },
       "ok": false,
       "fb": {
        "pt": "Um ano de máquinas esquecidas é muito crédito.",
        "en": "A year of forgotten machines is a lot of credits."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Etiqueta obrigatória (equipe, serviço, ambiente) em todo recurso, e alerta de orçamento por equipe",
+       "en": "Mandatory tags (team, service, environment) on every resource, and a budget alert per team"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada custo ganha dono, e o dono é avisado antes de estourar.",
+       "en": "Right: every cost gets an owner, and the owner is warned before overspending."
       }
      }
     ]
@@ -438,19 +438,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "O custo total no mesmo período: seguro, combustível, manutenção e desvalorização do carro, contra os meses de aplicativo",
-      "en": "The total cost over the same period: the car's insurance, fuel, maintenance and depreciation, against the app months"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: comparar 40.000 de uma vez com 600 por mês mistura períodos e esquece linhas.",
-      "en": "Right: comparing 40,000 at once with 600 a month mixes periods and forgets lines."
-     }
-    },
-    {
-     "texto": {
-      "pt": "Nada: 600 é menor que 40.000",
-      "en": "Nothing: 600 is less than 40,000"
+      "pt": "Nada: 600 por mês é bem menor que 40.000, então o aplicativo sempre sai mais barato",
+      "en": "Nothing: 600 a month is far less than 40,000, so the app always comes out cheaper"
      },
      "ok": false,
      "fb": {
@@ -460,13 +449,24 @@
     },
     {
      "texto": {
-      "pt": "Só a cor do carro",
-      "en": "Just the car's colour"
+      "pt": "Só o preço de revenda do carro daqui a cinco anos, que pode compensar a compra",
+      "en": "Only the car's resale price in five years, which may make up for buying it"
      },
      "ok": false,
      "fb": {
       "pt": "Cor não muda o custo.",
       "en": "Colour doesn't change the cost."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O custo total no mesmo período: seguro, combustível, manutenção e desvalorização do carro, contra os meses de aplicativo",
+      "en": "The total cost over the same period: the car's insurance, fuel, maintenance and depreciation, against the app months"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: comparar 40.000 de uma vez com 600 por mês mistura períodos e esquece linhas.",
+      "en": "Right: comparing 40,000 at once with 600 a month mixes periods and forgets lines."
      }
     }
    ]

@@ -102,8 +102,8 @@
      },
      {
       "texto": {
-       "pt": "IaaS, para ter controle de tudo",
-       "en": "IaaS, to control everything"
+       "pt": "IaaS: máquinas virtuais próprias, para a equipe ter controle de tudo e poder ajustar o servidor",
+       "en": "IaaS: their own virtual machines, so the team controls everything and can tune the server"
       },
       "ok": false,
       "fb": {
@@ -113,8 +113,8 @@
      },
      {
       "texto": {
-       "pt": "SaaS",
-       "en": "SaaS"
+       "pt": "SaaS: um sistema de agendamento pronto, sem código nenhum da equipe",
+       "en": "SaaS: a ready-made booking system, with no code from the team"
       },
       "ok": false,
       "fb": {
@@ -138,6 +138,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "A equipe do posto: dados e acessos são sempre do cliente",
+       "en": "The clinic's team: data and access always belong to the customer"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o provedor protege a infraestrutura; quem acessa os dados é decisão nossa.",
+       "en": "Right: the provider protects the infrastructure; who accesses the data is our decision."
+      }
+     },
+     {
+      "texto": {
        "pt": "O provedor da nuvem, que guarda os dados",
        "en": "The cloud provider, which stores the data"
       },
@@ -147,17 +158,6 @@
        "en": "Shared responsibility: data and access always belong to the customer, in any model."
       },
       "critico": true
-     },
-     {
-      "texto": {
-       "pt": "A equipe do posto: dados e acessos são sempre do cliente",
-       "en": "The clinic's team: data and access always belong to the customer"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: o provedor protege a infraestrutura; quem acessa os dados é decisão nossa.",
-       "en": "Right: the provider protects the infrastructure; who accesses the data is our decision."
-      }
      },
      {
       "texto": {
@@ -186,17 +186,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Duas instâncias em zonas diferentes, balanceador regional, banco com réplica em outra zona e failover",
-       "en": "Two instances in different zones, a regional load balancer, a database with a replica in another zone and failover"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: nenhuma peça mora numa zona só.",
-       "en": "Right: no piece lives in a single zone."
-      }
-     },
-     {
-      "texto": {
        "pt": "Duas instâncias em zonas diferentes e o banco numa zona só, com backup diário",
        "en": "Two instances in different zones and the database in a single zone, with a daily backup"
       },
@@ -216,6 +205,17 @@
       "fb": {
        "pt": "Folga não protege contra a zona cair: as quatro caem juntas.",
        "en": "Headroom doesn't protect against the zone failing: all four fall together."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Duas instâncias em zonas diferentes, balanceador regional, banco com réplica em outra zona e failover",
+       "en": "Two instances in different zones, a regional load balancer, a database with a replica in another zone and failover"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: nenhuma peça mora numa zona só.",
+       "en": "Right: no piece lives in a single zone."
       }
      }
     ]
@@ -275,8 +275,8 @@
      },
      {
       "texto": {
-       "pt": "Pôr a marcação inteira numa fila",
-       "en": "Put the whole booking in a queue"
+       "pt": "Pôr a marcação inteira numa fila: a pessoa pede e recebe a confirmação quando a fila andar",
+       "en": "Put the whole booking in a queue: people ask and get confirmation when the queue moves"
       },
       "ok": false,
       "fb": {
@@ -286,8 +286,8 @@
      },
      {
       "texto": {
-       "pt": "Manter capacidade de pico o dia todo",
-       "en": "Keep peak capacity all day"
+       "pt": "Manter a capacidade do pico ligada o dia todo, para nunca faltar instância às 7h",
+       "en": "Keep peak capacity on all day, so there's never a missing instance at 7 am"
       },
       "ok": false,
       "fb": {
@@ -311,8 +311,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Promover a réplica da outra zona",
-       "en": "Promote the replica in the other zone"
+       "pt": "Promover a réplica da outra zona, que tem os dados de poucos segundos atrás",
+       "en": "Promote the replica in the other zone, which has the data from a few seconds ago"
       },
       "ok": false,
       "fb": {
@@ -323,6 +323,17 @@
      },
      {
       "texto": {
+       "pt": "Restaurar o backup completo da meia-noite e pedir aos postos que refaçam o dia",
+       "en": "Restore the full midnight backup and ask the clinics to redo the day"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Perderia as marcações de 0h às 14h05, muito além do RPO de 5 minutos.",
+       "en": "It would lose bookings from midnight to 2:05 pm, far beyond the 5-minute RPO."
+      }
+     },
+     {
+      "texto": {
        "pt": "Recuperação a um ponto no tempo para 14h04, com a restauração já ensaiada dentro das 4 horas",
        "en": "Point-in-time recovery to 2:04 pm, with the restore already rehearsed within the 4 hours"
       },
@@ -330,17 +341,6 @@
       "fb": {
        "pt": "Isso: volta para antes do erro, perde segundos, e o ensaio prova que cabe no RTO.",
        "en": "Right: it goes back to before the mistake, loses seconds, and the rehearsal proves it fits the RTO."
-      }
-     },
-     {
-      "texto": {
-       "pt": "O backup da meia-noite",
-       "en": "The midnight backup"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Perderia as marcações de 0h às 14h05, muito além do RPO de 5 minutos.",
-       "en": "It would lose bookings from midnight to 2:05 pm, far beyond the 5-minute RPO."
       }
      }
     ]
@@ -396,6 +396,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "“Usamos a nuvem com as boas práticas de alta disponibilidade do provedor: várias zonas, réplicas, backups automáticos e autoscaling. O provedor garante 99,99% e cuida da segurança, então o posto fica protegido.”",
+       "en": "“We use the cloud with the provider's high-availability best practice: several zones, replicas, automatic backups and autoscaling. The provider guarantees 99.99% and handles security, so the clinic is protected.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não cita requisito, número, alternativa nem consequência.",
+       "en": "It cites no requirement, number, alternative or consequence."
+      }
+     },
+     {
+      "texto": {
        "pt": "Contexto (SLO 99,9%, RPO 5 min, RTO 4 h, teto 1.000, dados em Cirrus); decisão (PaaS em duas zonas, réplica com failover, PITR, fila de lembretes); alternativas (uma zona; duas regiões ativas, fora do teto e da lei); consequências (864 por mês, 99,97% calculados, ensaio de restauração mensal)",
        "en": "Context (99.9% SLO, 5 min RPO, 4 h RTO, 1,000 ceiling, data in Cirrus); decision (PaaS in two zones, replica with failover, PITR, reminder queue); alternatives (one zone; two active regions, over the ceiling and against the law); consequences (864 a month, 99.97% calculated, monthly restore rehearsal)"
       },
@@ -407,19 +418,8 @@
      },
      {
       "texto": {
-       "pt": "“Usamos a nuvem com boas práticas de alta disponibilidade.”",
-       "en": "“We use the cloud with high-availability best practice.”"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Não cita requisito, número, alternativa nem consequência.",
-       "en": "It cites no requirement, number, alternative or consequence."
-      }
-     },
-     {
-      "texto": {
-       "pt": "O diagrama, sem texto",
-       "en": "The diagram, with no text"
+       "pt": "O diagrama completo com as duas zonas, a réplica, a fila e o balanceador, que já mostra tudo sem precisar de texto",
+       "en": "The full diagram with both zones, the replica, the queue and the load balancer, which shows everything without needing text"
       },
       "ok": false,
       "fb": {

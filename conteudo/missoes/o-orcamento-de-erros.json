@@ -120,17 +120,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Priorizar confiabilidade e adiar lançamentos arriscados",
-      "en": "Prioritise reliability and postpone risky launches"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: é para isso que o orçamento existe.",
-      "en": "Right: that's what the budget is for."
-     }
-    },
-    {
-     "texto": {
       "pt": "Mudar o SLO para caber as quedas",
       "en": "Change the SLO to fit the outages"
      },
@@ -138,6 +127,17 @@
      "fb": {
       "pt": "Aí a meta deixa de significar algo.",
       "en": "Then the target stops meaning anything."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Priorizar confiabilidade e adiar lançamentos arriscados",
+      "en": "Prioritise reliability and postpone risky launches"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é para isso que o orçamento existe.",
+      "en": "Right: that's what the budget is for."
      }
     }
    ]
@@ -280,6 +280,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Lançar para todos de uma vez na sexta à noite, quando há menos visitantes no site",
+       "en": "Launch to everyone at once on Friday night, when there are fewer visitors on the site"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se o mapa derrubar a página, 6 minutos acabam num instante.",
+       "en": "If the map takes the page down, 6 minutes are gone in an instant."
+      }
+     },
+     {
+      "texto": {
        "pt": "Lançar com degradação graciosa: se o mapa falhar, a página de reserva carrega sem ele, e o lançamento começa para poucos visitantes",
        "en": "Launch with graceful degradation: if the map fails, the booking page loads without it, and the launch starts with a few visitors"
       },
@@ -291,19 +302,8 @@
      },
      {
       "texto": {
-       "pt": "Lançar para todos de uma vez, sexta à noite",
-       "en": "Launch to everyone at once, Friday night"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Se o mapa derrubar a página, 6 minutos acabam num instante.",
-       "en": "If the map takes the page down, 6 minutes are gone in an instant."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Proibir lançamentos até o fim do ano",
-       "en": "Ban launches until the end of the year"
+       "pt": "Proibir qualquer lançamento até o fim do ano, para não gastar mais nada do orçamento",
+       "en": "Ban every launch until the end of the year, so none of the budget is spent"
       },
       "ok": false,
       "fb": {
@@ -350,17 +350,6 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "A música continua tocando e aparece “letra indisponível agora”",
-      "en": "The music keeps playing and “lyrics unavailable right now” appears"
-     },
-     "ok": true,
-     "fb": {
-      "pt": "Isso: perde-se o acessório, preserva-se o essencial.",
-      "en": "Right: you lose the accessory, keep the essential."
-     }
-    },
-    {
-     "texto": {
       "pt": "O aplicativo mostra uma tela de erro e para a música",
       "en": "The app shows an error screen and stops the music"
      },
@@ -379,6 +368,17 @@
      "fb": {
       "pt": "Esperar para sempre é falhar sem avisar.",
       "en": "Waiting forever is failing without saying so."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A música continua tocando e aparece “letra indisponível agora”",
+      "en": "The music keeps playing and “lyrics unavailable right now” appears"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: perde-se o acessório, preserva-se o essencial.",
+      "en": "Right: you lose the accessory, keep the essential."
      }
     }
    ]
