@@ -290,8 +290,8 @@
      },
      {
       "texto": {
-       "pt": "Contexto (queda da zona A, SLO de 99,9%), decisão (duas zonas, réplica com failover, balanceador regional), alternativas (uma zona; duas regiões) e consequências (custo de 920 por mês; vigiar a troca do banco)",
-       "en": "Context (zone A outage, 99.9% SLO), decision (two zones, replica with failover, regional load balancer), alternatives (one zone; two regions) and consequences (920 a month; watch the database switchover)"
+       "pt": "Contexto (queda da zona A, SLO de 99,9%), decisão (duas zonas, réplica com failover, balanceador regional), alternativas (uma zona; duas regiões) e consequências (custo de 800 por mês; vigiar a troca do banco)",
+       "en": "Context (zone A outage, 99.9% SLO), decision (two zones, replica with failover, regional load balancer), alternatives (one zone; two regions) and consequences (800 a month; watch the database switchover)"
       },
       "ok": true,
       "fb": {
@@ -359,8 +359,8 @@
      },
      {
       "texto": {
-       "pt": "“O banco tem réplica em outra zona com failover, testado na simulação de queda da zona B. Custa 920 por mês, dentro do teto de 1.000. A restauração foi ensaiada no dia 3 e levou 2 h 40, dentro do RTO de 4 h.”",
-       "en": "“The database has a replica in another zone with failover, tested in the zone B outage simulation. It costs 920 a month, within the 1,000 ceiling. The restore was rehearsed on the 3rd and took 2 h 40, within the 4 h RTO.”"
+       "pt": "“O banco tem réplica em outra zona com failover, testado na simulação de queda da zona B. Custa 800 por mês, dentro do teto de 1.000. A restauração foi ensaiada no dia 3 e levou 2 h 40, dentro do RTO de 4 h.”",
+       "en": "“The database has a replica in another zone with failover, tested in the zone B outage simulation. It costs 800 a month, within the 1,000 ceiling. The restore was rehearsed on the 3rd and took 2 h 40, within the 4 h RTO.”"
       },
       "ok": true,
       "fb": {
@@ -380,8 +380,8 @@
      "en": "Database: replica and failover tested. Cost: number and ceiling. Restore: rehearsal with time measured."
     },
     {
-     "pt": "Exemplo resolvido: a resposta que cita réplica testada, 920 de 1.000 e ensaio de 2 h 40.",
-     "en": "Worked example: the answer citing a tested replica, 920 of 1,000 and a 2 h 40 rehearsal."
+     "pt": "Exemplo resolvido: a resposta que cita réplica testada, 800 de 1.000 e ensaio de 2 h 40.",
+     "en": "Worked example: the answer citing a tested replica, 800 of 1,000 and a 2 h 40 rehearsal."
     }
    ],
    "regra": {
@@ -418,8 +418,8 @@
     },
     {
      "texto": {
-      "pt": "“Sou síndico há dez anos e já vi muita queda de energia; confiem em mim, o gerador vale a pena.”",
-      "en": "“I've been the building manager for ten years and seen plenty of power cuts; trust me, the generator is worth it.”"
+      "pt": "“Sou síndica há dez anos e já vi muita queda de energia; confiem em mim, o gerador vale a pena.”",
+      "en": "“I've been the chair for ten years and seen plenty of power cuts; trust me, the generator is worth it.”"
      },
      "ok": false,
      "fb": {

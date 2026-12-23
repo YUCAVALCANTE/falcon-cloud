@@ -515,7 +515,8 @@ function recuperacao(def, ctx) {
     limpar(estado).append(painelStats([
       [L('Perda de dados (RPO)', 'Data loss (RPO)'), minutos(r.rpo), 'destaque'], [L('Tempo até voltar (RTO)', 'Time to recover (RTO)'), minutos(r.rto), 'destaque'],
       [L('Como volta', 'How it recovers'), NOME_METODO[r.metodo]()], [L('Custo por mês', 'Cost per month'), cred(r.custo)]]),
-      r.risco ? h('p', { class: 'aviso' }, L('Restauração nunca ensaiada: o tempo dobra e ela pode falhar.', 'Restore never rehearsed: the time doubles and it may fail.')) : null);
+      r.risco ? h('p', { class: 'aviso' }, L('Restauração nunca ensaiada: o tempo dobra e ela pode falhar.', 'Restore never rehearsed: the time doubles and it may fail.')) : null,
+      p.pitr && !p.backup ? h('p', { class: 'aviso' }, L('O PITR aplica o registro de mudanças sobre um backup. Sem backup, falta o ponto de partida.', 'PITR applies the change log on top of a backup. With no backup, there is nowhere to start from.')) : null);
     meta({ rpo: r.rpo, rto: r.rto, custo: r.custo });
   }
   const el = h('div', { class: 'bancada-rec' }, seloSim(), h('p', { class: 'small' }, incidente, ' ', L(`Banco de ${p.tamanhoGB} GB.`, `${p.tamanhoGB} GB database.`)), desenho, controles, estado, metaCx);

@@ -29,5 +29,9 @@ for (const arq of readdirSync(DIR).filter(x => x.endsWith('.json'))) {
     if (![].concat(et.bancada.alvo).every(a => ids.includes(a))) { falhas++; console.log(`✗ ${m.id}: alvo do trace não existe`); }
   }
 }
+// O PITR aplica o registro de mudanças sobre um backup: sem backup, não recupera nada
+const caso = { replica: 'sincrona', testado: true, incidente: 'corrupcao', hora: 15, tamanhoGB: 200 };
+conferidas++;
+if (M.recuperar({ ...caso, backup: 0, pitr: true }).rpo !== Infinity || M.recuperar({ ...caso, backup: 24, pitr: true }).rpo > 1) { falhas++; console.log('✗ PITR precisa de um backup de partida'); }
 console.log(falhas ? `${falhas} problema(s) em ${conferidas} bancadas` : `${conferidas} bancadas com meta alcançável e estado inicial que não a cumpre`);
 process.exit(falhas ? 1 : 0);

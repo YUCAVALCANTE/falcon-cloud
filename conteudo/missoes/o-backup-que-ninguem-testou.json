@@ -24,8 +24,8 @@
  "licao": {
   "ideia": [
    {
-    "pt": "Contra **corrupção** (dado estragado por erro de programa ou de pessoa), a réplica não ajuda: ela estraga junto. É preciso voltar no tempo, para **antes** do erro. Backups periódicos voltam ao último backup; a **recuperação a um ponto no tempo** (PITR) guarda o registro contínuo das mudanças e volta a qualquer minuto, como 15h11.",
-    "en": "Against **corruption** (data damaged by a program or person's mistake), a replica doesn't help: it gets damaged too. You need to go back in time, to **before** the mistake. Periodic backups go back to the last backup; **point-in-time recovery** (PITR) keeps a continuous log of changes and goes back to any minute, such as 3:11 pm."
+    "pt": "Contra **corrupção** (dado estragado por erro de programa ou de pessoa), a réplica não ajuda: ela estraga junto. É preciso voltar no tempo, para **antes** do erro. Backups periódicos voltam ao último backup; a **recuperação a um ponto no tempo** (PITR) guarda o registro contínuo das mudanças, aplica esse registro sobre o último backup e volta a qualquer minuto, como 15h11. Sem um backup de partida, o registro sozinho não reconstrói o banco.",
+    "en": "Against **corruption** (data damaged by a program or person's mistake), a replica doesn't help: it gets damaged too. You need to go back in time, to **before** the mistake. Periodic backups go back to the last backup; **point-in-time recovery** (PITR) keeps a continuous log of changes, applies that log on top of the last backup and goes back to any minute, such as 3:11 pm. Without a backup to start from, the log alone can't rebuild the database."
    },
    {
     "pt": "Nada disso vale sem **teste de restauração**: restaurar de verdade, num ambiente separado, cronometrar e conferir os dados. Backup que nunca foi restaurado é uma esperança, não um plano.",
@@ -57,8 +57,8 @@
      "en": "Point-in-time recovery (PITR)"
     },
     "def": {
-     "pt": "Restaurar o banco exatamente como estava num minuto escolhido, usando o registro contínuo de mudanças.",
-     "en": "Restoring the database exactly as it was at a chosen minute, using the continuous change log."
+     "pt": "Restaurar o banco exatamente como estava num minuto escolhido, aplicando o registro contínuo de mudanças sobre um backup.",
+     "en": "Restoring the database exactly as it was at a chosen minute, by applying the continuous change log on top of a backup."
     },
     "dia": {
      "pt": "Voltar um documento online para a versão das 15h11.",
@@ -219,17 +219,17 @@
      "en": "Against corruption, only going back in time works. Hourly backups can still lose up to 1 hour."
     },
     {
-     "pt": "O PITR volta a qualquer minuto. E a restauração precisa estar testada para caber no tempo.",
-     "en": "PITR goes back to any minute. And the restore must be tested to fit the time."
+     "pt": "O PITR volta a qualquer minuto, mas precisa de um backup de partida. E a restauração precisa estar testada para caber no tempo.",
+     "en": "PITR goes back to any minute, but it needs a backup to start from. And the restore must be tested to fit the time."
     },
     {
-     "pt": "Exemplo resolvido: PITR ligado e restauração testada: perde segundos, volta em cerca de 165 minutos.",
-     "en": "Worked example: PITR on and a tested restore: lose seconds, back in about 165 minutes."
+     "pt": "Exemplo resolvido: backup diário, PITR ligado e restauração testada: perde segundos, volta em cerca de 165 minutos.",
+     "en": "Worked example: daily backup, PITR on and a tested restore: lose seconds, back in about 165 minutes."
     }
    ],
    "regra": {
-    "pt": "Contra corrupção, volte para antes do erro: PITR chega ao minuto.",
-    "en": "Against corruption, go back to before the mistake: PITR gets to the minute."
+    "pt": "Contra corrupção, volte para antes do erro: backup com PITR chega ao minuto.",
+    "en": "Against corruption, go back to before the mistake: a backup with PITR gets to the minute."
    }
   },
   {

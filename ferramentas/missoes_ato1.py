@@ -411,8 +411,8 @@ armazenar = {
     "licao": {
         "ideia": [P("A nuvem oferece três tipos principais de armazenamento, e a escolha depende do **jeito de acesso**. **Objetos** guardam arquivos inteiros, cada um com um endereço, lidos pela rede: barato, quase infinito e ótimo para fotos, vídeos e cópias de segurança.",
                     "The cloud offers three main kinds of storage, and the choice depends on the **access pattern**. **Objects** store whole files, each with an address, read over the network: cheap, almost unlimited and great for photos, videos and backups."),
-                  P("**Bloco** é um disco ligado a uma máquina: lento para compartilhar, mas rápido para mudar pedacinhos o tempo todo, como faz um banco de dados. **Arquivo compartilhado** é uma pasta que várias máquinas abrem ao mesmo tempo.",
-                    "**Block** is a disk attached to one machine: awkward to share, but fast for changing small pieces all the time, as a database does. **Shared file** storage is a folder that many machines open at once.")],
+                  P("**Bloco** é um disco que em geral fica preso a uma máquina por vez, rápido para mudar pedacinhos o tempo todo, como faz um banco de dados. **Arquivo compartilhado** é uma pasta que várias máquinas abrem ao mesmo tempo.",
+                    "**Block** is a disk that's usually tied to one machine at a time, fast for changing small pieces all the time, as a database does. **Shared file** storage is a folder that many machines open at once.")],
         "termos": [
             termo("Armazenamento de objetos", "Object storage", "Arquivos inteiros guardados com um nome único, lidos e gravados pela rede, de uma vez.", "Whole files stored under a unique name, read and written over the network in one go.",
                   "Um depósito de caixas etiquetadas.", "A warehouse of labelled boxes.", "O cofre das fotos dos visitantes.", "The visitors' photo vault."),

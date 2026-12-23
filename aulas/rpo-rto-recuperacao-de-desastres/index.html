@@ -100,7 +100,7 @@
     <section aria-labelledby="t-ideia">
       <h2 id="t-ideia">A ideia</h2>
       <p>Toda estratégia de recuperação responde a duas perguntas. <strong>RPO</strong> (objetivo de ponto de recuperação): quanto dado, medido em tempo, você aceita perder. <strong>RTO</strong> (objetivo de tempo de recuperação): quanto tempo o serviço pode ficar fora até voltar.</p>
-      <p>Com backup diário, você pode perder até um dia (RPO de 24 h) e precisa copiar tudo de volta (RTO de horas). Backup mais frequente baixa o RPO. Uma <strong>réplica</strong> em outra zona baixa os dois para minutos, e custa bem mais. E uma restauração <strong>nunca testada</strong> costuma demorar o dobro, quando funciona.</p>
+      <p>Com backup diário, você pode perder até um dia (RPO de 24 h) e precisa copiar tudo de volta (RTO de horas). Backup mais frequente baixa o RPO. Uma <strong>réplica</strong> em outra zona baixa os dois para minutos, e custa bem mais. E uma restauração <strong>nunca testada</strong> quase sempre reserva surpresas: aqui no jogo, supomos que ela demora o dobro. Na vida real, pode nem funcionar.</p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -145,7 +145,7 @@
       <div>
         <p>Understand RPO (how much data is lost) and RTO (how long until you&#x27;re back) by comparing periodic backups, tested restores and a replica in another zone, with costs.</p>
         <p>Every recovery strategy answers two questions. <strong>RPO</strong> (recovery point objective): how much data, measured in time, you accept losing. <strong>RTO</strong> (recovery time objective): how long the service can be down until it&#x27;s back.</p>
-        <p>With a daily backup, you can lose up to a day (24 h RPO) and must copy everything back (RTO of hours). More frequent backups lower the RPO. A <strong>replica</strong> in another zone lowers both to minutes, and costs much more. And a restore that&#x27;s <strong>never been tested</strong> usually takes twice as long, when it works at all.</p>
+        <p>With a daily backup, you can lose up to a day (24 h RPO) and must copy everything back (RTO of hours). More frequent backups lower the RPO. A <strong>replica</strong> in another zone lowers both to minutes, and costs much more. And a restore that&#x27;s <strong>never been tested</strong> almost always holds surprises: in this game, we assume it takes twice as long. In real life, it may not work at all.</p>
         <p class="regra">RPO: how much data is lost (depends on how recent the copy is). RTO: how long until you&#x27;re back (depends on how fast the copy serves). Backup: hours. A replica in another zone: minutes, and pricier. An untested restore takes longer and may fail. A replica copies mistakes: keep backups.</p>
         <p><a href="../../?lang=en#/licao/rpo-e-rto">Practise it in the game</a></p>
       </div>

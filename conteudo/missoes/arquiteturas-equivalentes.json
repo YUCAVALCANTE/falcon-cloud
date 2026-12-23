@@ -454,8 +454,8 @@
      },
      "ok": false,
      "fb": {
-      "pt": "Cor não muda o custo.",
-      "en": "Colour doesn't change the cost."
+      "pt": "A revenda conta, mas é uma linha só: faltam seguro, combustível, manutenção e o mesmo período.",
+      "en": "Resale counts, but it's only one line: insurance, fuel, maintenance and the same period are missing."
      }
     },
     {
