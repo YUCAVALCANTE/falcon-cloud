@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Replicação e quórum (N, W, R) em bancos distribuídos: aula grátis com simulação · Falcon.cloud</title>
+<meta name="description" content="Ajuste quantas réplicas confirmam cada escrita e quantas respondem cada leitura: quando W + R &gt; N a leitura sempre vê o dado novo, e quanto isso custa em tolerância a falhas.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/replicacao-quorum-consistencia/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Replicação e quórum (N, W, R) em bancos distribuídos: aula grátis com simulação">
+<meta property="og:description" content="Ajuste quantas réplicas confirmam cada escrita e quantas respondem cada leitura: quando W + R &gt; N a leitura sempre vê o dado novo, e quanto isso custa em tolerância a falhas.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/replicacao-quorum-consistencia/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Replicação e quórum (N, W, R) em bancos distribuídos: aula grátis com simulação",
+  "description": "Ajuste quantas réplicas confirmam cada escrita e quantas respondem cada leitura: quando W + R > N a leitura sempre vê o dado novo, e quanto isso custa em tolerância a falhas.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/replicacao-quorum-consistencia/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Réplica",
+   "Quórum",
+   "Consistência eventual"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Replicação e quórum (N, W, R) em bancos distribuídos",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/replicacao-quorum-consistencia/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-conselho-das-replicas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Distributed</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · Replicação, partição e consistência</p>
+    <h1>Replicação e quórum (N, W, R) em bancos distribuídos: aula grátis com simulação</h1>
+    <p class="lead">Ajuste quantas réplicas confirmam cada escrita e quantas respondem cada leitura: quando W + R &gt; N a leitura sempre vê o dado novo, e quanto isso custa em tolerância a falhas.</p>
+    <p><a class="cta" href="../../#/licao/o-conselho-das-replicas">Praticar esta aula jogando: “O conselho das réplicas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Com <strong>N</strong> réplicas, você decide quantas precisam confirmar cada escrita (<strong>W</strong>) e quantas são consultadas em cada leitura (<strong>R</strong>). Se W + R for <strong>maior que N</strong>, o grupo que leu e o grupo que escreveu sempre têm pelo menos uma réplica em comum: a leitura sempre encontra o dado novo.</p>
+      <p>Mas exigir mais réplicas tem um preço: se W = N, <strong>qualquer</strong> réplica fora do ar impede escrever. O equilíbrio comum com N = 3 é W = 2 e R = 2: consistente e aguenta uma réplica caída tanto para ler quanto para escrever.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Réplica</dt><dd><p>Uma cópia completa dos dados em outra máquina.</p><p class="ex"><span>No dia a dia:</span> A cópia do caderno com cada colega.</p><p class="ex"><span>Em Cirrus:</span> O banco repetido em cada ilha.</p></dd></div>
+        <div class="termo"><dt>Quórum</dt><dd><p>O número mínimo de réplicas que precisam participar para uma escrita (W) ou leitura (R) valer.</p><p class="ex"><span>No dia a dia:</span> O mínimo de pessoas para uma assembleia votar.</p><p class="ex"><span>Em Cirrus:</span> Quantas ilhas precisam dizer “anotado”.</p></dd></div>
+        <div class="termo"><dt>Consistência eventual</dt><dd><p>Quando W + R ≤ N: uma leitura pode ver dado velho por um tempo, até as réplicas se acertarem.</p><p class="ex"><span>No dia a dia:</span> O recado que chega a todos, mas não ao mesmo tempo.</p><p class="ex"><span>Em Cirrus:</span> A ilha C que só sabe da reserva depois.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Cinco réplicas (N = 5). Escrita confirma em 3 (W = 3). Quantas a leitura precisa consultar?</p>
+      <ol>
+        <li>Para W + R &gt; 5, com W = 3, R precisa ser pelo menos 3.</li>
+        <li>Com R = 2, a leitura poderia consultar justamente as 2 réplicas que ainda não receberam a escrita.</li>
+        <li>Com R = 3, pelo menos uma das consultadas tem o dado novo.</li>
+      </ol>
+      <p class="conclusao">W + R &gt; N garante que os grupos se cruzam.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">N réplicas, escrita confirmada em W, leitura em R. W + R &gt; N: leitura sempre vê o dado novo. W ou R iguais a N: uma réplica caída para tudo. Com N = 3, W = 2 e R = 2 é o equilíbrio comum. R mínimo = N − W + 1.</p>
+      <ul>
+        <li>W + R &gt; N dá consistência; W e R abaixo de N dão tolerância a falhas.</li>
+        <li>R mínimo = N − W + 1.</li>
+        <li>Quanto maior W, mais frágil a escrita; quanto maior R, mais frágil a leitura.</li>
+        <li>O quórum funciona com pessoas também: grupos que se cruzam.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-conselho-das-replicas">Jogar “O conselho das réplicas”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Replication and quorum (N, W, R) in distributed databases: free lesson with simulation</summary>
+      <div>
+        <p>Adjust how many replicas confirm each write and how many answer each read: when W + R &gt; N reads always see new data, and what that costs in fault tolerance.</p>
+        <p>With <strong>N</strong> replicas, you decide how many must confirm each write (<strong>W</strong>) and how many are asked on each read (<strong>R</strong>). If W + R is <strong>greater than N</strong>, the group that read and the group that wrote always share at least one replica: the read always finds the new data.</p>
+        <p>But demanding more replicas has a price: if W = N, <strong>any</strong> replica being down stops writes. The common balance with N = 3 is W = 2 and R = 2: consistent and tolerating one replica down for both reading and writing.</p>
+        <p class="regra">N replicas, writes confirmed on W, reads on R. W + R &gt; N: reads always see new data. W or R equal to N: one replica down stops everything. With N = 3, W = 2 and R = 2 is the usual balance. Minimum R = N − W + 1.</p>
+        <p><a href="../../?lang=en#/licao/o-conselho-das-replicas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li aria-current="page"><span>Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</span></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

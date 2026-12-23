@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Armazenamento em nuvem: objeto, bloco ou arquivo? Aula grátis · Falcon.cloud</title>
+<meta name="description" content="Aprenda quando usar armazenamento de objetos, discos em bloco e sistemas de arquivos compartilhados, pelo jeito de acesso: quem lê, quantas vezes e com que velocidade.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/armazenamento-objeto-bloco-arquivo/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Armazenamento em nuvem: objeto, bloco ou arquivo? Aula grátis">
+<meta property="og:description" content="Aprenda quando usar armazenamento de objetos, discos em bloco e sistemas de arquivos compartilhados, pelo jeito de acesso: quem lê, quantas vezes e com que velocidade.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/armazenamento-objeto-bloco-arquivo/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Armazenamento em nuvem: objeto, bloco ou arquivo? Aula grátis",
+  "description": "Aprenda quando usar armazenamento de objetos, discos em bloco e sistemas de arquivos compartilhados, pelo jeito de acesso: quem lê, quantas vezes e com que velocidade.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/armazenamento-objeto-bloco-arquivo/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Armazenamento de objetos",
+   "Armazenamento em bloco",
+   "Arquivo compartilhado",
+   "Latência"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Armazenamento em nuvem",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/armazenamento-objeto-bloco-arquivo/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/objeto-bloco-ou-arquivo">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Storage</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Objetos, blocos, arquivos e durabilidade</p>
+    <h1>Armazenamento em nuvem: objeto, bloco ou arquivo? Aula grátis</h1>
+    <p class="lead">Aprenda quando usar armazenamento de objetos, discos em bloco e sistemas de arquivos compartilhados, pelo jeito de acesso: quem lê, quantas vezes e com que velocidade.</p>
+    <p><a class="cta" href="../../#/licao/objeto-bloco-ou-arquivo">Praticar esta aula jogando: “Objeto, bloco ou arquivo”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>A nuvem oferece três tipos principais de armazenamento, e a escolha depende do <strong>jeito de acesso</strong>. <strong>Objetos</strong> guardam arquivos inteiros, cada um com um endereço, lidos pela rede: barato, quase infinito e ótimo para fotos, vídeos e cópias de segurança.</p>
+      <p><strong>Bloco</strong> é um disco ligado a uma máquina: lento para compartilhar, mas rápido para mudar pedacinhos o tempo todo, como faz um banco de dados. <strong>Arquivo compartilhado</strong> é uma pasta que várias máquinas abrem ao mesmo tempo.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Armazenamento de objetos</dt><dd><p>Arquivos inteiros guardados com um nome único, lidos e gravados pela rede, de uma vez.</p><p class="ex"><span>No dia a dia:</span> Um depósito de caixas etiquetadas.</p><p class="ex"><span>Em Cirrus:</span> O cofre das fotos dos visitantes.</p></dd></div>
+        <div class="termo"><dt>Armazenamento em bloco</dt><dd><p>Um disco virtual ligado a uma máquina, que lê e grava pedaços pequenos com baixa latência.</p><p class="ex"><span>No dia a dia:</span> O HD do seu computador.</p><p class="ex"><span>Em Cirrus:</span> O disco onde mora o banco das reservas.</p></dd></div>
+        <div class="termo"><dt>Arquivo compartilhado</dt><dd><p>Um sistema de pastas que várias máquinas montam e usam ao mesmo tempo.</p><p class="ex"><span>No dia a dia:</span> A pasta de rede do escritório.</p><p class="ex"><span>Em Cirrus:</span> A biblioteca que todas as torres consultam.</p></dd></div>
+        <div class="termo"><dt>Latência</dt><dd><p>O tempo de espera entre pedir um dado e recebê-lo.</p><p class="ex"><span>No dia a dia:</span> A demora entre apertar o botão e o elevador chegar.</p><p class="ex"><span>Em Cirrus:</span> O tempo de voo de um pedido entre ilhas.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um aplicativo de receitas tem: fotos dos pratos, o banco de dados das receitas e uma pasta de modelos que todos os servidores usam.</p>
+      <ol>
+        <li>Fotos: lidas inteiras, muitas, baratas de guardar → <strong>objeto</strong>.</li>
+        <li>Banco de dados: muda pedacinhos o tempo todo e precisa de rapidez → <strong>bloco</strong>.</li>
+        <li>Pasta de modelos usada por todos os servidores ao mesmo tempo → <strong>arquivo compartilhado</strong>.</li>
+      </ol>
+      <p class="conclusao">Pergunte como o dado é lido: inteiro e pela rede, em pedacinhos e rápido, ou por muitos ao mesmo tempo.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Objeto: arquivos inteiros pela rede, barato e enorme. Bloco: disco de uma máquina, rápido para pedacinhos (bancos de dados). Arquivo compartilhado: uma pasta para muitas máquinas. Dado pouco lido vai para a classe fria.</p>
+      <ul>
+        <li>Inteiro pela rede → objeto. Pedacinhos rápidos numa máquina → bloco. Muitas máquinas na mesma pasta → arquivo.</li>
+        <li>O mais barato só é econômico quando combina com o jeito de acesso.</li>
+        <li>Dado pouco lido vai para a classe fria: paga-se menos para guardar e mais (e mais devagar) para ler.</li>
+        <li>O acesso muda com a idade do dado: regras de ciclo de vida movem cada coisa para a classe certa.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/objeto-bloco-ou-arquivo">Jogar “Objeto, bloco ou arquivo”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Cloud storage: object, block or file? Free lesson</summary>
+      <div>
+        <p>Learn when to use object storage, block disks and shared file systems, by access pattern: who reads, how often and how fast.</p>
+        <p>The cloud offers three main kinds of storage, and the choice depends on the <strong>access pattern</strong>. <strong>Objects</strong> store whole files, each with an address, read over the network: cheap, almost unlimited and great for photos, videos and backups.</p>
+        <p><strong>Block</strong> is a disk attached to one machine: awkward to share, but fast for changing small pieces all the time, as a database does. <strong>Shared file</strong> storage is a folder that many machines open at once.</p>
+        <p class="regra">Object: whole files over the network, cheap and huge. Block: one machine&#x27;s disk, fast for small pieces (databases). Shared file: one folder for many machines. Rarely read data goes to the cold class.</p>
+        <p><a href="../../?lang=en#/licao/objeto-bloco-ou-arquivo">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li aria-current="page"><span>Mundo 03 · Armazenamento em nuvem</span></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

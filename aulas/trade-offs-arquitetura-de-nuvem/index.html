@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Trade-offs de arquitetura de nuvem: disponibilidade, recuperação e custo (aula grátis) · Falcon.cloud</title>
+<meta name="description" content="Escolha entre três arquiteturas para serviços com exigências diferentes, compare minutos fora do ar com custo e aprenda a escolher a mais simples que atende.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/trade-offs-arquitetura-de-nuvem/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Trade-offs de arquitetura de nuvem: disponibilidade, recuperação e custo (aula grátis)">
+<meta property="og:description" content="Escolha entre três arquiteturas para serviços com exigências diferentes, compare minutos fora do ar com custo e aprenda a escolher a mais simples que atende.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/trade-offs-arquitetura-de-nuvem/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Trade-offs de arquitetura de nuvem: disponibilidade, recuperação e custo (aula grátis)",
+  "description": "Escolha entre três arquiteturas para serviços com exigências diferentes, compare minutos fora do ar com custo e aprenda a escolher a mais simples que atende.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/trade-offs-arquitetura-de-nuvem/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Trade-off",
+   "Requisito",
+   "Ativo-ativo"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Trade-offs de arquitetura de nuvem",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/trade-offs-arquitetura-de-nuvem/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/tres-propostas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 12 · <span lang="en">Architect</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 12 · Trade-offs, documentação e defesa</p>
+    <h1>Trade-offs de arquitetura de nuvem: disponibilidade, recuperação e custo (aula grátis)</h1>
+    <p class="lead">Escolha entre três arquiteturas para serviços com exigências diferentes, compare minutos fora do ar com custo e aprenda a escolher a mais simples que atende.</p>
+    <p><a class="cta" href="../../#/licao/tres-propostas">Praticar esta aula jogando: “Três propostas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Não existe arquitetura “melhor” sem um <strong>requisito</strong>. Cada escolha troca uma coisa por outra (<strong>trade-off</strong>): mais zonas dão mais disponibilidade e custam mais; duas regiões ativas quase não param, mas custam muito e complicam a consistência dos dados.</p>
+      <p>O caminho: escreva os requisitos (SLO, RPO, RTO, orçamento, leis) e escolha a <strong>mais simples que atende todos</strong>. Gastar com noves que ninguém precisa é tão erro quanto economizar onde o serviço precisa.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Trade-off</dt><dd><p>Uma escolha em que ganhar numa coisa significa perder em outra.</p><p class="ex"><span>No dia a dia:</span> Carro mais potente, consumo maior.</p><p class="ex"><span>Em Cirrus:</span> Mais ilhas, conta maior.</p></dd></div>
+        <div class="termo"><dt>Requisito</dt><dd><p>O que o serviço precisa cumprir: metas, limites e regras.</p><p class="ex"><span>No dia a dia:</span> “Caber 5 pessoas e custar até 80 mil.”</p><p class="ex"><span>Em Cirrus:</span> SLO, RPO, RTO e teto de créditos.</p></dd></div>
+        <div class="termo"><dt>Ativo-ativo</dt><dd><p>Duas regiões atendendo ao mesmo tempo; se uma cai, a outra já está atendendo.</p><p class="ex"><span>No dia a dia:</span> Duas filiais abertas que atendem os mesmos clientes.</p><p class="ex"><span>Em Cirrus:</span> Cirrus e outro arquipélago juntos.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma escola precisa de um site de avisos: pode ficar fora algumas horas por mês, e o orçamento é pequeno.</p>
+      <ol>
+        <li>Requisitos: SLO de 99%, perder um dia de avisos é aceitável, orçamento baixo.</li>
+        <li>Uma zona com backup diário atende tudo.</li>
+        <li>Duas regiões ativas atenderiam também, por seis vezes o preço, sem ninguém notar a diferença.</li>
+      </ol>
+      <p class="conclusao">Escolha a mais simples que atende todos os requisitos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Não existe arquitetura melhor sem requisito. Escreva SLO, RPO, RTO, orçamento e leis; elimine o que não atende; fique com a mais simples que atende. Trade-off em número: quanto custa cada minuto ganho comparado ao prejuízo de um minuto fora.</p>
+      <ul>
+        <li>Confira requisito por requisito e fique com a mais simples que atende.</li>
+        <li>Requisito técnico e orçamento valem juntos: a proposta precisa passar nos dois.</li>
+        <li>Traduza o trade-off numa conta: quanto custa cada minuto ganho, comparado ao prejuízo de um minuto fora.</li>
+        <li>Requisitos primeiro; trade-off em número; a mais simples que atende.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/tres-propostas">Jogar “Três propostas”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Cloud architecture trade-offs: availability, recovery and cost (free lesson)</summary>
+      <div>
+        <p>Choose between three architectures for services with different requirements, compare minutes of downtime with cost and learn to pick the simplest one that meets the need.</p>
+        <p>There&#x27;s no “best” architecture without a <strong>requirement</strong>. Every choice trades one thing for another (a <strong>trade-off</strong>): more zones give more availability and cost more; two active regions hardly ever stop, but cost a lot and complicate data consistency.</p>
+        <p>The path: write down the requirements (SLO, RPO, RTO, budget, laws) and pick the <strong>simplest one that meets them all</strong>. Spending on nines nobody needs is as much a mistake as saving where the service needs it.</p>
+        <p class="regra">There&#x27;s no best architecture without a requirement. Write down the SLO, RPO, RTO, budget and laws; eliminate what doesn&#x27;t meet them; keep the simplest that does. Trade-offs in numbers: what each minute gained costs compared with the harm of a minute down.</p>
+        <p><a href="../../?lang=en#/licao/tres-propostas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li aria-current="page"><span>Mundo 12 · Trade-offs de arquitetura de nuvem</span></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

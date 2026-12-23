@@ -67,7 +67,7 @@ function vigiaMeta(def, ctx, caixa) {
 // ---------- controles acessíveis ----------
 let serial = 0;
 const novoId = p => `${p}${++serial}`;
-function passo({ rotulo, valor, min, max, aoMudar, sufixo = '' }) {
+function passo({ rotulo, valor, min, max, aoMudar, sufixo = '', chave }) {
   let v = valor;
   const saida = h('output', { class: 'passo-valor', 'aria-live': 'polite' });
   const menos = h('button', { type: 'button', class: 'passo-btn', 'aria-label': L(`Menos: ${rotulo}`, `Less: ${rotulo}`) }, '−');
@@ -76,18 +76,18 @@ function passo({ rotulo, valor, min, max, aoMudar, sufixo = '' }) {
   menos.onclick = () => { if (v > min) { v--; pinta(); aoMudar(v); } };
   mais.onclick = () => { if (v < max) { v++; pinta(); aoMudar(v); } };
   pinta();
-  const el = h('div', { class: 'passo', role: 'group', 'aria-label': rotulo }, h('span', { class: 'passo-rot' }, rotulo), h('span', { class: 'passo-ctl' }, menos, saida, mais));
+  const el = h('div', { class: 'passo', role: 'group', 'aria-label': rotulo, 'data-ctl': chave }, h('span', { class: 'passo-rot' }, rotulo), h('span', { class: 'passo-ctl' }, menos, saida, mais));
   return { el, set: x => { v = x; pinta(); } };
 }
-function radios({ rotulo, opcoes, valor, aoMudar, classe = '' }) {
+function radios({ rotulo, opcoes, valor, aoMudar, classe = '', chave }) {
   const nome = novoId('r');
-  return h('fieldset', { class: `radios ${classe}` }, h('legend', {}, rotulo),
+  return h('fieldset', { class: `radios ${classe}`, 'data-ctl': chave }, h('legend', {}, rotulo),
     h('div', { class: 'radios-op' }, opcoes.map(o => h('label', { class: 'radio-op' },
       h('input', { type: 'radio', name: nome, value: o.v, checked: o.v === valor ? true : null, disabled: o.travado ? true : null, onchange: e => aoMudar(e.target.value) }),
       h('span', {}, o.t)))));
 }
-function caixaMarcar({ rotulo, valor, aoMudar, travado }) {
-  return h('label', { class: 'marcar' }, h('input', { type: 'checkbox', checked: valor ? true : null, disabled: travado ? true : null, onchange: e => aoMudar(e.target.checked) }), h('span', {}, rotulo));
+function caixaMarcar({ rotulo, valor, aoMudar, travado, chave }) {
+  return h('label', { class: 'marcar', 'data-ctl': chave }, h('input', { type: 'checkbox', checked: valor ? true : null, disabled: travado ? true : null, onchange: e => aoMudar(e.target.checked) }), h('span', {}, rotulo));
 }
 
 // ---------- peças de papel (desenho decorativo) ----------
@@ -187,18 +187,18 @@ function arquipelago(def, ctx) {
   const meta = vigiaMeta(def, ctx, metaCx);
   const precos = M.PRECO_ARQ;
 
-  const ctlApps = zonas.map(z => passo({ rotulo: L(`Instâncias na ilha ${z}`, `Instances on island ${z}`), valor: c.apps[z] || 0, min: 0, max: 3, aoMudar: v => { c.apps[z] = v; atualizar(); } }));
+  const ctlApps = zonas.map(z => passo({ chave: `apps-${z}`, rotulo: L(`Instâncias na ilha ${z}`, `Instances on island ${z}`), valor: c.apps[z] || 0, min: 0, max: 3, aoMudar: v => { c.apps[z] = v; atualizar(); } }));
   const quedaBtns = zonas.map(z => h('button', { type: 'button', class: 'btn alt queda', 'aria-pressed': 'false', onclick: () => { derrubada = derrubada === z ? null : z; atualizar(); } }, L(`Derrubar a ilha ${z}`, `Knock down island ${z}`)));
 
   const controles = h('div', { class: 'arq-controles' },
     trava.has('apps') ? null : h('div', { class: 'arq-grupo' }, ...ctlApps.map(x => x.el)),
-    trava.has('lb') ? null : radios({ rotulo: L('Balanceador', 'Load balancer'), valor: c.lb || '', aoMudar: v => { c.lb = v || null; atualizar(); },
+    trava.has('lb') ? null : radios({ chave: 'lb', rotulo: L('Balanceador', 'Load balancer'), valor: c.lb || '', aoMudar: v => { c.lb = v || null; atualizar(); },
       opcoes: [...zonas.map(z => ({ v: z, t: L(`só na ilha ${z}`, `island ${z} only`) })), { v: 'regional', t: L('regional (em todas)', 'regional (in all)') }] }),
-    trava.has('banco') ? null : radios({ rotulo: L('Banco principal', 'Primary database'), valor: c.banco || '', aoMudar: v => { c.banco = v; c.replicas = c.replicas.filter(r => r !== v); atualizar(true); },
+    trava.has('banco') ? null : radios({ chave: 'banco', rotulo: L('Banco principal', 'Primary database'), valor: c.banco || '', aoMudar: v => { c.banco = v; c.replicas = c.replicas.filter(r => r !== v); atualizar(true); },
       opcoes: zonas.map(z => ({ v: z, t: L(`ilha ${z}`, `island ${z}`) })) }),
     trava.has('replicas') ? null : h('fieldset', { class: 'radios' }, h('legend', {}, L('Réplicas do banco', 'Database replicas')),
-      h('div', { class: 'radios-op rep-op' }, zonas.map(z => caixaMarcar({ rotulo: L(`ilha ${z}`, `island ${z}`), valor: c.replicas.includes(z), aoMudar: v => { c.replicas = v ? [...new Set([...c.replicas, z])] : c.replicas.filter(r => r !== z); atualizar(); } })))),
-    trava.has('failover') ? null : caixaMarcar({ rotulo: L('Failover automático (a réplica assume)', 'Automatic failover (the replica takes over)'), valor: c.failover, aoMudar: v => { c.failover = v; atualizar(); } }));
+      h('div', { class: 'radios-op rep-op' }, zonas.map(z => caixaMarcar({ chave: `rep-${z}`, rotulo: L(`ilha ${z}`, `island ${z}`), valor: c.replicas.includes(z), aoMudar: v => { c.replicas = v ? [...new Set([...c.replicas, z])] : c.replicas.filter(r => r !== z); atualizar(); } })))),
+    trava.has('failover') ? null : caixaMarcar({ chave: 'failover', rotulo: L('Failover automático (a réplica assume)', 'Automatic failover (the replica takes over)'), valor: c.failover, aoMudar: v => { c.failover = v; atualizar(); } }));
   const quedas = h('div', { class: 'arq-quedas', role: 'group', 'aria-label': L('Testar a queda de uma ilha', 'Test an island going down') }, quedaBtns);
 
   function desenhar(r) {
@@ -260,18 +260,18 @@ function escala(def, ctx) {
   const estado = h('div', { class: 'esc-estado', 'aria-live': 'polite' });
   const metaCx = h('div', { class: 'meta-caixa' });
   const meta = vigiaMeta(def, ctx, metaCx);
-  const ctlN = passo({ rotulo: L('Instâncias', 'Instances'), valor: p.n, min: 1, max: 12, aoMudar: v => { p.n = v; atualizar(); } });
-  const ctlMin = passo({ rotulo: L('Mínimo', 'Minimum'), valor: p.min, min: 1, max: 8, aoMudar: v => { p.min = v; if (p.max < v) { p.max = v; ctlMax.set(v); } atualizar(); } });
-  const ctlMax = passo({ rotulo: L('Máximo', 'Maximum'), valor: p.max, min: 1, max: 14, aoMudar: v => { p.max = v; if (p.min > v) { p.min = v; ctlMin.set(v); } atualizar(); } });
-  const ctlAlvo = passo({ rotulo: L('Alvo de uso', 'Target use'), valor: Math.round(p.alvo * 100), min: 50, max: 90, sufixo: '%', aoMudar: v => { p.alvo = v / 100; atualizar(); } });
+  const ctlN = passo({ chave: 'n', rotulo: L('Instâncias', 'Instances'), valor: p.n, min: 1, max: 12, aoMudar: v => { p.n = v; atualizar(); } });
+  const ctlMin = passo({ chave: 'min', rotulo: L('Mínimo', 'Minimum'), valor: p.min, min: 1, max: 8, aoMudar: v => { p.min = v; if (p.max < v) { p.max = v; ctlMax.set(v); } atualizar(); } });
+  const ctlMax = passo({ chave: 'max', rotulo: L('Máximo', 'Maximum'), valor: p.max, min: 1, max: 14, aoMudar: v => { p.max = v; if (p.min > v) { p.min = v; ctlMin.set(v); } atualizar(); } });
+  const ctlAlvo = passo({ chave: 'alvo', rotulo: L('Alvo de uso', 'Target use'), valor: Math.round(p.alvo * 100), min: 50, max: 90, sufixo: '%', aoMudar: v => { p.alvo = v / 100; atualizar(); } });
   // o passo do alvo anda de 10 em 10
   ctlAlvo.el.querySelectorAll('.passo-btn').forEach((b, i) => { b.onclick = () => { const v = Math.max(50, Math.min(90, Math.round(p.alvo * 100) + (i ? 10 : -10))); p.alvo = v / 100; ctlAlvo.set(v); atualizar(); }; });
   ctlAlvo.set(Math.round(p.alvo * 100));
   const grupoFixo = h('div', { class: 'esc-grupo' }, ctlN.el);
   const grupoAuto = h('div', { class: 'esc-grupo' }, ctlMin.el, ctlMax.el, ctlAlvo.el);
   const modos = def.modos || ['fixo'];
-  const ctlModo = modos.length > 1 ? radios({ rotulo: L('Como roda', 'How it runs'), valor: p.modo, opcoes: modos.map(m => ({ v: m, t: NOME_MODO[m]() })), aoMudar: v => { p.modo = v; atualizar(); } }) : null;
-  const ctlFila = def.filaOpcao ? caixaMarcar({ rotulo: L(`Usar a fila (cabe ${f(def.filaMax / 1e6, 0)} milhões de pedidos)`, `Use the queue (holds ${f(def.filaMax / 1e6, 0)} million requests)`), valor: p.fila, aoMudar: v => { p.fila = v; atualizar(); } }) : null;
+  const ctlModo = modos.length > 1 ? radios({ chave: 'modo', rotulo: L('Como roda', 'How it runs'), valor: p.modo, opcoes: modos.map(m => ({ v: m, t: NOME_MODO[m]() })), aoMudar: v => { p.modo = v; atualizar(); } }) : null;
+  const ctlFila = def.filaOpcao ? caixaMarcar({ chave: 'fila', rotulo: L(`Usar a fila (cabe ${f(def.filaMax / 1e6, 0)} milhões de pedidos)`, `Use the queue (holds ${f(def.filaMax / 1e6, 0)} million requests)`), valor: p.fila, aoMudar: v => { p.fila = v; atualizar(); } }) : null;
   const tabelaHoras = h('details', { class: 'esc-tabela' }, h('summary', {}, L('Ver hora a hora em tabela', 'See hour by hour as a table')), h('div'));
 
   function desenhar(r) {
@@ -338,27 +338,27 @@ function particao(def, ctx) {
   const metaCx = h('div', { class: 'meta-caixa' });
   const meta = vigiaMeta(def, ctx, metaCx);
   const registrar = (txt, cls = '') => { diario.append(h('li', { class: cls }, txt)); while (diario.children.length > 6) diario.firstChild.remove(); };
-  const btnCabo = h('button', { type: 'button', class: 'btn alt', 'aria-pressed': 'false', onclick: () => {
+  const btnCabo = h('button', { type: 'button', class: 'btn alt', 'data-acao': 'cabo', 'aria-pressed': 'false', onclick: () => {
     cortado = !cortado;
     if (!cortado) { lugaresB = lugaresA; registrar(L('Cabo reparado: as ilhas trocam as novidades e voltam a concordar.', 'Cable repaired: the islands exchange news and agree again.')); }
     else registrar(L('Cabo cortado: A e B continuam de pé, mas não se falam.', 'Cable cut: A and B stay up, but can\'t talk.'), 'nao');
     atualizar();
   } });
-  const btnVender = h('button', { type: 'button', class: 'btn alt', onclick: () => {
+  const btnVender = h('button', { type: 'button', class: 'btn alt', 'data-acao': 'vender', onclick: () => {
     if (lugaresA <= 0) { registrar(L('Ilha A: não há mais lugares para vender.', 'Island A: no more seats to sell.')); return; }
     lugaresA--; vendeu = true;
     if (!cortado) lugaresB = lugaresA;
     registrar(L(`Ilha A vendeu o último lugar. ${cortado ? 'A ilha B não ficou sabendo.' : 'A ilha B recebeu a venda na hora.'}`, `Island A sold the last seat. ${cortado ? 'Island B didn\'t hear about it.' : 'Island B got the sale instantly.'}`));
     atualizar();
   } }, L('Vender o último lugar na ilha A', 'Sell the last seat on island A'));
-  const btnConsultar = h('button', { type: 'button', class: 'btn', onclick: () => {
+  const btnConsultar = h('button', { type: 'button', class: 'btn', 'data-acao': 'consultar', onclick: () => {
     const r = M.particao(modo, cortado, lugaresA, lugaresB);
     if (!r.respondeB) registrar(L('Ilha B: “Não consigo confirmar com a ilha A agora. Tente de novo em alguns minutos.”', 'Island B: “I can\'t confirm with island A right now. Try again in a few minutes.”'), 'aviso');
     else registrar(L(`Ilha B: “Há ${r.valor} lugar(es) no barco das 9h.”${r.atual ? '' : ' (Dado velho: o lugar já foi vendido em A.)'}`, `Island B: “There are ${r.valor} seat(s) on the 9 am boat.”${r.atual ? '' : ' (Stale data: the seat was already sold on A.)'}`), r.atual ? 'ok' : 'nao');
     if (cortado && vendeu) viu[modo === 'cp' ? 'viuCP' : 'viuAP'] = 1;
     atualizar();
   } }, L('Perguntar na ilha B: ainda há lugar?', 'Ask island B: are there seats left?'));
-  const ctlModo = radios({ rotulo: L('Durante um corte, a ilha B…', 'During a cut, island B…'), valor: modo, aoMudar: v => { modo = v; atualizar(); },
+  const ctlModo = radios({ chave: 'modo', rotulo: L('Durante um corte, a ilha B…', 'During a cut, island B…'), valor: modo, aoMudar: v => { modo = v; atualizar(); },
     opcoes: [{ v: 'cp', t: L('para e espera (consistência)', 'stops and waits (consistency)') }, { v: 'ap', t: L('segue respondendo (disponibilidade)', 'keeps answering (availability)') }] });
   function atualizar() {
     btnCabo.textContent = cortado ? L('Reparar o cabo', 'Repair the cable') : L('Cortar o cabo', 'Cut the cable');
@@ -387,7 +387,7 @@ function quorum(def, ctx) {
   const estado = h('div', { 'aria-live': 'polite' });
   const metaCx = h('div', { class: 'meta-caixa' });
   const meta = vigiaMeta(def, ctx, metaCx);
-  const ctl = ['N', 'W', 'R'].filter(k => ajusta.has(k)).map(k => passo({ rotulo: { N: L('Réplicas (N)', 'Replicas (N)'), W: L('Confirmam a escrita (W)', 'Confirm the write (W)'), R: L('Respondem a leitura (R)', 'Answer the read (R)') }[k], valor: q[k], min: 1, max: k === 'N' ? 7 : q.N, aoMudar: v => { q[k] = v; atualizar(); } }));
+  const ctl = ['N', 'W', 'R'].filter(k => ajusta.has(k)).map(k => passo({ chave: k, rotulo: { N: L('Réplicas (N)', 'Replicas (N)'), W: L('Confirmam a escrita (W)', 'Confirm the write (W)'), R: L('Respondem a leitura (R)', 'Answer the read (R)') }[k], valor: q[k], min: 1, max: k === 'N' ? 7 : q.N, aoMudar: v => { q[k] = v; atualizar(); } }));
   function atualizar() {
     const r = M.quorum(q.N, q.W, q.R);
     const W = 640, H = 210, svg = s('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
@@ -424,9 +424,9 @@ function disponibilidade(def, ctx) {
   const metaCx = h('div', { class: 'meta-caixa' });
   const meta = vigiaMeta(def, ctx, metaCx);
   const cadeia = h('ol', { class: 'disp-cadeia' });
-  const linhas = itens.map(it => {
+  const linhas = itens.map((it, i) => {
     const camada = h('span', { class: 'disp-camada' });
-    const ctl = passo({ rotulo: L(`Cópias: ${tx(it.nome)}`, `Copies: ${tx(it.nome)}`), valor: it.n, min: 1, max: it.max || 3, aoMudar: v => { it.n = v; atualizar(); } });
+    const ctl = passo({ chave: `copias-${i}`, rotulo: L(`Cópias: ${tx(it.nome)}`, `Copies: ${tx(it.nome)}`), valor: it.n, min: 1, max: it.max || 3, aoMudar: v => { it.n = v; atualizar(); } });
     const li = h('li', { class: 'disp-elo' }, h('p', { class: 'disp-nome' }, tx(it.nome)), h('p', { class: 'small' }, L(`cada cópia: ${f(it.a * 100, 2)}% · ${it.preco} por mês`, `each copy: ${f(it.a * 100, 2)}% · ${it.preco} a month`)), ctl.el, camada);
     cadeia.append(li);
     return { it, camada, li };
@@ -456,7 +456,7 @@ function orcamento(def, ctx) {
   const estado = h('div', { 'aria-live': 'polite' });
   const metaCx = h('div', { class: 'meta-caixa' });
   const meta = vigiaMeta(def, ctx, metaCx);
-  const ctl = radios({ rotulo: L('SLO do mês', 'Monthly SLO'), valor: String(slo), opcoes: def.slos.map(v => ({ v: String(v), t: `${f(v, v % 1 ? (String(v).split('.')[1].length) : 0)}%` })), aoMudar: v => { slo = Number(v); atualizar(); } });
+  const ctl = radios({ chave: 'slo', rotulo: L('SLO do mês', 'Monthly SLO'), valor: String(slo), opcoes: def.slos.map(v => ({ v: String(v), t: `${f(v, v % 1 ? (String(v).split('.')[1].length) : 0)}%` })), aoMudar: v => { slo = Number(v); atualizar(); } });
   function atualizar() {
     const r = M.orcamento(slo, def.incidentes);
     const W = 640, H = 120, x0 = 20, x1 = W - 20;
@@ -490,12 +490,12 @@ function recuperacao(def, ctx) {
   const metaCx = h('div', { class: 'meta-caixa' });
   const meta = vigiaMeta(def, ctx, metaCx);
   const controles = h('div', { class: 'rec-controles' },
-    op.has('backup') ? radios({ rotulo: L('Backup', 'Backup'), valor: String(p.backup), aoMudar: v => { p.backup = Number(v); atualizar(); },
+    op.has('backup') ? radios({ chave: 'backup', rotulo: L('Backup', 'Backup'), valor: String(p.backup), aoMudar: v => { p.backup = Number(v); atualizar(); },
       opcoes: [{ v: '0', t: L('nenhum', 'none') }, { v: '24', t: L('diário', 'daily') }, { v: '12', t: L('a cada 12 h', 'every 12 h') }, { v: '6', t: L('a cada 6 h', 'every 6 h') }, { v: '1', t: L('de hora em hora', 'hourly') }] }) : null,
-    op.has('pitr') ? caixaMarcar({ rotulo: L('Recuperação a um ponto no tempo (PITR)', 'Point-in-time recovery (PITR)'), valor: p.pitr, aoMudar: v => { p.pitr = v; atualizar(); } }) : null,
-    op.has('replica') ? radios({ rotulo: L('Réplica em outra zona', 'Replica in another zone'), valor: p.replica, aoMudar: v => { p.replica = v; atualizar(); },
+    op.has('pitr') ? caixaMarcar({ chave: 'pitr', rotulo: L('Recuperação a um ponto no tempo (PITR)', 'Point-in-time recovery (PITR)'), valor: p.pitr, aoMudar: v => { p.pitr = v; atualizar(); } }) : null,
+    op.has('replica') ? radios({ chave: 'replica', rotulo: L('Réplica em outra zona', 'Replica in another zone'), valor: p.replica, aoMudar: v => { p.replica = v; atualizar(); },
       opcoes: [{ v: 'nenhuma', t: L('nenhuma', 'none') }, { v: 'assincrona', t: L('assíncrona', 'asynchronous') }, { v: 'sincrona', t: L('síncrona', 'synchronous') }] }) : null,
-    op.has('testado') ? caixaMarcar({ rotulo: L('Restauração ensaiada todo mês', 'Restore rehearsed every month'), valor: p.testado, aoMudar: v => { p.testado = v; atualizar(); } }) : null);
+    op.has('testado') ? caixaMarcar({ chave: 'testado', rotulo: L('Restauração ensaiada todo mês', 'Restore rehearsed every month'), valor: p.testado, aoMudar: v => { p.testado = v; atualizar(); } }) : null);
   const incidente = p.incidente === 'zona' ? L(`A zona do banco caiu ${p.hora} h depois da meia-noite.`, `The database's zone fell ${p.hora} h after midnight.`) : L(`Um erro corrompeu os dados às ${p.hora} h; a réplica copia o erro.`, `A mistake corrupted the data at ${p.hora}:00; the replica copies the mistake.`);
   function atualizar() {
     const r = M.recuperar(p);
@@ -541,7 +541,7 @@ function trace(def, ctx) {
     const barra = h('span', { class: 'trace-barra' });
     barra.style.left = `${sp.ini / total * 100}%`;
     barra.style.width = `${Math.max(0.6, sp.dur / total * 100)}%`;
-    const b = h('button', { type: 'button', class: `trace-span${sp.erro ? ' erro' : ''}`, onclick: () => escolher(sp, b) },
+    const b = h('button', { type: 'button', 'data-span': sp.id, class: `trace-span${sp.erro ? ' erro' : ''}`, onclick: () => escolher(sp, b) },
       h('span', { class: 'trace-nome' }, sp.erro ? h('span', { class: 'trace-x', 'aria-hidden': 'true' }, '✕ ') : null, tx(sp.nome)),
       h('span', { class: 'trace-trilho', 'aria-hidden': 'true' }, barra),
       h('span', { class: 'trace-dur' }, `${f(sp.dur, 0)} ms`, sp.erro ? h('span', { class: 'visualmente-oculto' }, L(', com erro', ', with error')) : null));
@@ -574,7 +574,7 @@ function permissoes(def, ctx) {
     h('table', { class: 'tab-dados tab-perm' },
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('identidade', 'identity')), def.acoes.map(a => h('th', { scope: 'col' }, tx(a.texto))))),
       h('tbody', {}, def.identidades.map(idt => h('tr', {}, h('th', { scope: 'row' }, tx(idt.texto)),
-        def.acoes.map(a => h('td', {}, h('input', { type: 'checkbox', checked: dadas[idt.id].has(a.id) ? true : null, 'aria-label': `${tx(idt.texto)}: ${tx(a.texto)}`,
+        def.acoes.map(a => h('td', {}, h('input', { type: 'checkbox', 'data-perm': `${idt.id}:${a.id}`, checked: dadas[idt.id].has(a.id) ? true : null, 'aria-label': `${tx(idt.texto)}: ${tx(a.texto)}`,
           onchange: e => { e.target.checked ? dadas[idt.id].add(a.id) : dadas[idt.id].delete(a.id); atualizar(); } }))))))));
   const conv = () => Object.fromEntries(Object.entries(dadas).map(([k, v]) => [k, [...v]]));
   function atualizar() {
@@ -602,11 +602,11 @@ function custo(def, ctx) {
   const params = () => ({ tamanho: c.tamanho, n: c.n, pagamento: c.pagamento, precisaVcpu: def.precisaVcpu, interrompivel: def.interrompivel,
     horasDia: c.agenda ? trab.horasDia : 24, diasSemana: c.agenda ? trab.diasSemana : 7 });
   const controles = h('div', { class: 'custo-controles' },
-    op.has('tamanho') ? radios({ rotulo: L('Tamanho da máquina', 'Machine size'), valor: c.tamanho, aoMudar: v => { c.tamanho = v; atualizar(); },
+    op.has('tamanho') ? radios({ chave: 'tamanho', rotulo: L('Tamanho da máquina', 'Machine size'), valor: c.tamanho, aoMudar: v => { c.tamanho = v; atualizar(); },
       opcoes: Object.entries(M.TAMANHOS).map(([k, v]) => ({ v: k, t: L(`${{ p: 'pequena', m: 'média', g: 'grande' }[k]}: ${v.vcpu} vCPUs, ${f(v.preco, 2)}/h`, `${{ p: 'small', m: 'medium', g: 'large' }[k]}: ${v.vcpu} vCPUs, ${f(v.preco, 2)}/h`) })) }) : null,
-    op.has('n') ? passo({ rotulo: L('Quantidade', 'Quantity'), valor: c.n, min: 1, max: 6, aoMudar: v => { c.n = v; atualizar(); } }).el : null,
-    op.has('agenda') ? caixaMarcar({ rotulo: L(`Ligar só no horário do trabalho (${trab.horasDia} h × ${trab.diasSemana} dias)`, `Switch on only during the job (${trab.horasDia} h × ${trab.diasSemana} days)`), valor: c.agenda, aoMudar: v => { c.agenda = v; atualizar(); } }) : null,
-    op.has('pagamento') ? radios({ rotulo: L('Forma de pagar', 'How to pay'), valor: c.pagamento, aoMudar: v => { c.pagamento = v; atualizar(); },
+    op.has('n') ? passo({ chave: 'n', rotulo: L('Quantidade', 'Quantity'), valor: c.n, min: 1, max: 6, aoMudar: v => { c.n = v; atualizar(); } }).el : null,
+    op.has('agenda') ? caixaMarcar({ chave: 'agenda', rotulo: L(`Ligar só no horário do trabalho (${trab.horasDia} h × ${trab.diasSemana} dias)`, `Switch on only during the job (${trab.horasDia} h × ${trab.diasSemana} days)`), valor: c.agenda, aoMudar: v => { c.agenda = v; atualizar(); } }) : null,
+    op.has('pagamento') ? radios({ chave: 'pagamento', rotulo: L('Forma de pagar', 'How to pay'), valor: c.pagamento, aoMudar: v => { c.pagamento = v; atualizar(); },
       opcoes: Object.keys(M.PAGAMENTO).map(k => ({ v: k, t: NOME_PAG[k]() })) }) : null);
   function atualizar() {
     const r = M.custoMensal(params());

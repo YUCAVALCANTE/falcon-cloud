@@ -1,8 +1,8 @@
-// Auditoria automática de acessibilidade do Finch.stat, no mesmo molde do Coral.py e do Silk.web:
+// Auditoria automática de acessibilidade do Falcon.cloud, no mesmo molde do Coral.py e do Silk.web:
 // axe-core com as regras WCAG 2.0, 2.1 e 2.2 A/AA e as boas práticas, em todas as telas do jogo e nas páginas
 // de texto, no computador, num celular emulado e numa tela de 320 px. Confere também rolagem horizontal (reflow),
 // alvos menores que 24 px (links no meio do texto são exceção da WCAG 2.5.8), foco visível no teclado
-// e o Finch parado com "reduzir movimento". Não substitui teste com leitor de tela nem com pessoas.
+// e o Falcon parado com "reduzir movimento". Não substitui teste com leitor de tela nem com pessoas.
 //
 // Uso, com o repositório servido localmente (python3 -m http.server 8000):
 //   npm i --no-save playwright axe-core
@@ -72,6 +72,7 @@ async function focoVisivel(p, nome, passos = 14) {
 }
 
 const certa = ops => ops.findIndex(o => o.ok);
+const BANCADAS = [];
 const b = await chromium.launch();
 for (const [modo, opts] of [
   ['computador', { viewport: { width: 1280, height: 900 }, locale: 'pt-BR', bypassCSP: true }],
@@ -84,14 +85,14 @@ for (const [modo, opts] of [
   const vazio = modo !== '320 px';
   await p.goto(BASE); await p.waitForSelector('.painel-jornada'); await auditar(p, 'início, primeira visita');
   if (modo === 'computador') await focoVisivel(p, 'início');
-  await p.evaluate(s => localStorage.setItem('finch-stat:v1', JSON.stringify(s)), S);
-  await p.reload(); await p.waitForSelector('.mundo-completo'); await auditar(p, 'início com progresso (16 mundos)');
-  await p.locator('.mundo-atual .abrir-lugar').click(); await p.waitForSelector('.ficha-lugar[open] .missao-link.atual'); await auditar(p, 'ficha do lugar no mapa');
+  await p.evaluate(s => localStorage.setItem('falcon-cloud:v1', JSON.stringify(s)), S);
+  await p.reload(); await p.waitForSelector('.ilha-completa'); await auditar(p, 'início com progresso (12 ilhas)');
+  await p.locator('.ilha-atual .abrir-lugar').click(); await p.waitForSelector('.ficha-lugar[open] .missao-link.atual'); await auditar(p, 'ficha do lugar no mapa');
   await p.keyboard.press('Escape');
 
   // lição em tela focada, passo a passo
   const id0 = IDS[6], d0 = DEF[id0];
-  await p.evaluate(([s, id]) => { const t = JSON.parse(JSON.stringify(s)); delete t.licoes[id]; t.missoes[id] = undefined; localStorage.setItem('finch-stat:v1', JSON.stringify(t)); }, [S, IDS[5]]);
+  await p.evaluate(([s, id]) => { const t = JSON.parse(JSON.stringify(s)); delete t.licoes[id]; t.missoes[id] = undefined; localStorage.setItem('falcon-cloud:v1', JSON.stringify(t)); }, [S, IDS[5]]);
   await p.goto(`${BASE}?t=${Date.now()}#/licao/${IDS[5]}`); await p.waitForSelector('.licao-ideia'); await auditar(p, 'lição: ideia');
   if (modo === 'computador') await focoVisivel(p, 'lição', 4);
   await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-termo'); await auditar(p, 'lição: palavra nova');
@@ -102,43 +103,37 @@ for (const [modo, opts] of [
   await p.locator('.licao-confira .opcao').nth(certa(DEF[IDS[5]].licao.confira.opcoes)).click(); await auditar(p, 'lição: conferência certa');
 
   // missão: previsão, bancada e retorno
-  await p.evaluate(s => localStorage.setItem('finch-stat:v1', JSON.stringify(s)), S);
+  await p.evaluate(s => localStorage.setItem('falcon-cloud:v1', JSON.stringify(s)), S);
   await p.goto(`${BASE}?t=${Date.now()}#/missao/${IDS[5]}`); await p.waitForSelector('.etapa-rotulo'); await auditar(p, 'missão: etapa com previsão');
   if (await p.locator('.previsao').count()) {
     await p.locator('.previsao .opcao').first().click(); await p.locator('.previsao .certeza-2').click(); await p.locator('.previsao .btn.primario').click();
     await auditar(p, 'missão: bancada depois da previsão');
   }
-  for (const [id, nome, mexer] of [['censo-ou-amostra', 'bancada de amostragem no mapa'], ['o-centro-que-engana', 'bancada de pontos arrastáveis'], ['adivinhe-a-correlacao', 'bancada de correlação'],
-    ['duas-cameras', 'árvore de probabilidades', async () => p.locator('.arv-folha').first().click()],
-    ['ovos-que-eclodem', 'bancada de modelos'],
-    ['mil-manhas', 'simulação repetida', async () => { await p.locator('.lote-10').click(); await p.locator('.lote-1000').click(); }],
-    ['a-media-que-se-acalma', 'laboratório de amostragem', async () => { await p.locator('.sortear-1').click(); await p.locator('.sortear-100').click(); }],
-    ['a-rede-de-intervalos', 'rede de intervalos', async () => { await p.locator('.int-100').click(); }],
-    ['o-bootstrap-dos-filhotes', 'bootstrap', async () => { await p.locator('.ream-1').click(); await p.locator('.ream-1000').click(); }],
-    ['o-ruido-da-estrada', 'teste de permutação', async () => { await p.locator('.ream-1000').click(); }],
-    ['o-valor-p-sem-mito', 'simulação de valores-p', async () => { await p.locator('.estudos-1000').click(); }],
-    ['o-canto-e-o-frio', 'reta de regressão', async () => { await p.locator('.mostrar-mq').click(); }],
-    ['a-decisao-do-conselho', 'sorteio das parcelas', async () => { await p.locator('.sorteio-simples').click(); await p.locator('.sorteio-blocos').click(); }],
-    ['a-chance-de-eclodir', 'priori e posteriori', async () => { await p.locator('.juntar-dados').click(); await p.locator('.priori-otimista').click(); }],
-    ['cinco-estudos', 'gráfico de floresta', async () => { await p.locator('.estudo-c').click(); }]]) {
-    await p.evaluate(([s, id, ids]) => { const t = JSON.parse(JSON.stringify(s)); ids.slice(0, ids.indexOf(id)).forEach(x => { t.missoes[x] = t.missoes[x] || { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [], pulada: true }; }); t.licoes[id] = true; t.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: { 0: { op: 0, conf: 2, certa: false } }, erros: [] }; localStorage.setItem('finch-stat:v1', JSON.stringify(t)); }, [S, id, IDS]);
+  // uma missão por tipo de bancada, aberta na etapa em que a bancada aparece (previsão já respondida)
+  const vistos = new Set(); BANCADAS.length = 0;
+  for (const id of IDS) DEF[id].etapas.forEach((e, k) => {
+    if (!e.bancada || vistos.has(e.bancada.tipo)) return;
+    vistos.add(e.bancada.tipo);
+    BANCADAS.push([id, k, e.bancada.tipo]);
+  });
+  for (const [id, k, tipo] of BANCADAS) {
+    await p.evaluate(([s, id, ids, k]) => { const t = JSON.parse(JSON.stringify(s)); ids.slice(0, ids.indexOf(id)).forEach(x => { t.missoes[x] = t.missoes[x] || { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [], pulada: true }; }); t.licoes[id] = true; t.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: k, previsoes: { [k]: { op: 0, conf: 2, certa: false } }, erros: [] }; localStorage.setItem('falcon-cloud:v1', JSON.stringify(t)); }, [S, id, IDS, k]);
     await p.goto(`${BASE}?t=${Date.now()}#/missao/${id}`); await p.reload(); await p.waitForSelector('.etapa-rotulo');
-    if (mexer) await mexer();
-    await auditar(p, `missão: ${nome}`);
+    await auditar(p, `missão: bancada ${tipo}`);
   }
   // retorno de erro e acerto numa etapa de escolha
   const comEscolha = IDS.slice(0, 5).find(id => DEF[id].etapas.some(e => e.resposta?.tipo === 'escolha' && !e.bancada && !e.previsao));
   if (comEscolha) {
     const i = DEF[comEscolha].etapas.findIndex(e => e.resposta?.tipo === 'escolha' && !e.bancada && !e.previsao);
-    await p.evaluate(([s, id, i]) => { const t = JSON.parse(JSON.stringify(s)); t.missoes[id].passo = i; t.missoes[id].concluida = false; localStorage.setItem('finch-stat:v1', JSON.stringify(t)); }, [S, comEscolha, i]);
+    await p.evaluate(([s, id, i]) => { const t = JSON.parse(JSON.stringify(s)); t.missoes[id].passo = i; t.missoes[id].concluida = false; localStorage.setItem('falcon-cloud:v1', JSON.stringify(t)); }, [S, comEscolha, i]);
     await p.goto(`${BASE}?t=${Date.now()}#/missao/${comEscolha}`); await p.reload(); await p.waitForSelector('.resposta .opcao');
     const ops = DEF[comEscolha].etapas[i].resposta.opcoes;
-    await p.locator('.resposta .opcao').nth(certa(ops) === 0 ? 1 : 0).click(); await auditar(p, 'missão: retorno de erro com o Finch');
+    await p.locator('.resposta .opcao').nth(certa(ops) === 0 ? 1 : 0).click(); await auditar(p, 'missão: retorno de erro com o Falcon');
     await p.locator('.resposta .opcao').nth(certa(ops)).click(); await auditar(p, 'missão: acerto, regra do diário e botão fixo');
   }
 
   // diagnóstico
-  await p.evaluate(() => localStorage.removeItem('finch-stat:v1'));
+  await p.evaluate(() => localStorage.removeItem('falcon-cloud:v1'));
   await p.goto(`${BASE}?t=${Date.now()}#/diagnostico`); await p.waitForSelector('.pergunta-diag'); await auditar(p, 'diagnóstico: pergunta');
   for (let k = 0; k < IDS.length && !(await p.locator('.resultado-diag').count()); k++) {
     await p.locator('.foco .opcao').first().click(); await p.locator('.foco-rodape .btn').click();
@@ -148,15 +143,15 @@ for (const [modo, opts] of [
   await p.waitForSelector('.resultado-diag'); await auditar(p, 'diagnóstico: resultado');
 
   // diário, revisão, certificado, ajustes
-  await p.evaluate(s => localStorage.setItem('finch-stat:v1', JSON.stringify(s)), S);
-  await p.goto(`${BASE}?t=${Date.now()}#/diario`); await p.reload(); await p.waitForSelector('.calibracao'); await auditar(p, 'diário de campo');
+  await p.evaluate(s => localStorage.setItem('falcon-cloud:v1', JSON.stringify(s)), S);
+  await p.goto(`${BASE}?t=${Date.now()}#/diario`); await p.reload(); await p.waitForSelector('.calibracao'); await auditar(p, 'diário de bordo');
   await p.goto(`${BASE}?t=${Date.now()}#/revisao`); await p.reload(); await p.waitForSelector('.rev-item, .revisao'); await auditar(p, 'revisão espaçada');
   await p.goto(`${BASE}?t=${Date.now()}#/certificado`); await p.reload(); await p.waitForSelector('.certificado, h1'); await auditar(p, 'certificado');
-  await p.evaluate(([s, ids]) => { const c = JSON.parse(JSON.stringify(s)); for (const id of ids) c.missoes[id] = { ...(c.missoes[id] || { etapas: {}, previsoes: {}, erros: [] }), concluida: true, concluidaEm: Date.now() }; localStorage.setItem('finch-stat:v1', JSON.stringify(c)); }, [S, IDS]);
+  await p.evaluate(([s, ids]) => { const c = JSON.parse(JSON.stringify(s)); for (const id of ids) c.missoes[id] = { ...(c.missoes[id] || { etapas: {}, previsoes: {}, erros: [] }), concluida: true, concluidaEm: Date.now() }; localStorage.setItem('falcon-cloud:v1', JSON.stringify(c)); }, [S, IDS]);
   await p.goto(`${BASE}?t=${Date.now()}#/projeto`); await p.reload(); await p.waitForSelector('.proj-pergunta, h1'); await auditar(p, 'projeto final');
   if (await p.locator('.proj-enviar').count()) {
     for (const g of await p.locator('.proj-pergunta [role=radiogroup]').all()) await g.locator('.opcao').first().click();
-    await p.locator('.proj-pergunta input').fill('1');
+    for (const i of await p.locator('.proj-pergunta input').all()) await i.fill('1');
     await p.locator('.proj-enviar').click(); await p.waitForSelector('.proj-nota'); await auditar(p, 'projeto final: nota e retornos');
   }
   if (!(await p.locator('body.em-foco').count())) {
@@ -169,18 +164,18 @@ for (const [modo, opts] of [
   }
 
   // páginas de texto
-  // A 404 usa caminhos absolutos (/finch-stat/...). Se o servidor local serve a raiz do repositório, redireciona para BASE.
-  if (!new URL(BASE).pathname.startsWith('/finch-stat/')) {
-    await p.route(u => u.pathname.startsWith('/finch-stat/'), rt => rt.continue({ url: BASE + new URL(rt.request().url()).pathname.slice('/finch-stat/'.length) }));
+  // A 404 usa caminhos absolutos (/falcon-cloud/...). Se o servidor local serve a raiz do repositório, redireciona para BASE.
+  if (!new URL(BASE).pathname.startsWith('/falcon-cloud/')) {
+    await p.route(u => u.pathname.startsWith('/falcon-cloud/'), rt => rt.continue({ url: BASE + new URL(rt.request().url()).pathname.slice('/falcon-cloud/'.length) }));
   }
-  for (const pg of ['ementa/', 'aulas/tipos-de-variaveis/', 'aulas/correlacao-nao-e-causalidade/', '404.html']) { await p.goto(BASE + pg); await p.waitForTimeout(500); await auditar(p, pg); }
+  for (const pg of ['ementa/', 'aulas/', 'aulas/alta-disponibilidade-zonas-de-disponibilidade/', 'aulas/armazenamento-objeto-bloco-arquivo/', '404.html']) { await p.goto(BASE + pg); await p.waitForTimeout(500); await auditar(p, pg); }
   await ctx.close();
 }
 
-// Movimento reduzido: o Finch e a trilha ficam parados
+// Movimento reduzido: o Falcon e a página ficam parados
 const rm = await (await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR', reducedMotion: 'reduce' })).newPage();
-await rm.goto(BASE); await rm.waitForSelector('.cena-reserva .m-corpo');
-const anima = await rm.evaluate(() => [...document.querySelectorAll('.m-corpo, .m-olho, .voo, .folha-cai, .aqui, .missao-link.atual .no-icone, .pagina-vira')].filter(e => getComputedStyle(e).animationName !== 'none').length);
+await rm.goto(BASE); await rm.waitForSelector('.cena-cirrus .m-ave');
+const anima = await rm.evaluate(() => [...document.querySelectorAll('.m-ave, .m-pulo, .m-cabeca, .m-asa, .m-palpebra, .festa span, .pagina-vira')].filter(e => getComputedStyle(e).animationName !== 'none').length);
 problemas += anima ? 1 : 0;
 console.log(`\n${anima ? '✗' : '✓'} reduzir movimento: animações paradas (${anima} animando)`);
 

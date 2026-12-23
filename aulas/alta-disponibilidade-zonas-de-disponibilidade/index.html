@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Alta disponibilidade com zonas de disponibilidade: aula grátis com simulação · Falcon.cloud</title>
+<meta name="description" content="Derrube uma zona inteira e veja o que sobra: espalhe instâncias, réplica do banco com failover e balanceador regional, comparando disponibilidade, tempo de recuperação e custo.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/alta-disponibilidade-zonas-de-disponibilidade/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Alta disponibilidade com zonas de disponibilidade: aula grátis com simulação">
+<meta property="og:description" content="Derrube uma zona inteira e veja o que sobra: espalhe instâncias, réplica do banco com failover e balanceador regional, comparando disponibilidade, tempo de recuperação e custo.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/alta-disponibilidade-zonas-de-disponibilidade/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Alta disponibilidade com zonas de disponibilidade: aula grátis com simulação",
+  "description": "Derrube uma zona inteira e veja o que sobra: espalhe instâncias, réplica do banco com failover e balanceador regional, comparando disponibilidade, tempo de recuperação e custo.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/alta-disponibilidade-zonas-de-disponibilidade/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Região",
+   "Zona de disponibilidade",
+   "Ponto único de falha",
+   "Failover",
+   "Balanceador de carga"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Alta disponibilidade com zonas de disponibilidade",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/alta-disponibilidade-zonas-de-disponibilidade/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-ilha-indisponivel">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Network</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · Regiões, zonas, redes e identidade</p>
+    <h1>Alta disponibilidade com zonas de disponibilidade: aula grátis com simulação</h1>
+    <p class="lead">Derrube uma zona inteira e veja o que sobra: espalhe instâncias, réplica do banco com failover e balanceador regional, comparando disponibilidade, tempo de recuperação e custo.</p>
+    <p><a class="cta" href="../../#/licao/a-ilha-indisponivel">Praticar esta aula jogando: “A ilha indisponível”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma <strong>região</strong> é um lugar do mundo onde o provedor tem vários centros de dados. Cada um deles, com energia, rede e refrigeração próprias, é uma <strong>zona de disponibilidade</strong>. Zonas falham de vez em quando, inteiras.</p>
+      <p>Ter duas cópias não basta: elas precisam estar em zonas <strong>diferentes</strong>. E não só a aplicação: o <strong>banco de dados</strong> precisa de réplica em outra zona com <strong>failover</strong> (troca automática), e o <strong>balanceador</strong> que distribui os pedidos também não pode morar numa zona só. Qualquer peça que existe num lugar só é um <strong>ponto único de falha</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Região</dt><dd><p>Uma área geográfica com vários centros de dados do provedor.</p><p class="ex"><span>No dia a dia:</span> Uma cidade com vários hospitais.</p><p class="ex"><span>Em Cirrus:</span> O Arquipélago Cirrus inteiro.</p></dd></div>
+        <div class="termo"><dt>Zona de disponibilidade</dt><dd><p>Um ou mais centros de dados com energia e rede independentes dentro de uma região.</p><p class="ex"><span>No dia a dia:</span> Cada hospital da cidade, com gerador próprio.</p><p class="ex"><span>Em Cirrus:</span> Cada ilha flutuante: A, B e C.</p></dd></div>
+        <div class="termo"><dt>Ponto único de falha</dt><dd><p>Uma peça que, se falhar, derruba o sistema inteiro.</p><p class="ex"><span>No dia a dia:</span> A única ponte para uma cidade.</p><p class="ex"><span>Em Cirrus:</span> Qualquer peça que só existe numa ilha.</p></dd></div>
+        <div class="termo"><dt>Failover</dt><dd><p>A troca automática para uma cópia reserva quando a principal falha.</p><p class="ex"><span>No dia a dia:</span> O gerador que liga sozinho quando falta luz.</p><p class="ex"><span>Em Cirrus:</span> A réplica do banco na ilha B assumindo.</p></dd></div>
+        <div class="termo"><dt>Balanceador de carga</dt><dd><p>A peça que recebe os pedidos e distribui entre as instâncias que estão de pé.</p><p class="ex"><span>No dia a dia:</span> A recepcionista que manda cada cliente para um caixa livre.</p><p class="ex"><span>Em Cirrus:</span> O farol que guia cada visitante a uma torre acesa.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma loja online tem duas instâncias na zona A, o banco na zona A e o balanceador na zona A.</p>
+      <ol>
+        <li>Zona A cai: as duas instâncias, o banco e o balanceador caem juntos. Loja fora do ar.</li>
+        <li>Mover uma instância para B não basta: o banco e o balanceador continuam só em A.</li>
+        <li>Com instâncias em A e B, réplica do banco em B com failover e balanceador regional, a queda de qualquer zona deixa a loja de pé.</li>
+      </ol>
+      <p class="conclusao">Teste cada zona: “se esta ilha cair, o que sobra?”. Toda peça precisa de resposta.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Zona = centro de dados independente; região = várias zonas. Para resistir à queda de uma zona: instâncias em zonas diferentes, banco com réplica em outra zona e failover, balanceador regional. Teste cada zona e cada peça. Mais zonas podem custar menos que dobrar tudo em duas.</p>
+      <ul>
+        <li>Cópias só protegem se não caem juntas: espalhe por zonas.</li>
+        <li>O banco também precisa de cópia em outra zona e de failover: aplicação sem banco não atende.</li>
+        <li>Teste a queda de cada zona para cada peça, inclusive a porta de entrada: o balanceador também falha.</li>
+        <li>Espalhar por mais zonas pode sair mais barato: cada zona perdida leva uma fatia menor.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-ilha-indisponivel">Jogar “A ilha indisponível”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: High availability with availability zones: free lesson with simulation</summary>
+      <div>
+        <p>Take down a whole zone and see what&#x27;s left: spread instances, add a database replica with failover and a regional load balancer, comparing availability, recovery time and cost.</p>
+        <p>A <strong>region</strong> is a place in the world where the provider has several data centres. Each one, with its own power, network and cooling, is an <strong>availability zone</strong>. Zones occasionally fail, whole.</p>
+        <p>Having two copies isn&#x27;t enough: they must be in <strong>different</strong> zones. And not only the application: the <strong>database</strong> needs a replica in another zone with <strong>failover</strong> (automatic switchover), and the <strong>load balancer</strong> spreading requests can&#x27;t live in a single zone either. Any piece that exists in only one place is a <strong>single point of failure</strong>.</p>
+        <p class="regra">Zone = independent data centre; region = several zones. To survive a zone failing: instances in different zones, a database with a replica in another zone and failover, a regional load balancer. Test each zone and each piece. More zones can cost less than doubling everything in two.</p>
+        <p><a href="../../?lang=en#/licao/a-ilha-indisponivel">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li aria-current="page"><span>Mundo 04 · Alta disponibilidade com zonas de disponibilidade</span></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li><a href="../teorema-cap-particao-de-rede/">Mundo 06 · Teorema CAP e partição de rede explicados com simulação</a></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

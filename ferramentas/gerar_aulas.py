@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Gera as páginas de aula (SEO) do Finch.stat: aulas/<slug>/index.html, uma por missão jogável.
+"""Gera as páginas de aula (SEO) do Falcon.cloud: aulas/<slug>/index.html, uma por missão, e o índice aulas/.
 
 Cada página é estática, legível sem JavaScript e indexável: título com a busca do assunto
-("média, mediana e moda", "correlação não é causalidade"...), a ideia da lição, as palavras com exemplos,
-o exemplo resolvido, a regra do diário de campo e o convite para praticar a missão no jogo.
+("IaaS, PaaS e SaaS", "RPO e RTO"...), a ideia da lição, as palavras com exemplos,
+o exemplo resolvido, a regra do diário de bordo e o convite para praticar a missão no jogo.
 O conteúdo vem de conteudo/missoes/*.json (gerado por ferramentas/gerar_missoes.py).
 
     python3 ferramentas/gerar_aulas.py             # grava aulas/ e imprime as URLs para o sitemap do site
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-URL = "https://yucavalcante.com/finch-stat/"
+URL = "https://yucavalcante.com/falcon-cloud/"
 
 
 def e(s):
@@ -69,8 +69,8 @@ def json_ld(d):
         "learningResourceType": ["Lesson", "Game"],
         "educationalLevel": "Iniciante",
         "teaches": [plano(t["termo"]["pt"]) for t in d["licao"]["termos"]],
-        "image": URL + "img/og.png",
-        "isPartOf": {"@type": "Course", "name": "Curso de estatística grátis · Finch.stat", "url": URL,
+        "image": URL + "img/og.jpg",
+        "isPartOf": {"@type": "Course", "name": "Curso de computação em nuvem grátis · Falcon.cloud", "url": URL,
                      "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}},
         "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     }, {
@@ -78,7 +78,7 @@ def json_ld(d):
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Code Fauna", "item": "https://yucavalcante.com/code-fauna/"},
-            {"@type": "ListItem", "position": 2, "name": "Finch.stat", "item": URL},
+            {"@type": "ListItem", "position": 2, "name": "Falcon.cloud", "item": URL},
             {"@type": "ListItem", "position": 3, "name": plano(s["titulo"]["pt"]).split(":")[0], "item": url},
         ],
     }]
@@ -98,7 +98,7 @@ def pagina(d, missoes):
         if t.get("dia"):
             ex += f'<p class="ex"><span>No dia a dia:</span> {rico(t["dia"]["pt"])}</p>'
         if t.get("reserva"):
-            ex += f'<p class="ex"><span>Na reserva:</span> {rico(t["reserva"]["pt"])}</p>'
+            ex += f'<p class="ex"><span>Em Cirrus:</span> {rico(t["reserva"]["pt"])}</p>'
         termos.append(f'        <div class="termo"><dt>{e(t["termo"]["pt"])}</dt><dd><p>{rico(t["def"]["pt"])}</p>{ex}</dd></div>')
     passos = "\n".join(f"        <li>{rico(p['pt'])}</li>" for p in L0["exemplo"].get("passos", []))
     conclusao = f'      <p class="conclusao">{rico(L0["exemplo"]["conclusao"]["pt"])}</p>' if L0["exemplo"].get("conclusao") else ""
@@ -111,10 +111,10 @@ def pagina(d, missoes):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
-<title>{e(titulo)} · Finch.stat</title>
+<title>{e(titulo)} · Falcon.cloud</title>
 <meta name="description" content="{e(plano(s["descricao"]["pt"]))}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#386C59">
+<meta name="theme-color" content="#4d6586">
 <link rel="icon" href="../../img/favicon-48.png" type="image/png">
 <link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
@@ -122,7 +122,7 @@ def pagina(d, missoes):
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(plano(s["descricao"]["pt"]))}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{URL}img/og.png">
+<meta property="og:image" content="{URL}img/og.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../css/aula.css?v=1">
@@ -136,13 +136,13 @@ def pagina(d, missoes):
 <header class="topo">
   <div class="topo-in">
     <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
-    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
     <a class="b-jogar" href="{jogar}">Praticar no jogo</a>
   </div>
 </header>
 <main id="aula">
   <article class="folha">
-    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo {e(mundo["numero"])} · <span lang="en">{e(mundo["nome"])}</span></a></nav>
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo {e(mundo["numero"])} · <span lang="en">{e(mundo["nome"])}</span></a></nav>
     <p class="rotulo">Aula grátis · Mundo {e(mundo["numero"])} · {e(mundo["tema"]["pt"])}</p>
     <h1>{e(titulo)}</h1>
     <p class="lead">{rico(s["descricao"]["pt"])}</p>
@@ -170,7 +170,7 @@ def pagina(d, missoes):
     </section>
 
     <section class="diario" aria-labelledby="t-diario">
-      <h2 id="t-diario">Para levar no caderno</h2>
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
       <p class="regra">{rico(d["diario"]["pt"])}</p>
       <ul>
 {regras}
@@ -179,7 +179,7 @@ def pagina(d, missoes):
 
     <section class="pratique" aria-labelledby="t-prat">
       <h2 id="t-prat">Agora, na prática</h2>
-      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
       <p><a class="cta" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
     </section>
 
@@ -194,16 +194,65 @@ def pagina(d, missoes):
     </details>
 
     <nav class="outras" aria-labelledby="t-outras">
-      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
       <ol>
 {lista_aulas(missoes, s["slug"])}
       </ol>
-      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
     </nav>
   </article>
 </main>
 <footer class="rodape">
-  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
+'''
+
+
+def indice(mundos, missoes):
+    """aulas/index.html: todas as aulas, agrupadas por mundo."""
+    blocos = []
+    for m in mundos:
+        itens = "".join(f'<li><a href="{d["seo"]["slug"]}/">{e(plano(d["seo"]["titulo"]["pt"]))}</a></li>' for d in missoes if d["_mundo"] is m)
+        blocos.append(f'    <section aria-labelledby="m{e(m["numero"])}"><h2 id="m{e(m["numero"])}">Mundo {e(m["numero"])} · <span lang="en">{e(m["nome"])}</span></h2>'
+                      f'<p>{e(m["tema"]["pt"])}</p><ul>{itens}</ul></section>')
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Aulas grátis de computação em nuvem · Falcon.cloud</title>
+<meta name="description" content="As {len(missoes)} aulas do Falcon.cloud, de graça: modelos de serviço, máquinas, contêineres e funções, armazenamento, zonas e regiões, escala, CAP e quórum, disponibilidade, backup, RPO e RTO, observabilidade, custo e segurança na nuvem.">
+<link rel="canonical" href="{URL}aulas/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/aula.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../"><img src="../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../">Jogar</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../">Falcon.cloud</a> › Aulas</nav>
+    <h1>Aulas grátis de computação em nuvem e sistemas distribuídos</h1>
+    <p class="lead">Cada aula é uma missão do jogo: a ideia, as palavras com exemplos, um exemplo resolvido e a regra para levar. Leia aqui e pratique jogando, sem conta e sem instalar nada.</p>
+{chr(10).join(blocos)}
+    <p><a class="cta" href="../">Jogar o Falcon.cloud</a> <a class="cta fantasma" href="../ementa/">Ver a ementa</a></p>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
   <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>
@@ -212,13 +261,15 @@ def pagina(d, missoes):
 
 
 def arquivos():
-    _, missoes = carregar()
-    return {RAIZ / "aulas" / d["seo"]["slug"] / "index.html": pagina(d, missoes) for d in missoes}
+    mundos, missoes = carregar()
+    out = {RAIZ / "aulas" / d["seo"]["slug"] / "index.html": pagina(d, missoes) for d in missoes}
+    out[RAIZ / "aulas" / "index.html"] = indice(mundos, missoes)
+    return out
 
 
 def urls():
     _, missoes = carregar()
-    return [URL, URL + "ementa/"] + [f'{URL}aulas/{d["seo"]["slug"]}/' for d in missoes]
+    return [URL, URL + "ementa/", URL + "aulas/"] + [f'{URL}aulas/{d["seo"]["slug"]}/' for d in missoes]
 
 
 def main():

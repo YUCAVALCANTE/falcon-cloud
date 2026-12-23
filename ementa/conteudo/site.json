@@ -20,8 +20,8 @@
    "en": "Free cloud computing course · Falcon.cloud"
   },
   "desc": {
-   "pt": "Curso grátis de computação em nuvem e sistemas distribuídos, jogando: 12 mundos de IaaS, containers, serverless, armazenamento, redes, autoscaling, consistência, SLO, backup, observabilidade, FinOps e segurança. Em breve, em português e inglês.",
-   "en": "Free cloud computing and distributed systems course, played as a game: 12 worlds of IaaS, containers, serverless, storage, networking, autoscaling, consistency, SLOs, backup, observability, FinOps and security. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de computação em nuvem e sistemas distribuídos, jogando: 12 mundos de IaaS, containers, serverless, armazenamento, redes, autoscaling, consistência, SLO, backup, observabilidade, FinOps e segurança. Em português e inglês.",
+   "en": "Free cloud computing and distributed systems course, played as a game: 12 worlds of IaaS, containers, serverless, storage, networking, autoscaling, consistency, SLOs, backup, observability, FinOps and security. In Portuguese and English."
   },
   "ensina": [
    "cloud computing",

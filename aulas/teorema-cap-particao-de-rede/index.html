@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Teorema CAP e partição de rede explicados com simulação: aula grátis · Falcon.cloud</title>
+<meta name="description" content="Corte o cabo entre duas réplicas e escolha: responder com um dado talvez velho ou recusar até a rede voltar. Consistência e disponibilidade em sistemas distribuídos.">
+<link rel="canonical" href="https://yucavalcante.com/falcon-cloud/aulas/teorema-cap-particao-de-rede/">
+<meta name="theme-color" content="#4d6586">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teorema CAP e partição de rede explicados com simulação: aula grátis">
+<meta property="og:description" content="Corte o cabo entre duas réplicas e escolha: responder com um dado talvez velho ou recusar até a rede voltar. Consistência e disponibilidade em sistemas distribuídos.">
+<meta property="og:url" content="https://yucavalcante.com/falcon-cloud/aulas/teorema-cap-particao-de-rede/">
+<meta property="og:image" content="https://yucavalcante.com/falcon-cloud/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Teorema CAP e partição de rede explicados com simulação: aula grátis",
+  "description": "Corte o cabo entre duas réplicas e escolha: responder com um dado talvez velho ou recusar até a rede voltar. Consistência e disponibilidade em sistemas distribuídos.",
+  "url": "https://yucavalcante.com/falcon-cloud/aulas/teorema-cap-particao-de-rede/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Partição de rede",
+   "Consistência",
+   "Disponibilidade",
+   "Teorema CAP"
+  ],
+  "image": "https://yucavalcante.com/falcon-cloud/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de computação em nuvem grátis · Falcon.cloud",
+   "url": "https://yucavalcante.com/falcon-cloud/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Falcon.cloud",
+    "item": "https://yucavalcante.com/falcon-cloud/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Teorema CAP e partição de rede explicados com simulação",
+    "item": "https://yucavalcante.com/falcon-cloud/aulas/teorema-cap-particao-de-rede/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Falcon<em>.cloud</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-cabo-cortado">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Falcon.cloud</a> › <a href="../">Aulas</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Distributed</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · Replicação, partição e consistência</p>
+    <h1>Teorema CAP e partição de rede explicados com simulação: aula grátis</h1>
+    <p class="lead">Corte o cabo entre duas réplicas e escolha: responder com um dado talvez velho ou recusar até a rede voltar. Consistência e disponibilidade em sistemas distribuídos.</p>
+    <p><a class="cta" href="../../#/licao/o-cabo-cortado">Praticar esta aula jogando: “O cabo cortado”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Num <strong>sistema distribuído</strong>, os dados ficam copiados em várias máquinas que conversam pela rede. Quando a rede entre elas falha, há uma <strong>partição</strong>: cada lado continua vivo, mas sem saber o que o outro fez.</p>
+      <p>Durante a partição, cada lado precisa escolher: <strong>parar</strong> e recusar responder até a rede voltar (<strong>consistência</strong>: nunca entrega dado velho), ou <strong>seguir respondendo</strong> com o que sabe (<strong>disponibilidade</strong>: sempre responde, às vezes com dado velho). Não dá para ter as duas coisas durante o corte: essa é a ideia do <strong>teorema CAP</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Partição de rede</dt><dd><p>Quando partes de um sistema continuam funcionando, mas não conseguem se comunicar.</p><p class="ex"><span>No dia a dia:</span> Duas agências de um banco sem telefone entre elas.</p><p class="ex"><span>Em Cirrus:</span> O cabo entre as ilhas A e B rompido.</p></dd></div>
+        <div class="termo"><dt>Consistência</dt><dd><p>Toda leitura vê a escrita mais recente, ou recebe um erro.</p><p class="ex"><span>No dia a dia:</span> O caixa que só informa o saldo se tiver certeza.</p><p class="ex"><span>Em Cirrus:</span> A ilha B que prefere calar a errar.</p></dd></div>
+        <div class="termo"><dt>Disponibilidade</dt><dd><p>Todo pedido recebe resposta, mesmo que não seja a mais recente.</p><p class="ex"><span>No dia a dia:</span> O mural que sempre mostra algo, mesmo desatualizado.</p><p class="ex"><span>Em Cirrus:</span> A ilha B que responde com o que sabe.</p></dd></div>
+        <div class="termo"><dt>Teorema CAP</dt><dd><p>Durante uma partição, um sistema distribuído escolhe entre consistência e disponibilidade.</p><p class="ex"><span>No dia a dia:</span> Sem telefone, ou a agência espera, ou arrisca.</p><p class="ex"><span>Em Cirrus:</span> A escolha de cada ilha quando o cabo cai.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma rede social tem cópias do contador de curtidas em dois países; o cabo entre eles cai por 10 minutos.</p>
+      <ol>
+        <li>Se o sistema parasse, ninguém conseguiria ver nem curtir nada por 10 minutos.</li>
+        <li>Seguindo disponível, cada país mostra um número um pouco diferente.</li>
+        <li>Quando o cabo volta, os números se acertam. Ninguém foi prejudicado por ver 1.204 em vez de 1.207.</li>
+      </ol>
+      <p class="conclusao">A escolha depende do custo do erro: dado velho incomoda ou causa prejuízo?</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Partição: os lados vivem, mas não se falam. Cada lado escolhe parar (consistência: nunca dado velho) ou seguir (disponibilidade: sempre responde). Dinheiro e itens únicos → consistência; contadores e conteúdo → disponibilidade. Partição vai acontecer: decida antes.</p>
+      <ul>
+        <li>Na partição, cada lado escolhe: calar (consistência) ou responder com o que sabe (disponibilidade).</li>
+        <li>Dado velho causa prejuízo → consistência. Dado velho só incomoda → disponibilidade.</li>
+        <li>Partição vai acontecer: decida antes o que cada dado faz.</li>
+        <li>A escolha CAP pode variar por pedido, conforme o prejuízo de errar.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-cabo-cortado">Jogar “O cabo cortado”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: The CAP theorem and network partitions explained with a simulation: free lesson</summary>
+      <div>
+        <p>Cut the cable between two replicas and choose: answer with possibly stale data or refuse until the network returns. Consistency and availability in distributed systems.</p>
+        <p>In a <strong>distributed system</strong>, data is copied across several machines that talk over the network. When the network between them fails, there&#x27;s a <strong>partition</strong>: each side is still alive, but doesn&#x27;t know what the other did.</p>
+        <p>During the partition, each side must choose: <strong>stop</strong> and refuse to answer until the network returns (<strong>consistency</strong>: never serves stale data), or <strong>keep answering</strong> with what it knows (<strong>availability</strong>: always answers, sometimes with stale data). You can&#x27;t have both during the cut: that&#x27;s the idea of the <strong>CAP theorem</strong>.</p>
+        <p class="regra">Partition: the sides live on but can&#x27;t talk. Each side chooses to stop (consistency: never stale data) or carry on (availability: always answers). Money and unique items → consistency; counters and content → availability. Partitions will happen: decide beforehand.</p>
+        <p><a href="../../?lang=en#/licao/o-cabo-cortado">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Falcon.cloud</h2>
+      <ol>
+        <li><a href="../iaas-paas-saas-responsabilidade-compartilhada/">Mundo 01 · IaaS, PaaS e SaaS e a responsabilidade compartilhada</a></li>
+        <li><a href="../como-escolher-iaas-paas-ou-saas/">Mundo 01 · Como escolher entre IaaS, PaaS e SaaS</a></li>
+        <li><a href="../vm-conteiner-serverless/">Mundo 02 · Máquina virtual, contêiner ou serverless</a></li>
+        <li><a href="../dimensionar-capacidade-servidores/">Mundo 02 · Dimensionar capacidade de servidores na nuvem</a></li>
+        <li><a href="../armazenamento-objeto-bloco-arquivo/">Mundo 03 · Armazenamento em nuvem</a></li>
+        <li><a href="../durabilidade-disponibilidade-backup/">Mundo 03 · Durabilidade, disponibilidade e backup no armazenamento em nuvem</a></li>
+        <li><a href="../alta-disponibilidade-zonas-de-disponibilidade/">Mundo 04 · Alta disponibilidade com zonas de disponibilidade</a></li>
+        <li><a href="../rede-virtual-sub-rede-publica-privada/">Mundo 04 · Rede virtual na nuvem</a></li>
+        <li><a href="../autoscaling-escalonamento-automatico/">Mundo 05 · Autoscaling (escalonamento automático) na nuvem</a></li>
+        <li><a href="../fila-de-mensagens-processamento-assincrono/">Mundo 05 · Fila de mensagens e processamento assíncrono na nuvem</a></li>
+        <li aria-current="page"><span>Mundo 06 · Teorema CAP e partição de rede explicados com simulação</span></li>
+        <li><a href="../replicacao-quorum-consistencia/">Mundo 06 · Replicação e quórum (N, W, R) em bancos distribuídos</a></li>
+        <li><a href="../calcular-disponibilidade-em-serie-e-paralelo/">Mundo 07 · Como calcular disponibilidade (99,9%) em série e em paralelo</a></li>
+        <li><a href="../slo-orcamento-de-erros-degradacao/">Mundo 07 · SLO, orçamento de erros e degradação graciosa</a></li>
+        <li><a href="../rpo-rto-recuperacao-de-desastres/">Mundo 08 · RPO e RTO na recuperação de desastres</a></li>
+        <li><a href="../testar-backup-restauracao-pitr/">Mundo 08 · Testar backup, restauração e recuperação a um ponto no tempo</a></li>
+        <li><a href="../logs-metricas-traces-alertas/">Mundo 09 · Logs, métricas e traces</a></li>
+        <li><a href="../diagnosticar-incidente-com-tracing-distribuido/">Mundo 09 · Diagnosticar um incidente com tracing distribuído</a></li>
+        <li><a href="../reduzir-custos-nuvem-finops/">Mundo 10 · Como reduzir custos na nuvem (FinOps)</a></li>
+        <li><a href="../comparar-custo-arquiteturas-nuvem/">Mundo 10 · Comparar o custo de arquiteturas na nuvem</a></li>
+        <li><a href="../privilegio-minimo-iam-nuvem/">Mundo 11 · Privilégio mínimo e permissões (IAM) na nuvem</a></li>
+        <li><a href="../gerenciar-segredos-criptografia-nuvem/">Mundo 11 · Gerenciar segredos e criptografia na nuvem</a></li>
+        <li><a href="../trade-offs-arquitetura-de-nuvem/">Mundo 12 · Trade-offs de arquitetura de nuvem</a></li>
+        <li><a href="../registro-de-decisao-de-arquitetura-adr/">Mundo 12 · Como documentar e defender uma arquitetura de nuvem (registro de decisão)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Falcon.cloud faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Preços e números do Arquipélago Cirrus são inventados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

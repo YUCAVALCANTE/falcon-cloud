@@ -1,0 +1,49 @@
+/* Falcon.cloud · páginas de aula (estáticas, para busca). Mesma identidade do jogo: folha de papel dobrada sobre o céu de Cirrus. */
+@font-face { font-family: "Red Hat Display"; font-style: normal; font-weight: 800; font-display: swap; src: url(../fontes/red-hat-display-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Red Hat Text"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fontes/red-hat-text-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Red Hat Text"; font-style: normal; font-weight: 700; font-display: swap; src: url(../fontes/red-hat-text-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Red Hat Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fontes/red-hat-mono-latin-600-normal.woff2) format("woff2"); }
+:root { --papel: #efe6d4; --papel-claro: #f8f3e8; --papel-escuro: #d9ccb2; --ceu: #a9c3d6; --ardosia: #4d6586; --grafite: #262a36; --grafite-2: #454a59; --laranja: #d9743c; --laranja-txt: #a24a1c; --mostarda: #e2ad3f; --sombra: 6px 8px 0 rgba(38,42,54,.14); }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--grafite); font: 400 1.0625rem/1.65 "Red Hat Text", system-ui, sans-serif; background: var(--ceu) url(../img/papel-ceu.svg); }
+a { color: var(--grafite); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--laranja-txt); }
+:focus-visible { outline: 3px solid var(--grafite); outline-offset: 3px; box-shadow: 0 0 0 6px var(--papel-claro); }
+h1, h2 { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 800; line-height: 1.15; letter-spacing: -.015em; }
+h1 { font-size: clamp(1.9rem, 4.2vw, 2.7rem); margin: .2em 0 .4em; }
+h2 { font-size: 1.45rem; margin: 1.6em 0 .5em; }
+.pular { position: absolute; left: 12px; top: -60px; background: var(--grafite); color: #fff; padding: 10px 16px; }
+.pular:focus { top: 12px; }
+.topo { position: sticky; top: 0; background: var(--papel) url(../img/papel.svg); box-shadow: 0 4px 0 rgba(38,42,54,.1); z-index: 5; }
+.topo-in { max-width: 920px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.voltar-cf { font-weight: 700; color: var(--grafite); text-decoration: none; padding: 0 14px 0 10px; min-height: 44px; display: inline-flex; align-items: center; background: var(--papel-claro); box-shadow: 3px 4px 0 rgba(38,42,54,.14); }
+.marca { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--grafite); font: 800 1.3rem "Red Hat Display", sans-serif; min-height: 44px; }
+.marca em { font-style: normal; color: var(--laranja-txt); }
+.b-jogar { margin-left: auto; background: var(--grafite); color: #fff; text-decoration: none; font-weight: 700; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.35); }
+.b-jogar:hover { color: #fff; background: #3a4052; }
+.folha { position: relative; max-width: 920px; margin: 28px auto; background: var(--papel) url(../img/papel.svg); padding: 28px clamp(18px, 4vw, 48px) 36px; box-shadow: var(--sombra); clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); }
+.folha::before { content: ""; position: absolute; top: 0; right: 0; width: 34px; height: 34px; background: linear-gradient(225deg, transparent 50%, var(--papel-escuro) 50%, #c2b294); }
+.trilha { font-size: .92rem; color: var(--grafite-2); }
+.trilha a { display: inline-flex; align-items: center; min-height: 24px; }
+.rotulo { font: 600 .8rem/1.3 "Red Hat Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--laranja-txt); margin: 1.2em 0 0; }
+.lead { font-size: 1.15rem; color: var(--grafite-2); }
+.cta { display: inline-flex; align-items: center; min-height: 48px; background: var(--grafite); color: #fff; text-decoration: none; font-weight: 700; padding: 0 20px; margin: 4px 6px 4px 0; box-shadow: inset 0 -4px 0 rgba(0,0,0,.35); }
+.cta:hover { background: #3a4052; color: #fff; }
+.cta.fantasma { background: var(--papel-claro); color: var(--grafite); box-shadow: inset 0 0 0 2px var(--grafite); }
+.termos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 0; }
+.termo { background: var(--papel-claro); padding: 12px 14px; box-shadow: inset 0 4px 0 var(--ardosia); }
+.termo dt { font: 800 1.12rem "Red Hat Display", sans-serif; }
+.termo dd { margin: 4px 0 0; }
+.termo p { margin: 0 0 .5em; }
+.ex { font-size: .92rem; color: var(--grafite-2); }
+.ex span { font: 600 .74rem "Red Hat Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--laranja-txt); }
+.conclusao { background: var(--papel-claro); box-shadow: inset 4px 0 0 var(--mostarda); padding: 10px 14px; }
+.diario .regra { background: var(--grafite); color: #fff; padding: 14px 18px; font-size: 1.08rem; }
+.diario .regra strong { color: #fff; }
+.em-ingles { margin-top: 28px; box-shadow: inset 0 0 0 1.5px rgba(38,42,54,.35); padding: 10px 16px; }
+.em-ingles summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.outras ol { padding-left: 1.2em; }
+.outras li[aria-current] span { font-weight: 700; }
+.folha section ul li a { display: inline-block; min-height: 24px; }
+.rodape { max-width: 920px; margin: 0 auto 40px; padding: 0 22px; font-size: .92rem; color: var(--grafite); }
+.rodape a { display: inline-flex; align-items: center; min-height: 24px; }
