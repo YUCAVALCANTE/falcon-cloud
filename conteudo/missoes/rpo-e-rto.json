@@ -28,8 +28,8 @@
     "en": "Every recovery strategy answers two questions. **RPO** (recovery point objective): how much data, measured in time, you accept losing. **RTO** (recovery time objective): how long the service can be down until it's back."
    },
    {
-    "pt": "Com backup diário, você pode perder até um dia (RPO de 24 h) e precisa copiar tudo de volta (RTO de horas). Backup mais frequente baixa o RPO. Uma **réplica** em outra zona baixa os dois para minutos, e custa bem mais. E uma restauração **nunca testada** costuma demorar o dobro, quando funciona.",
-    "en": "With a daily backup, you can lose up to a day (24 h RPO) and must copy everything back (RTO of hours). More frequent backups lower the RPO. A **replica** in another zone lowers both to minutes, and costs much more. And a restore that's **never been tested** usually takes twice as long, when it works at all."
+    "pt": "Com backup diário, você pode perder até um dia (RPO de 24 h) e precisa copiar tudo de volta (RTO de horas). Backup mais frequente baixa o RPO. Uma **réplica** em outra zona baixa os dois para minutos, e custa bem mais. E uma restauração **nunca testada** quase sempre reserva surpresas: aqui no jogo, supomos que ela demora o dobro. Na vida real, pode nem funcionar.",
+    "en": "With a daily backup, you can lose up to a day (24 h RPO) and must copy everything back (RTO of hours). More frequent backups lower the RPO. A **replica** in another zone lowers both to minutes, and costs much more. And a restore that's **never been tested** almost always holds surprises: in this game, we assume it takes twice as long. In real life, it may not work at all."
    }
   ],
   "termos": [
@@ -222,8 +222,8 @@
      "en": "More frequent backups reduce how much is lost."
     },
     {
-     "pt": "A restauração não testada demora o dobro. Testar não custa crédito, custa disciplina.",
-     "en": "The untested restore takes twice as long. Testing costs no credits, it costs discipline."
+     "pt": "Aqui, a restauração não testada demora o dobro. Testar não custa crédito, custa disciplina.",
+     "en": "Here, the untested restore takes twice as long. Testing costs no credits, it costs discipline."
     },
     {
      "pt": "Exemplo resolvido: backup a cada 6 horas e restauração testada: perde até 6 h, volta em 2 h 30, 24 créditos.",

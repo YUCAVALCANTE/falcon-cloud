@@ -28,8 +28,8 @@
     "en": "The cloud offers three main kinds of storage, and the choice depends on the **access pattern**. **Objects** store whole files, each with an address, read over the network: cheap, almost unlimited and great for photos, videos and backups."
    },
    {
-    "pt": "**Bloco** é um disco ligado a uma máquina: lento para compartilhar, mas rápido para mudar pedacinhos o tempo todo, como faz um banco de dados. **Arquivo compartilhado** é uma pasta que várias máquinas abrem ao mesmo tempo.",
-    "en": "**Block** is a disk attached to one machine: awkward to share, but fast for changing small pieces all the time, as a database does. **Shared file** storage is a folder that many machines open at once."
+    "pt": "**Bloco** é um disco que em geral fica preso a uma máquina por vez, rápido para mudar pedacinhos o tempo todo, como faz um banco de dados. **Arquivo compartilhado** é uma pasta que várias máquinas abrem ao mesmo tempo.",
+    "en": "**Block** is a disk that's usually tied to one machine at a time, fast for changing small pieces all the time, as a database does. **Shared file** storage is a folder that many machines open at once."
    }
   ],
   "termos": [

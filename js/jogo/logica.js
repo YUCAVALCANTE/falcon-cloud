@@ -189,7 +189,7 @@ export function orcamento(sloPct, incidentes = [], janela = MIN_MES) {
 
 // =====================================================================
 // 5. Recuperação: backup periódico, réplica e restauração; um incidente às hh
-// p: { backup: horas entre cópias (0 = sem), pitr: bool (log contínuo), replica: 'nenhuma'|'assincrona'|'sincrona',
+// p: { backup: horas entre cópias (0 = sem), pitr: bool (log contínuo, aplicado sobre um backup), replica: 'nenhuma'|'assincrona'|'sincrona',
 //      incidente: 'zona' | 'corrupcao', hora: horas desde o último backup, testado: bool, tamanhoGB }
 // =====================================================================
 export const PRECO_REC = { backupPorCopiaDia: 6, pitr: 40, assincrona: 260, sincrona: 340 };
@@ -203,7 +203,7 @@ export function recuperar(p) {
   // perda da zona: a réplica salva (se existir); senão, backup
   if (p.incidente === 'zona' && p.replica !== 'nenhuma') {
     r.rpo = p.replica === 'sincrona' ? 0 : 1; r.rto = 5; r.metodo = 'replica';
-  } else if (p.pitr) {
+  } else if (p.pitr && p.backup) {
     r.rpo = 0.1; r.rto = restauraMin + 15; r.metodo = 'pitr';
   } else if (p.backup) {
     // corrupção: a réplica copia o erro; só o backup anterior ao incidente serve

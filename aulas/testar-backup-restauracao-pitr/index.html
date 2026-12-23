@@ -99,7 +99,7 @@
 
     <section aria-labelledby="t-ideia">
       <h2 id="t-ideia">A ideia</h2>
-      <p>Contra <strong>corrupção</strong> (dado estragado por erro de programa ou de pessoa), a réplica não ajuda: ela estraga junto. É preciso voltar no tempo, para <strong>antes</strong> do erro. Backups periódicos voltam ao último backup; a <strong>recuperação a um ponto no tempo</strong> (PITR) guarda o registro contínuo das mudanças e volta a qualquer minuto, como 15h11.</p>
+      <p>Contra <strong>corrupção</strong> (dado estragado por erro de programa ou de pessoa), a réplica não ajuda: ela estraga junto. É preciso voltar no tempo, para <strong>antes</strong> do erro. Backups periódicos voltam ao último backup; a <strong>recuperação a um ponto no tempo</strong> (PITR) guarda o registro contínuo das mudanças, aplica esse registro sobre o último backup e volta a qualquer minuto, como 15h11. Sem um backup de partida, o registro sozinho não reconstrói o banco.</p>
       <p>Nada disso vale sem <strong>teste de restauração</strong>: restaurar de verdade, num ambiente separado, cronometrar e conferir os dados. Backup que nunca foi restaurado é uma esperança, não um plano.</p>
     </section>
 
@@ -107,7 +107,7 @@
       <h2 id="t-termos">Palavras desta aula</h2>
       <dl class="termos">
         <div class="termo"><dt>Corrupção de dados</dt><dd><p>Dado estragado por erro, que fica gravado como se fosse válido.</p><p class="ex"><span>No dia a dia:</span> Salvar por cima de um arquivo com a versão errada.</p><p class="ex"><span>Em Cirrus:</span> Os preços dos passeios zerados.</p></dd></div>
-        <div class="termo"><dt>Recuperação a um ponto no tempo (PITR)</dt><dd><p>Restaurar o banco exatamente como estava num minuto escolhido, usando o registro contínuo de mudanças.</p><p class="ex"><span>No dia a dia:</span> Voltar um documento online para a versão das 15h11.</p><p class="ex"><span>Em Cirrus:</span> Cirrus de volta às 15h11.</p></dd></div>
+        <div class="termo"><dt>Recuperação a um ponto no tempo (PITR)</dt><dd><p>Restaurar o banco exatamente como estava num minuto escolhido, aplicando o registro contínuo de mudanças sobre um backup.</p><p class="ex"><span>No dia a dia:</span> Voltar um documento online para a versão das 15h11.</p><p class="ex"><span>Em Cirrus:</span> Cirrus de volta às 15h11.</p></dd></div>
         <div class="termo"><dt>Teste de restauração</dt><dd><p>Restaurar um backup de verdade, num lugar separado, para provar que funciona e medir o tempo.</p><p class="ex"><span>No dia a dia:</span> Simulado de incêndio.</p><p class="ex"><span>Em Cirrus:</span> O ensaio mensal na ilha de testes.</p></dd></div>
       </dl>
     </section>
@@ -127,7 +127,7 @@
       <h2 id="t-diario">Para levar no diário de bordo</h2>
       <p class="regra">Corrupção: a réplica estraga junto; só voltar no tempo resolve. Backup volta ao último backup; PITR volta a qualquer minuto. RTO de restauração = preparo + tempo por GB. Backup só vale depois de restaurado de verdade, num ensaio cronometrado.</p>
       <ul>
-        <li>Contra corrupção, volte para antes do erro: PITR chega ao minuto.</li>
+        <li>Contra corrupção, volte para antes do erro: backup com PITR chega ao minuto.</li>
         <li>O RTO de uma restauração cresce com o tamanho dos dados: meça, não chute.</li>
         <li>Backup só existe depois de restaurado com sucesso; ensaie de tempos em tempos.</li>
         <li>Backup sem teste é esperança, em casa ou na nuvem.</li>
@@ -144,7 +144,7 @@
       <summary>In English: Testing backups, restores and point-in-time recovery: free lesson</summary>
       <div>
         <p>A mistake corrupts the database and the replica copies the damage. Use point-in-time recovery, work out restore time and set up a restore-testing routine.</p>
-        <p>Against <strong>corruption</strong> (data damaged by a program or person&#x27;s mistake), a replica doesn&#x27;t help: it gets damaged too. You need to go back in time, to <strong>before</strong> the mistake. Periodic backups go back to the last backup; <strong>point-in-time recovery</strong> (PITR) keeps a continuous log of changes and goes back to any minute, such as 3:11 pm.</p>
+        <p>Against <strong>corruption</strong> (data damaged by a program or person&#x27;s mistake), a replica doesn&#x27;t help: it gets damaged too. You need to go back in time, to <strong>before</strong> the mistake. Periodic backups go back to the last backup; <strong>point-in-time recovery</strong> (PITR) keeps a continuous log of changes, applies that log on top of the last backup and goes back to any minute, such as 3:11 pm. Without a backup to start from, the log alone can&#x27;t rebuild the database.</p>
         <p>None of that counts without a <strong>restore test</strong>: actually restoring, in a separate environment, timing it and checking the data. A backup that has never been restored is a hope, not a plan.</p>
         <p class="regra">Corruption: the replica gets damaged too; only going back in time works. A backup goes back to the last backup; PITR to any minute. Restore RTO = preparation + time per GB. A backup only counts once it&#x27;s actually been restored, in a timed rehearsal.</p>
         <p><a href="../../?lang=en#/licao/o-backup-que-ninguem-testou">Practise it in the game</a></p>
