@@ -110,7 +110,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
 
   function passo(k) {
     const p = passos[k];
-    f.progresso(k / total);
+    f.progresso(k / total, k + 1, total);
     const seguir = h('button', { class: 'btn primario btn-largo', type: 'button', onclick: () => (k + 1 < passos.length ? passo(k + 1) : sair()) },
       p.tipo === 'termo' ? L('Entendi', 'Got it') : p.tipo === 'confira' ? t('comecarMissao') : L('Continuar', 'Continue'));
     let conteudo;
@@ -176,7 +176,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     h('h1', { tabindex: '-1' }, tx(def.titulo)),
     area, caderno));
 
-  const atualizarPassos = () => f.progresso((base + passo) / totalGeral);
+  const atualizarPassos = () => f.progresso((base + passo) / totalGeral, base + passo + 1, totalGeral);
 
   function mostrar(i) {
     passo = i;

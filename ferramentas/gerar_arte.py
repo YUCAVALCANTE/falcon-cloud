@@ -54,7 +54,7 @@ def simbolos():
             f'<symbol id="ave-falcon" viewBox="-115 -305 215 360">{falcao_todo}</symbol>'
             + retrato("falcon", tom(CEU, 1.15), falcao_todo, "-112 -300 150 150")
             + retrato("lina", tom(CEU, 1.15), '<use href="#b-lina"/>', "-74 -66 162 162")
-            + retrato("bras", tom(CEU, 1.15), albatroz_busto(K), "-180 -92 182 182")
+            + retrato("bras", tom(CEU, 1.15), albatroz_busto(K), "-190 -92 168 168")
             + '</defs></svg>')
 
 def saidas():

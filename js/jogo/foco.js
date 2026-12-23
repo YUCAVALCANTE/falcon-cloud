@@ -23,7 +23,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
       h('a', { class: 'voltar-cf foco-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
       h('p', { class: 'foco-trilha' }, h('b', {}, 'Falcon.cloud'), h('span', { 'aria-hidden': 'true' }, ' / '), h('span', { class: 'visualmente-oculto' }, ' · '), trilha || ''),
       cont,
-      h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra)),
+      h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Andamento desta missão', 'Progress in this mission'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra)),
     h('div', { class: 'foco-conteudo' }, corpo,
       // o lugar do mapa onde a pessoa está, como desenho solto entre as páginas
       // a ilha do mundo, com o Falcon pousado (reage aos acertos e erros) e a bandeira que sobe a cada etapa
@@ -38,8 +38,10 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
   }).observe(corpo, { childList: true, subtree: true });
   return {
     corpo, rodape,
-    progresso(frac) {
+    // frac: quanto desta missão já foi; com k e n, o contador diz também em que passo a pessoa está
+    progresso(frac, k, n) {
       const p = Math.max(0, Math.min(1, frac));
+      if (n) cont.textContent = `${contador || ''} · ${L(`passo ${Math.min(k, n)} de ${n}`, `step ${Math.min(k, n)} of ${n}`)}`;
       barra.style.width = `${(p * 100).toFixed(1)}%`;
       bandeira.style.bottom = `${(p * 78).toFixed(1)}%`;
       lugar?.classList.toggle('lugar-completo', p >= 1);

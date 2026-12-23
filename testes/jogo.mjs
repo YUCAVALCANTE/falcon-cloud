@@ -168,7 +168,7 @@ async function jogarMissao(p, id) {
     await seguir.click();
   }
   await p.waitForSelector('.resultado h2');
-  ok(/Nível|Level/.test(await p.locator('.resultado h2').innerText()), `${id}: tela de resultado`);
+  ok(/Você|You/.test(await p.locator('.resultado h2').innerText()), `${id}: tela de resultado`);
   ok(await p.locator('.resultado .falcon-vivo').count() === 1, `${id}: Falcon comemora no resultado`);
   if (process.env.PRINTS && id === IDS[3]) { await p.waitForTimeout(1600); await p.screenshot({ path: `${process.env.PRINTS}/resultado-${p.viewportSize().width}.jpg`, type: 'jpeg', quality: 80 }); }
   return true;

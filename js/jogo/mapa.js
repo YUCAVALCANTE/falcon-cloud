@@ -46,8 +46,9 @@ export function mapaDoArquipelago(atos) {
       const ficha = fichaIlha({ ...m, lugar: a.lugar });
       const conta = L(`${m.feitas} de ${m.total} missões`, `${m.feitas} of ${m.total} missions`);
       return h('li', { class: `ilha${completo ? ' ilha-completa' : ''}${m.atual ? ' ilha-atual' : ''}` },
-        h('img', { class: 'ilha-img', src: imagemLugar(m.numero), alt: '', width: 400, height: 390, loading: 'lazy' }),
-        m.atual ? h('span', { class: 'ilha-falcon' }, falconAnimado({ tamanho: 'mapa' }).el) : null,
+        h('div', { class: 'ilha-arte' },
+          h('img', { class: 'ilha-img', src: imagemLugar(m.numero), alt: '', width: 400, height: 390, loading: 'lazy' }),
+          m.atual ? h('span', { class: 'ilha-falcon' }, falconAnimado({ tamanho: 'mapa' }).el) : null),
         h('div', { class: 'ilha-placa' },
           h('h4', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, m.numero), ' ',
             h('button', { type: 'button', class: 'abrir-lugar', 'aria-haspopup': 'dialog', onclick: () => ficha.showModal() },

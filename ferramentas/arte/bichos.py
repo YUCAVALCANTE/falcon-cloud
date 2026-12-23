@@ -136,7 +136,7 @@ def albatroz_busto(k):
       ([(-104,-50),(-146,-46),(-146,-42),(-104,-44)], tom(rosa, .82), 'm'),
       ([(-176,-44),(-186,-34),(-172,-36)], tom(rosa, .75), 'm'),
     ]
-    olho = f'<circle cx="-64" cy="-50" r="4.4" fill="{G}"/><circle cx="-65.2" cy="-51.4" r="1.4" fill="#fff"/>'
+    olho = f'<circle cx="-62" cy="-50" r="6.5" fill="{G}"/><circle cx="-64" cy="-52.4" r="2" fill="#fff"/>'
     return peca(k, f) + olho
 
 if __name__ == "__main__":
