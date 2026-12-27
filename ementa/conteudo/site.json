@@ -566,14 +566,22 @@
  ],
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English."
+   "pt": "Os 12 mundos estão no ar, com diagnóstico inicial, desafios de transferência, revisão espaçada, projeto final e feedback em português e inglês.",
+   "en": "All 12 worlds are live, with an initial diagnostic, transfer challenges, spaced review, a final project and feedback in Portuguese and English."
   },
   "mundos": [
    "Cloud",
    "Compute",
    "Storage",
-   "Network"
+   "Network",
+   "Scale",
+   "Distributed",
+   "Reliability",
+   "Recovery",
+   "Observe",
+   "FinOps",
+   "Security",
+   "Architect"
   ]
  },
  "principios_titulo": {
