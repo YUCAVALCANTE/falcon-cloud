@@ -47,6 +47,8 @@ jobs:
         run: node testes/jogo.mjs http://localhost:8000/falcon-cloud/
       - name: Conta opcional (Supabase simulado)
         run: node testes/conta.mjs http://localhost:8000/falcon-cloud/
+      - name: Progresso da conta protegido quando a leitura da nuvem falha
+        run: node testes/nuvem.mjs http://localhost:8000/
       - name: Acessibilidade do jogo e das páginas de texto
         run: node testes/acessibilidade.mjs http://localhost:8000/falcon-cloud/
       - name: Acessibilidade da ementa
