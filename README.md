@@ -15,7 +15,7 @@ Faz parte da [Code Fauna](https://yucavalcante.com/code-fauna/), trilha Infraest
 - 12 mundos em 4 atos (Ilhas do porto, das pontes, do farol e do conselho): modelos de serviço, VMs, containers e funções, armazenamento, rede e balanceamento, zonas e regiões, escala automática, partição e consistência, quórum, disponibilidade e SLO, orçamento de erros, backup e recuperação, observabilidade, custo e permissões.
 - 24 missões com bancadas de simulação (o resultado vem da conta, não de texto pronto): classificar responsabilidades, escala com fila, ilhas que caem, cabo cortado, quórum N/W/R, noves de disponibilidade, orçamento de erros, RPO/RTO, rastreamento de um incidente, conta do mês e privilégio mínimo.
 - Lição antes de cada missão, previsão antes da bancada, pistas em degraus, revisão espaçada, conquistas, diário de bordo e projeto final com rubrica (o dossiê do posto de saúde).
-- Diagnóstico para quem já sabe, português e inglês, conta opcional (Google, GitHub ou Microsoft) e certificado.
+- Diagnóstico para quem já sabe, português e inglês, conta (Google, GitHub ou Microsoft) e certificado.
 
 ## Como mexer
 
@@ -37,7 +37,7 @@ Com o site servido como em produção (a pasta do repositório em `/falcon-cloud
 npm i --no-save playwright axe-core
 node testes/bancadas.test.mjs                                   # toda bancada tem meta alcançável
 node testes/jogo.mjs http://localhost:8000/falcon-cloud/          # joga as 24 missões, diagnóstico, revisão, projeto e certificado
-node testes/conta.mjs http://localhost:8000/falcon-cloud/         # conta opcional com o Supabase simulado
+node testes/conta.mjs http://localhost:8000/falcon-cloud/         # conta com o Supabase simulado
 node testes/acessibilidade.mjs http://localhost:8000/falcon-cloud/ # axe WCAG 2.2 AA no computador, celular e 320 px
 ```
 

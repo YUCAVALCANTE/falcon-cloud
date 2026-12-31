@@ -179,7 +179,7 @@ def pagina(d, missoes):
 
     <section class="pratique" aria-labelledby="t-prat">
       <h2 id="t-prat">Agora, na prática</h2>
-      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois monta a arquitetura na bancada, derruba uma ilha ou corta um cabo, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e com a primeira missão sem conta.</p>
       <p><a class="cta" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
     </section>
 
@@ -246,7 +246,7 @@ def indice(mundos, missoes):
   <article class="folha">
     <nav class="trilha" aria-label="Você está em"><a href="../">Falcon.cloud</a> › Aulas</nav>
     <h1>Aulas grátis de computação em nuvem e sistemas distribuídos</h1>
-    <p class="lead">Cada aula é uma missão do jogo: a ideia, as palavras com exemplos, um exemplo resolvido e a regra para levar. Leia aqui e pratique jogando, sem conta e sem instalar nada.</p>
+    <p class="lead">Cada aula é uma missão do jogo: a ideia, as palavras com exemplos, um exemplo resolvido e a regra para levar. Leia aqui e pratique jogando, sem instalar nada e com a primeira missão sem conta.</p>
 {chr(10).join(blocos)}
     <p><a class="cta" href="../">Jogar o Falcon.cloud</a> <a class="cta fantasma" href="../ementa/">Ver a ementa</a></p>
   </article>
