@@ -4,7 +4,9 @@
 import { nomeDoMundo } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
-import { falconAnimado, retratoVivo } from './mascote.js';
+import { falconAnimado, retratoVivo, reagirTodos } from './mascote.js';
+import { ligarSons, somLigado, vozLigada, som, vozDoBicho } from './sons.js';
+import { andarNoMapa } from './caminho.js';
 import { mapaDoArquipelago, icone, imagemLugar } from './mapa.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
@@ -31,9 +33,12 @@ async function carregarConteudo() {
   return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
 }
 
+document.addEventListener('click', e => { if (e.target.closest?.('.falcon-vivo')) { reagirTodos('feliz'); vozDoBicho(); } });
+
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ligarSons(a.sons !== false, a.somBicho !== false);
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
@@ -90,6 +95,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); voltar?.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, '✕')),
+    caixa(L('Sons do jogo', 'Game sounds'), somLigado(), v => { E.ajustar('sons', v); if (v) { ligarSons(true, vozLigada()); som('certo'); } }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); if (v) { ligarSons(somLigado(), true); vozDoBicho(); } }),
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
@@ -225,6 +232,9 @@ function telaInicio() {
       h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')))));
   const int = raiz.querySelector('.barra-nivel-int');
   int.style.width = `${(fracNivel * 100).toFixed(1)}%`;
+  // os lugares do mapa estão na ordem dos mundos
+  const numeros = (C.atos || []).flatMap(a => a.mundos);
+  andarNoMapa(raiz.querySelector('.ilha-falcon'), [...raiz.querySelectorAll('.arquipelago .ilha')].map((el, i) => ({ id: numeros[i], el: el.querySelector('.ilha-arte') })), mundoAtual, { olha: -1 });
 }
 
 // Diagnóstico "Já sei um pouco": uma pergunta por missão, em tela focada. Quem acerta libera a missão.
