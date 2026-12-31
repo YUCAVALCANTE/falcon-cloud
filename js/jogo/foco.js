@@ -6,12 +6,14 @@ import { h, limpar } from './ui.js';
 import { imagemLugar } from './mapa.js';
 import { falconAnimado } from './mascote.js';
 import { gestoDeEspera } from './espera.js';
+import { som } from './sons.js';
 
 export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
   document.body.classList.add('em-foco');
   const barra = h('div', { class: 'foco-barra-int' });
   const corpo = h('div', { class: 'foco-corpo' });
   const rodape = h('div', { class: 'foco-rodape-int' });
+  rodape.addEventListener('click', e => { if (e.target.closest('.btn.primario')) som('pagina'); }); // se o botão já tocou acerto, erro ou fim, este fica quieto
   const cont = h('p', { class: 'foco-contador' }, contador || '');
   const ave = mundo ? falconAnimado({ tamanho: 'pouso' }) : null;
   const bandeira = h('span', { class: 'lugar-bandeira' });

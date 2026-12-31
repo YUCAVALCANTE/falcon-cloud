@@ -4,6 +4,7 @@ import { nomeCurto } from './nomes.js';
 import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico } from './ui.js';
 import { falconAnimado } from './mascote.js';
+import { som, vozDoBicho } from './sons.js';
 import { abrirFoco } from './foco.js';
 import { imagemLugar } from './mapa.js';
 import * as E from './estado.js';
@@ -295,6 +296,8 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     passo = etapas.length; atualizarPassos();
     const ave = falconAnimado({ tamanho: 'medio', chegar: true });
     setTimeout(() => ave.reagir('feliz', 1400), 950);
+    som('fim');
+    setTimeout(() => { if (ave.el.isConnected) { vozDoBicho(); ave.reagir('feliz', 1400); } }, 2100); // depois da música, o bicho comemora
     const festa = h('div', { class: 'festa', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, n) => h('span', { class: `folha folha-${n % 7}` })));
     limpar(area).append(h('div', { class: 'resultado resultado-com-ave' },
       h('div', { class: 'resultado-ave' }, h('img', { class: 'ave-base', src: imagemLugar(mundo.numero), alt: '', width: 400, height: 390 }), ave.el, festa),
