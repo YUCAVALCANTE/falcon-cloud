@@ -1,6 +1,7 @@
 // Falcon.cloud: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (início: cena, jornada e os 12 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
 // #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
+import { nomeDoMundo } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
 import { falconAnimado, retratoVivo } from './mascote.js';
@@ -154,7 +155,8 @@ function telaInicio() {
     h('p', { class: 'ficha-campo' }, L(`Folha de voo nº ${concluidas + 1}`, `Flight sheet no. ${concluidas + 1}`), h('span', { 'aria-hidden': 'true' }, ' · '), L('Arquipélago Cirrus', 'Cirrus Archipelago')),
     h('div', { class: 'jornada-fala' }, ave,
       h('div', { class: 'jornada-balao' },
-        def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('uns', 'about')} ${minutos(def)} min`) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
+        def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, nomeDoMundo(mundo.nome)) : null,
+        def ? h('p', { class: 'jornada-tempo' }, primeiraVez ? L(`1ª pergunta em 1 min · missão de uns ${minutos(def)} min`, `1st question in 1 min · about ${minutos(def)} min in all`) : L(`Uns ${minutos(def)} minutos`, `About ${minutos(def)} minutes`)) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
         h('h2', { id: 'jornada-t' }, def ? tx(def.titulo) : L(`Mundos 01 a ${ultimo} concluídos`, `Worlds 01 to ${ultimo} complete`)),
         h('p', {}, fala))),
     botao,
@@ -319,7 +321,7 @@ function telaDiario() {
     else leitura = L('Ainda poucas previsões para dizer muito. Continue registrando a sua certeza com honestidade.', 'Still too few predictions to say much. Keep recording your confidence honestly.');
   }
   const blocosRegras = C.mundos.map(m => h('section', { class: 'diario-mundo' },
-    h('h2', {}, h('img', { src: imagemLugar(m.numero), alt: '', width: 400, height: 390 }), h('span', {}, `${t('mundo', { n: m.numero })} · `, h('span', { lang: 'en' }, m.nome))),
+    h('h2', {}, h('img', { src: imagemLugar(m.numero), alt: '', width: 400, height: 390 }), h('span', {}, `${t('mundo', { n: m.numero })} · `, nomeDoMundo(m.nome))),
     m.missoes.map(id => {
       const def = C.missoes[id], r = st.missoes[id];
       const regras = [...def.etapas, def.transferencia].map((et, i) => (r?.etapas?.[i] || (et === def.transferencia && r?.transf)) && et.regra ? et.regra : null).filter(Boolean);

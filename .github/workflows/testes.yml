@@ -51,6 +51,8 @@ jobs:
         run: node testes/nuvem.mjs http://localhost:8000/falcon-cloud/
       - name: Duas abas, dois aparelhos e sair sem internet
         run: node testes/aparelhos.mjs http://localhost:8000/falcon-cloud/
+      - name: Gesto de quem espera (o oi do Falcon)
+        run: node testes/espera.mjs http://localhost:8000/falcon-cloud/
       - name: Primeira missão livre e login para continuar
         run: node testes/porta.mjs http://localhost:8000/falcon-cloud/
       - name: Acessibilidade do jogo e das páginas de texto

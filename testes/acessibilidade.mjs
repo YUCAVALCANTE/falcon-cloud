@@ -95,12 +95,12 @@ for (const [modo, opts] of [
   await p.evaluate(([s, id]) => { const t = JSON.parse(JSON.stringify(s)); delete t.licoes[id]; t.missoes[id] = undefined; localStorage.setItem('falcon-cloud:v1', JSON.stringify(t)); }, [S, IDS[5]]);
   await p.goto(`${BASE}?t=${Date.now()}#/licao/${IDS[5]}`); await p.waitForSelector('.licao-ideia'); await auditar(p, 'lição: ideia');
   if (modo === 'computador') await focoVisivel(p, 'lição', 4);
-  await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-termo'); await auditar(p, 'lição: palavra nova');
-  for (let k = 0; k < DEF[IDS[5]].licao.termos.length; k++) await p.click('.foco-rodape .btn.primario');
-  await p.waitForSelector('.licao-exemplo'); await auditar(p, 'lição: exemplo resolvido');
   await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-confira');
   await p.locator('.licao-confira .opcao').nth(certa(DEF[IDS[5]].licao.confira.opcoes) === 0 ? 1 : 0).click(); await auditar(p, 'lição: conferência com erro');
   await p.locator('.licao-confira .opcao').nth(certa(DEF[IDS[5]].licao.confira.opcoes)).click(); await auditar(p, 'lição: conferência certa');
+  await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-termo'); await auditar(p, 'lição: palavra nova');
+  for (let k = 0; k < DEF[IDS[5]].licao.termos.length; k++) await p.click('.foco-rodape .btn.primario');
+  await p.waitForSelector('.licao-exemplo'); await auditar(p, 'lição: exemplo resolvido');
 
   // missão: previsão, bancada e retorno
   await p.evaluate(s => localStorage.setItem('falcon-cloud:v1', JSON.stringify(s)), S);

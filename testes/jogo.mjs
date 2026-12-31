@@ -124,18 +124,19 @@ async function passarLicao(p, def, id) {
   const n = def.licao.termos.length;
   ok(await p.locator('.foco-barra').count() === 1 && await p.locator('.foco-rodape .btn.primario').isVisible(), `${id}: lição em tela focada com botão fixo`);
   await p.locator('.foco-rodape .btn.primario').click();
+  // a primeira pergunta chega logo depois da ideia: dois cliques desde o início
+  await p.waitForSelector('.licao-confira');
+  const certa = def.licao.confira.opcoes.findIndex(o => o.ok);
+  if (!(await p.evaluate(() => JSON.parse(localStorage.getItem('falcon-cloud:v1') || '{}').licoes))?.[id])
+    ok(await p.locator('.foco-rodape .btn.primario').isDisabled(), `${id}: só segue depois de acertar a primeira pergunta`);
+  await p.locator('.licao-confira .opcao').nth(certa).click();
+  await p.locator('.foco-rodape .btn.primario').click();
   for (let k = 0; k < n; k++) {
     await p.waitForSelector('.licao-termo');
     ok((await p.locator('.licao-termo .termo').count()) === 1, `${id}: uma palavra por tela (${k + 1}/${n})`);
     await p.locator('.foco-rodape .btn.primario').click();
   }
   await p.waitForSelector('.licao-exemplo');
-  await p.locator('.foco-rodape .btn.primario').click();
-  await p.waitForSelector('.licao-confira');
-  const certa = def.licao.confira.opcoes.findIndex(o => o.ok);
-  if (!(await p.evaluate(() => JSON.parse(localStorage.getItem('falcon-cloud:v1') || '{}').licoes))?.[id])
-    ok(await p.locator('.foco-rodape .btn.primario').isDisabled(), `${id}: só começa a missão depois de acertar a conferência`);
-  await p.locator('.licao-confira .opcao').nth(certa).click();
   await p.locator('.foco-rodape .btn.primario').click();
 }
 

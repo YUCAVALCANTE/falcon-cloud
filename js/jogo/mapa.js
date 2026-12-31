@@ -2,6 +2,7 @@
 // ferramentas/gerar_arte.py) e os quatro atos são quatro grupos de ilhas ligados por pontes dobradas.
 // A ilha abre uma ficha (diálogo) com o desenho e as missões. O layout é de grade (CSS), sem posições fixas:
 // no computador, três ilhas por ato em zigue-zague; no celular, uma coluna que alterna os lados.
+import { nomeDoMundo, nomeDoAto } from './nomes.js';
 import { t, L } from './i18n.js';
 import { h, s } from './ui.js';
 import { falconAnimado } from './mascote.js';
@@ -26,7 +27,7 @@ function fichaIlha({ numero, nome, tema, missoes, lugar }) {
     h('button', { class: 'botao-icone ficha-fechar', type: 'button', 'aria-label': t('fechar'), onclick: () => dlg.close() }, '✕'),
     h('img', { src: imagemLugar(numero), alt: '', width: 400, height: 390, loading: 'lazy' }),
     h('p', { class: 'ficha-lugar-n' }, `${t('mundo', { n: numero })} · ${lugar}`),
-    h('h2', { id: `ficha-${numero}`, lang: 'en' }, nome),
+    h('h2', { id: `ficha-${numero}` }, nomeDoMundo(nome)),
     h('p', { class: 'ficha-tema' }, tema),
     missoes);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // clique fora da ficha
@@ -39,8 +40,8 @@ function fichaIlha({ numero, nome, tema, missoes, lugar }) {
 export function mapaDoArquipelago(atos) {
   return h('div', { class: 'arquipelago' }, atos.map((a, k) => h('section', { class: `ato ato-${k}`, 'aria-labelledby': `ato-t-${k}` },
     h('div', { class: 'ato-cab' },
-      h('h3', { class: 'ato-tit', id: `ato-t-${k}` }, `${a.no} · `, h('span', { lang: 'en' }, a.nome)),
-      h('p', { class: 'ato-lugar' }, a.lugar, h('span', { class: 'ato-sub' }, a.sub))),
+      h('h3', { class: 'ato-tit', id: `ato-t-${k}` }, `${a.no} · `, nomeDoAto(a.nome, a.sub).nome),
+      h('p', { class: 'ato-lugar' }, a.lugar, h('span', { class: 'ato-sub' }, nomeDoAto(a.nome, a.sub).sub))),
     h('ol', { class: 'ilhas' }, a.mundos.map(m => {
       const completo = m.feitas === m.total;
       const ficha = fichaIlha({ ...m, lugar: a.lugar });
@@ -52,7 +53,7 @@ export function mapaDoArquipelago(atos) {
         h('div', { class: 'ilha-placa' },
           h('h4', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, m.numero), ' ',
             h('button', { type: 'button', class: 'abrir-lugar', 'aria-haspopup': 'dialog', onclick: () => ficha.showModal() },
-              h('span', { lang: 'en' }, m.nome), h('span', { class: 'visualmente-oculto' }, ` · ${conta}${completo ? L(', concluído', ', complete') : ''}`))),
+              nomeDoMundo(m.nome), h('span', { class: 'visualmente-oculto' }, ` · ${conta}${completo ? L(', concluído', ', complete') : ''}`))),
           h('p', { class: 'mundo-tema' }, m.tema),
           h('span', { class: 'bandeirinhas', 'aria-hidden': 'true' }, Array.from({ length: m.total }, (_, j) => bandeira(j < m.feitas)))),
         ficha);

@@ -1,6 +1,7 @@
 // Falcon.cloud: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla FST, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { nomeDoMundo, nomeCurto } from './nomes.js';
 import { imagemLugar } from './mapa.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, svgUso } from './ui.js';
@@ -32,7 +33,7 @@ export function telaCertificado(C, raiz) {
     h('ol', { class: 'cert-ilhas' }, C.mundos.map(m => {
       const ok = m.missoes.every(id => st.missoes[id]?.concluida);
       return h('li', { class: ok ? 'acesa' : '' }, h('img', { src: imagemLugar(m.numero), alt: '', width: 400, height: 390 }),
-        h('span', {}, h('span', { class: 'visualmente-oculto' }, ok ? L('concluído: ', 'completed: ') : L('falta: ', 'to do: ')), String(m.numero).padStart(2, '0'), ' ', h('span', { lang: 'en' }, m.nome)));
+        h('span', {}, h('span', { class: 'visualmente-oculto' }, ok ? L('concluído: ', 'completed: ') : L('falta: ', 'to do: ')), String(m.numero).padStart(2, '0'), ' ', nomeCurto(m.nome)));
     })),
     h('figcaption', {}, L(`${C.mundos.filter(m => m.missoes.every(id => st.missoes[id]?.concluida)).length} de ${C.mundos.length} ilhas acesas`, `${C.mundos.filter(m => m.missoes.every(id => st.missoes[id]?.concluida)).length} of ${C.mundos.length} islands lit`)));
   if (feitas === total && projetoFalta) {
@@ -117,7 +118,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
       L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Falcon.cloud · Computação em nuvem e sistemas distribuídos, dos modelos de serviço e da alta disponibilidade à escala, à consistência, à recuperação de desastres, ao diagnóstico de incidentes, ao custo e à segurança, prevendo antes de ver e resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
         `completed all ${total} missions across the ${C.mundos.length} worlds of Falcon.cloud · Cloud computing and distributed systems, from service models and high availability to scaling, consistency, disaster recovery, incident diagnosis, cost and security, predicting before looking and solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
+    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', nomeDoMundo(m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),

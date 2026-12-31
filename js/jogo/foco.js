@@ -1,9 +1,11 @@
 // Falcon.cloud: tela focada das lições, missões e do diagnóstico (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "fechar", trilha e contador; barra de progresso; conteúdo no centro; botão principal fixo embaixo.
 import { L } from './i18n.js';
+import { nomeCurto } from './nomes.js';
 import { h, limpar } from './ui.js';
 import { imagemLugar } from './mapa.js';
 import { falconAnimado } from './mascote.js';
+import { gestoDeEspera } from './espera.js';
 
 export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
   document.body.classList.add('em-foco');
@@ -13,10 +15,11 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
   const cont = h('p', { class: 'foco-contador' }, contador || '');
   const ave = mundo ? falconAnimado({ tamanho: 'pouso' }) : null;
   const bandeira = h('span', { class: 'lugar-bandeira' });
+  let ilha = null;
   const lugar = mundo ? h('figure', { class: 'foco-lugar', 'aria-hidden': 'true' },
-    h('div', { class: 'lugar-ilha' }, h('img', { src: imagemLugar(mundo.numero), alt: '', width: 400, height: 390 }),
+    ilha = h('div', { class: 'lugar-ilha' }, h('img', { src: imagemLugar(mundo.numero), alt: '', width: 400, height: 390 }),
       h('span', { class: 'lugar-mastro' }, bandeira), ave.el),
-    h('figcaption', { lang: 'en' }, mundo.nome)) : null;
+    h('figcaption', {}, nomeCurto(mundo.nome))) : null;
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': L('Fechar e voltar ao início', 'Close and go back home') }, h('span', { 'aria-hidden': 'true' }, '×')),
@@ -28,7 +31,10 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
       // o lugar do mapa onde a pessoa está, como desenho solto entre as páginas
       // a ilha do mundo, com o Falcon pousado (reage aos acertos e erros) e a bandeira que sobe a cada etapa
       lugar),
+    // o arquipélago ao longe fecha a tela (ilustração, depois do conteúdo: não cobre nada)
+    h('div', { class: 'foco-horizonte', 'aria-hidden': 'true' }),
     h('footer', { class: 'foco-rodape' }, rodape)));
+  if (ilha) gestoDeEspera(ilha, () => true, () => { ave.reagir('feliz'); ave.falar(); });
   const caixaBarra = barra.parentElement;
   // retorno novo (acerto, erro, pista) nunca fica escondido atrás do topo ou do botão fixo
   new MutationObserver(ms => {

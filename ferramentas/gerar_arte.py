@@ -2,6 +2,7 @@
 
 Saídas:
   img/cena.svg, cena-en.svg cena do início (Arquipélago Cirrus) sem o falcão; o falcão animado pousa por cima
+  img/horizonte.svg         o arquipélago ao longe, embaixo das telas de missão
   img/ilhas/01.svg ... 12   a ilha de cada mundo (mapa, lição e celebração)
   img/papel*.svg            texturas de papel das telas
   img/icone.svg             ícone (cabeça do falcão numa folha dobrada)
@@ -17,7 +18,7 @@ sys.path.insert(0, os.path.join(AQUI, "arte"))
 
 from origami import defs, PAPEL, CEU, ARDOSIA, GRAFITE, LARANJA, MOSTARDA, tom
 from bichos import falcao, andorinha, albatroz, albatroz_busto
-from cena import cena, POLEIRO_X, POLEIRO_Y
+from cena import cena, horizonte, POLEIRO_X, POLEIRO_Y
 from mundos import svg_mundo
 from papel_svg import textura
 
@@ -58,7 +59,8 @@ def simbolos():
             + '</defs></svg>')
 
 def saidas():
-    out = {"img/cena.svg": cena_svg(), "img/cena-en.svg": cena_svg("en"), "img/icone.svg": icone_svg()}
+    out = {"img/cena.svg": cena_svg(), "img/cena-en.svg": cena_svg("en"), "img/icone.svg": icone_svg(),
+           "img/horizonte.svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" width="1440" height="300">{defs("h")}{horizonte()}</svg>'}
     for n in range(1, 13):
         out[f"img/ilhas/{n:02d}.svg"] = svg_mundo(n)
     out["img/papel.svg"] = textura(PAPEL, "papel")

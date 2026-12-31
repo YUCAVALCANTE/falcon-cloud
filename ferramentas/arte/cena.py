@@ -181,6 +181,19 @@ def cena(k="c", W=1440, H=860, com_falcao=True, idioma="pt"):
     s.append(f'<g class="andorinha" transform="translate(560 316) scale(.85) rotate(-8)">{andorinha(k)}</g>')
     return "".join(s)
 
+def horizonte(k="h"):
+    """O arquipélago ao longe, embaixo das telas de missão: ilhas pequenas ligadas por passarelas, nuvens baixas e um albatroz."""
+    g = lambda x, y, e, corpo: f'<g transform="translate({x} {y}) scale({e})">{corpo}</g>'
+    s = [nuvem(k, 40, 252, .8), nuvem(k, 640, 90, .5), nuvem(k, 1240, 84, .7)]
+    s.append(ponte(k, (330, 146), (520, 176)) + ponte(k, (1010, 172), (1150, 150)))
+    s.append(g(230, 146, .72, ilha(k, 320, 180, 5, [torre(k, -110, -6, 40, 92), torre(k, -30, 0, 34, 60, antena=False), cupula(k, 66, -4, 38)])))
+    s.append(g(580, 178, .5, ilha(k, 260, 150, 7, [torre(k, -40, -4, 44, 78)])))
+    s.append(g(940, 174, .56, ilha(k, 280, 160, 9, [cupula(k, -40, -2, 44), torre(k, 50, -10, 32, 66, antena=False)])))
+    s.append(g(1240, 150, .74, ilha(k, 320, 180, 11, [torre(k, -90, -6, 42, 70, antena=False), torre(k, 10, -4, 40, 104, luz=LARANJA), torre(k, 84, -12, 26, 50, antena=False)])))
+    s += [nuvem(k, 700, 264, .7), nuvem(k, 1090, 270, .6)]
+    s.append(g(790, 70, .3, albatroz(k)))
+    return "".join(s)
+
 # topo do terraço da torre da ilha B: 470 - 8 - 130 - (50*.45)*.25 (o falcão pousa aqui; origem do falcão = pés)
 POLEIRO_Y = round(470 - 8 - 130 - 50*.45*.25, 1)
 POLEIRO_X = 880
