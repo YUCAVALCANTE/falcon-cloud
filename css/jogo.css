@@ -693,3 +693,11 @@ body.em-foco #conteudo .foco, .foco { min-height: calc(100vh - 100px); display: 
 /* o Falcon voa de um lugar do mapa para o outro */
 .ilha-atual { position: relative; z-index: 3; }
 .foco .falcon-vivo, .inicio-topo .falcon-vivo { cursor: pointer; }
+
+/* conquista nova: o papel dobrado abre uma dobra, depois a outra, e fica liso; uma vez só */
+.conq-nova-item > :first-child { animation: papel-desdobra 0.9s ease-in-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes papel-desdobra { 0% { opacity: 0; transform: scale(.08, .5); } 30% { opacity: 1; transform: scale(1.03, .5); } 42% { transform: scale(1, .5); } 74% { transform: scale(1, 1.06); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
